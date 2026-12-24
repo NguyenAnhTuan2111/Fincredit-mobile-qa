@@ -1,0 +1,6 @@
+{
+  "exit_code": 1,
+  "converted_workbook_exists": false,
+  "output": "",
+  "stderr": "Warning: failed to launch javaldx - java may not function correctly\n\n(process:19): dconf-CRITICAL **: 22:37:02.108: unable to create file '/run/user/1000/dconf/user': Read-only file system.  dconf will not work properly."
+}

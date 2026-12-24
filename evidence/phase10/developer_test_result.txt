@@ -1,0 +1,6 @@
+Developer-side verification, separate from independent real-PostgreSQL QA retests.
+Command: node --test test/paid_loan_delete.test.js
+Engine: PGlite with actual loopback HTTP; no concurrency inference.
+Actual output: tests 2; pass 2; fail 0; cancelled 0; skipped 0.
+Test 1: partly and fully paid loans reject hard deletion without changing financial records.
+Test 2: unpaid hard delete succeeds; foreign hard delete remains unauthorized.

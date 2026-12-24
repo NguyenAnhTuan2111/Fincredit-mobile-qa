@@ -1,0 +1,4 @@
+Rules 20; functional 26; mobile 8; API specs 15; DB specs 8; E2E 3
+Design coverage: 20 / 20 ; designed cases NOT RUN: 34 / 34
+Prior smoke: {'PASS': 9, 'NOT RUN': 4}
+Structural failures: 0

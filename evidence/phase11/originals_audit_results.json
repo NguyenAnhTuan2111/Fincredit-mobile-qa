@@ -1,0 +1,8 @@
+{
+  "original_historical_files_checked": 80,
+  "original_historical_files_changed": [],
+  "known_private_values_checked": 19,
+  "candidate_files_matching_known_private_values": [],
+  "values_printed_or_exported": false,
+  "scope": "Private known-value comparison and byte-for-byte original evidence preservation; no secret values recorded."
+}

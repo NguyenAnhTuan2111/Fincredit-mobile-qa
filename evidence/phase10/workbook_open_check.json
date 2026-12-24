@@ -1,0 +1,7 @@
+{
+  "exit_code": 0,
+  "converted_workbook_exists": true,
+  "output": "convert <WORKSPACE>/qa-portfolio/manual-testing/test_design.xlsx as a Calc document -> /tmp/phase10-workbook-z2extvog/converted/test_design.xlsx using filter : Calc Office Open XML",
+  "stderr": "Warning: failed to launch javaldx - java may not function correctly",
+  "initial_sandbox_attempt": "workbook_open_attempt1.json"
+}

@@ -1,0 +1,11 @@
+--- clean/src/services/credit.service.js
++++ MUT-04/src/services/credit.service.js
+@@ -34,7 +34,7 @@
+   const onTime = history.due ? history.on_time / history.due : null;
+   const ltvPenalty = ltv !== null && ltv > 0.7 ? Math.min(0.5, ltv - 0.7) * 100 : 0;
+   const score = dti === null ? null : Math.max(300, Math.min(850, Math.round(850 - Math.min(dti, 2) * 200 - (utilization || 0) * 100 - (onTime === null ? 0 : (1 - onTime) * 200) - ltvPenalty)));
+-  const risk = dti === null ? 'UNKNOWN' : dti > 0.5 || Number(history.overdue) > 0 || (ltv !== null && ltv > 0.85) ? 'HIGH' : dti > 0.35 || (ltv !== null && ltv > 0.7) ? 'MEDIUM' : 'LOW';
++  const risk = dti === null ? 'UNKNOWN' : dti > 0.5 || Number(history.overdue) > 0 || (ltv !== null && ltv > 0.85) ? 'HIGH' : dti >= 0.35 || (ltv !== null && ltv > 0.7) ? 'MEDIUM' : 'LOW';
+   const cap = v => v === null ? null : Math.min(999.9999, v);
+   const profile = await one(`INSERT INTO credit_profiles(user_id,credit_score,dti_ratio,ltv_ratio,credit_utilization,on_time_payment_rate,active_loan_count,risk_level)
+     VALUES($1,$2,$3,$4,$5,$6,$7,$8) ON CONFLICT(user_id) DO UPDATE SET credit_score=EXCLUDED.credit_score,dti_ratio=EXCLUDED.dti_ratio,ltv_ratio=EXCLUDED.ltv_ratio,credit_utilization=EXCLUDED.credit_utilization,on_time_payment_rate=EXCLUDED.on_time_payment_rate,active_loan_count=EXCLUDED.active_loan_count,risk_level=EXCLUDED.risk_level RETURNING *`, [userId, score, cap(dti), cap(ltv), cap(utilization), onTime, loans.length, risk], db);

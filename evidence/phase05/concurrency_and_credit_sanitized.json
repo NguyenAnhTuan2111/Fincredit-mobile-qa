@@ -1,0 +1,1095 @@
+{
+  "http_requests": 40,
+  "assertions": [
+    {
+      "name": "register HTTP",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "name": "register success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "OTP verification HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "OTP verification success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "OTP verified",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "name": "create loan HTTP",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "name": "create loan success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "schedule list HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "schedule list success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "one initial schedule",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "CON-01 baseline",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "name": "CON-01 statuses",
+      "pass": true,
+      "actual": [
+        200,
+        409
+      ],
+      "expected": [
+        200,
+        409
+      ]
+    },
+    {
+      "name": "CON-01 single payment",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "CON-01 one principal reduction",
+      "pass": true,
+      "actual": 55000000.0,
+      "expected": 55000000
+    },
+    {
+      "name": "CON-01 schedule paid",
+      "pass": true,
+      "actual": "PAID",
+      "expected": "PAID"
+    },
+    {
+      "name": "CON-01 next schedule uniqueness",
+      "pass": true,
+      "actual": {
+        "schedules": 2,
+        "duplicates": 0
+      },
+      "expected": {
+        "schedules": 2,
+        "duplicates": 0
+      }
+    },
+    {
+      "name": "register HTTP",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "name": "register success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "OTP verification HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "OTP verification success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "OTP verified",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "name": "create loan HTTP",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "name": "create loan success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "schedule list HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "schedule list success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "one initial schedule",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "CON-01-REPEAT baseline",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "name": "CON-01-REPEAT statuses",
+      "pass": true,
+      "actual": [
+        200,
+        409
+      ],
+      "expected": [
+        200,
+        409
+      ]
+    },
+    {
+      "name": "CON-01-REPEAT single payment",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "CON-01-REPEAT one principal reduction",
+      "pass": true,
+      "actual": 55000000.0,
+      "expected": 55000000
+    },
+    {
+      "name": "CON-01-REPEAT schedule paid",
+      "pass": true,
+      "actual": "PAID",
+      "expected": "PAID"
+    },
+    {
+      "name": "CON-01-REPEAT next schedule uniqueness",
+      "pass": true,
+      "actual": {
+        "schedules": 2,
+        "duplicates": 0
+      },
+      "expected": {
+        "schedules": 2,
+        "duplicates": 0
+      }
+    },
+    {
+      "name": "register HTTP",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "name": "register success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "OTP verification HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "OTP verification success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "OTP verified",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "name": "create loan HTTP",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "name": "create loan success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "schedule list HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "schedule list success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "one initial schedule",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "CON-02 baseline",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "name": "CON-02 statuses",
+      "pass": true,
+      "actual": [
+        200,
+        409
+      ],
+      "expected": "[200,200] or [200,409]"
+    },
+    {
+      "name": "CON-02 post-conflict replay",
+      "pass": true,
+      "actual": {
+        "status": 200,
+        "replay": "true"
+      },
+      "expected": {
+        "status": 200,
+        "replay": "true"
+      }
+    },
+    {
+      "name": "CON-02 single payment",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "CON-02 one principal reduction",
+      "pass": true,
+      "actual": 55000000.0,
+      "expected": 55000000
+    },
+    {
+      "name": "CON-02 schedule paid",
+      "pass": true,
+      "actual": "PAID",
+      "expected": "PAID"
+    },
+    {
+      "name": "CON-02 next schedule uniqueness",
+      "pass": true,
+      "actual": {
+        "schedules": 2,
+        "duplicates": 0
+      },
+      "expected": {
+        "schedules": 2,
+        "duplicates": 0
+      }
+    },
+    {
+      "name": "register HTTP",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "name": "register success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "OTP verification HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "OTP verification success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "OTP verified",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "name": "create loan HTTP",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "name": "create loan success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "schedule list HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "schedule list success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "one initial schedule",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "CON-03 baseline",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "name": "CON-03 statuses",
+      "pass": true,
+      "actual": [
+        200,
+        409
+      ],
+      "expected": [
+        200,
+        409
+      ]
+    },
+    {
+      "name": "CON-03 single payment",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "CON-03 one principal reduction",
+      "pass": true,
+      "actual": 55000000.0,
+      "expected": 55000000
+    },
+    {
+      "name": "CON-03 schedule paid",
+      "pass": true,
+      "actual": "PAID",
+      "expected": "PAID"
+    },
+    {
+      "name": "CON-03 next schedule uniqueness",
+      "pass": true,
+      "actual": {
+        "schedules": 2,
+        "duplicates": 0
+      },
+      "expected": {
+        "schedules": 2,
+        "duplicates": 0
+      }
+    },
+    {
+      "name": "register HTTP",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "name": "register success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "OTP verification HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "OTP verification success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "OTP verified",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "name": "create loan HTTP",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "name": "create loan success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "schedule list HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "schedule list success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "one initial schedule",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "recalculate initial HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "recalculate initial success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "score direct DB profile exists",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "name": "score DB income",
+      "pass": true,
+      "actual": 20000000.0,
+      "expected": 20000000
+    },
+    {
+      "name": "score independent due",
+      "pass": true,
+      "actual": 5600000.0,
+      "expected": 5600000
+    },
+    {
+      "name": "score score",
+      "pass": true,
+      "actual": 794,
+      "expected": 794
+    },
+    {
+      "name": "score risk",
+      "pass": true,
+      "actual": "LOW",
+      "expected": "LOW"
+    },
+    {
+      "name": "score stored DTI",
+      "pass": true,
+      "actual": 0.28,
+      "expected": "0.2800"
+    },
+    {
+      "name": "set income HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "set income success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "recalculate HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "recalculate success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "missing-income direct DB profile exists",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "name": "missing-income DB income",
+      "pass": true,
+      "actual": 0.0,
+      "expected": 0
+    },
+    {
+      "name": "missing-income independent due",
+      "pass": true,
+      "actual": 5600000.0,
+      "expected": 5600000
+    },
+    {
+      "name": "missing-income score",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "name": "missing-income risk",
+      "pass": true,
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN"
+    },
+    {
+      "name": "missing-income DTI null",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "name": "set income HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "set income success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "recalculate HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "recalculate success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "exact-035 direct DB profile exists",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "name": "exact-035 DB income",
+      "pass": true,
+      "actual": 16000000.0,
+      "expected": 16000000
+    },
+    {
+      "name": "exact-035 independent due",
+      "pass": true,
+      "actual": 5600000.0,
+      "expected": 5600000
+    },
+    {
+      "name": "exact-035 risk",
+      "pass": true,
+      "actual": "LOW",
+      "expected": "LOW"
+    },
+    {
+      "name": "exact-035 stored DTI",
+      "pass": true,
+      "actual": 0.35,
+      "expected": "0.3500"
+    },
+    {
+      "name": "set income HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "set income success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "recalculate HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "recalculate success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "above-035 direct DB profile exists",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "name": "above-035 DB income",
+      "pass": true,
+      "actual": 15999999.0,
+      "expected": 15999999
+    },
+    {
+      "name": "above-035 independent due",
+      "pass": true,
+      "actual": 5600000.0,
+      "expected": 5600000
+    },
+    {
+      "name": "above-035 risk",
+      "pass": true,
+      "actual": "MEDIUM",
+      "expected": "MEDIUM"
+    },
+    {
+      "name": "above-035 stored DTI",
+      "pass": true,
+      "actual": 0.35,
+      "expected": "0.3500"
+    },
+    {
+      "name": "set income HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "set income success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "recalculate HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "recalculate success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "exact-050 direct DB profile exists",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "name": "exact-050 DB income",
+      "pass": true,
+      "actual": 11200000.0,
+      "expected": 11200000
+    },
+    {
+      "name": "exact-050 independent due",
+      "pass": true,
+      "actual": 5600000.0,
+      "expected": 5600000
+    },
+    {
+      "name": "exact-050 risk",
+      "pass": true,
+      "actual": "MEDIUM",
+      "expected": "MEDIUM"
+    },
+    {
+      "name": "exact-050 stored DTI",
+      "pass": true,
+      "actual": 0.5,
+      "expected": "0.5000"
+    },
+    {
+      "name": "set income HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "set income success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "recalculate HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "recalculate success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "above-050 direct DB profile exists",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "name": "above-050 DB income",
+      "pass": true,
+      "actual": 11199999.0,
+      "expected": 11199999
+    },
+    {
+      "name": "above-050 independent due",
+      "pass": true,
+      "actual": 5600000.0,
+      "expected": 5600000
+    },
+    {
+      "name": "above-050 risk",
+      "pass": true,
+      "actual": "HIGH",
+      "expected": "HIGH"
+    },
+    {
+      "name": "above-050 stored DTI",
+      "pass": true,
+      "actual": 0.5,
+      "expected": "0.5000"
+    }
+  ],
+  "trials": [
+    {
+      "scenario": "CON-01",
+      "fixture": {
+        "loan_id": 135,
+        "schedule_id": 51
+      },
+      "before": {
+        "principal_amount": 60000000.0,
+        "outstanding_amount": 60000000.0,
+        "loan_status": "ACTIVE",
+        "schedule_id": 51,
+        "due_principal": 5000000.0,
+        "due_total": 5600000.0,
+        "schedule_status": "PENDING",
+        "payments": 0,
+        "schedules": 1,
+        "duplicate_groups": 0
+      },
+      "after": {
+        "principal_amount": 60000000.0,
+        "outstanding_amount": 55000000.0,
+        "loan_status": "ACTIVE",
+        "schedule_id": 51,
+        "due_principal": 5000000.0,
+        "due_total": 5600000.0,
+        "schedule_status": "PAID",
+        "payments": 1,
+        "schedules": 2,
+        "duplicate_groups": 0
+      },
+      "responses": [
+        {
+          "status": 200,
+          "header_replayed": null,
+          "start_utc": "2026-12-24T10:58:18.063079+00:00",
+          "end_utc": "2026-12-24T10:58:18.072724+00:00"
+        },
+        {
+          "status": 409,
+          "header_replayed": null,
+          "start_utc": "2026-12-24T10:58:18.063195+00:00",
+          "end_utc": "2026-12-24T10:58:18.073731+00:00"
+        }
+      ],
+      "client_intervals_overlap": true,
+      "server_execution_overlap_proven": false,
+      "subsequent_retry": null,
+      "status": "PASS"
+    },
+    {
+      "scenario": "CON-01-REPEAT",
+      "fixture": {
+        "loan_id": 136,
+        "schedule_id": 53
+      },
+      "before": {
+        "principal_amount": 60000000.0,
+        "outstanding_amount": 60000000.0,
+        "loan_status": "ACTIVE",
+        "schedule_id": 53,
+        "due_principal": 5000000.0,
+        "due_total": 5600000.0,
+        "schedule_status": "PENDING",
+        "payments": 0,
+        "schedules": 1,
+        "duplicate_groups": 0
+      },
+      "after": {
+        "principal_amount": 60000000.0,
+        "outstanding_amount": 55000000.0,
+        "loan_status": "ACTIVE",
+        "schedule_id": 53,
+        "due_principal": 5000000.0,
+        "due_total": 5600000.0,
+        "schedule_status": "PAID",
+        "payments": 1,
+        "schedules": 2,
+        "duplicate_groups": 0
+      },
+      "responses": [
+        {
+          "status": 200,
+          "header_replayed": null,
+          "start_utc": "2026-12-24T10:58:18.359827+00:00",
+          "end_utc": "2026-12-24T10:58:18.366474+00:00"
+        },
+        {
+          "status": 409,
+          "header_replayed": null,
+          "start_utc": "2026-12-24T10:58:18.359700+00:00",
+          "end_utc": "2026-12-24T10:58:18.367462+00:00"
+        }
+      ],
+      "client_intervals_overlap": true,
+      "server_execution_overlap_proven": false,
+      "subsequent_retry": null,
+      "status": "PASS"
+    },
+    {
+      "scenario": "CON-02",
+      "fixture": {
+        "loan_id": 137,
+        "schedule_id": 55
+      },
+      "before": {
+        "principal_amount": 60000000.0,
+        "outstanding_amount": 60000000.0,
+        "loan_status": "ACTIVE",
+        "schedule_id": 55,
+        "due_principal": 5000000.0,
+        "due_total": 5600000.0,
+        "schedule_status": "PENDING",
+        "payments": 0,
+        "schedules": 1,
+        "duplicate_groups": 0
+      },
+      "after": {
+        "principal_amount": 60000000.0,
+        "outstanding_amount": 55000000.0,
+        "loan_status": "ACTIVE",
+        "schedule_id": 55,
+        "due_principal": 5000000.0,
+        "due_total": 5600000.0,
+        "schedule_status": "PAID",
+        "payments": 1,
+        "schedules": 2,
+        "duplicate_groups": 0
+      },
+      "responses": [
+        {
+          "status": 200,
+          "header_replayed": null,
+          "start_utc": "2026-12-24T10:58:18.649790+00:00",
+          "end_utc": "2026-12-24T10:58:18.659545+00:00"
+        },
+        {
+          "status": 409,
+          "header_replayed": null,
+          "start_utc": "2026-12-24T10:58:18.649639+00:00",
+          "end_utc": "2026-12-24T10:58:18.653960+00:00"
+        }
+      ],
+      "client_intervals_overlap": true,
+      "server_execution_overlap_proven": false,
+      "subsequent_retry": {
+        "status": 200,
+        "header_replayed": "true"
+      },
+      "status": "PASS"
+    },
+    {
+      "scenario": "CON-03",
+      "fixture": {
+        "loan_id": 138,
+        "schedule_id": 57
+      },
+      "before": {
+        "principal_amount": 60000000.0,
+        "outstanding_amount": 60000000.0,
+        "loan_status": "ACTIVE",
+        "schedule_id": 57,
+        "due_principal": 5000000.0,
+        "due_total": 5600000.0,
+        "schedule_status": "PENDING",
+        "payments": 0,
+        "schedules": 1,
+        "duplicate_groups": 0
+      },
+      "after": {
+        "principal_amount": 60000000.0,
+        "outstanding_amount": 55000000.0,
+        "loan_status": "ACTIVE",
+        "schedule_id": 57,
+        "due_principal": 5000000.0,
+        "due_total": 5600000.0,
+        "schedule_status": "PAID",
+        "payments": 1,
+        "schedules": 2,
+        "duplicate_groups": 0
+      },
+      "responses": [
+        {
+          "status": 200,
+          "header_replayed": null,
+          "start_utc": "2026-12-24T10:58:18.948893+00:00",
+          "end_utc": "2026-12-24T10:58:18.958954+00:00"
+        },
+        {
+          "status": 409,
+          "header_replayed": null,
+          "start_utc": "2026-12-24T10:58:18.948755+00:00",
+          "end_utc": "2026-12-24T10:58:18.959801+00:00"
+        }
+      ],
+      "client_intervals_overlap": true,
+      "server_execution_overlap_proven": false,
+      "subsequent_retry": null,
+      "status": "PASS"
+    }
+  ],
+  "credit_direct": {
+    "fixture": {
+      "user_id": 30,
+      "loan_id": 139
+    },
+    "snapshots": [
+      {
+        "scenario": "score",
+        "monthly_income": 20000000.0,
+        "next_due": 5600000.0,
+        "dti_ratio": 0.28,
+        "credit_score": 794,
+        "risk_level": "LOW",
+        "ltv_ratio": null
+      },
+      {
+        "scenario": "missing-income",
+        "monthly_income": 0.0,
+        "next_due": 5600000.0,
+        "dti_ratio": null,
+        "credit_score": null,
+        "risk_level": "UNKNOWN",
+        "ltv_ratio": null
+      },
+      {
+        "scenario": "exact-035",
+        "monthly_income": 16000000.0,
+        "next_due": 5600000.0,
+        "dti_ratio": 0.35,
+        "credit_score": 780,
+        "risk_level": "LOW",
+        "ltv_ratio": null
+      },
+      {
+        "scenario": "above-035",
+        "monthly_income": 15999999.0,
+        "next_due": 5600000.0,
+        "dti_ratio": 0.35,
+        "credit_score": 780,
+        "risk_level": "MEDIUM",
+        "ltv_ratio": null
+      },
+      {
+        "scenario": "exact-050",
+        "monthly_income": 11200000.0,
+        "next_due": 5600000.0,
+        "dti_ratio": 0.5,
+        "credit_score": 750,
+        "risk_level": "MEDIUM",
+        "ltv_ratio": null
+      },
+      {
+        "scenario": "above-050",
+        "monthly_income": 11199999.0,
+        "next_due": 5600000.0,
+        "dti_ratio": 0.5,
+        "credit_score": 750,
+        "risk_level": "HIGH",
+        "ltv_ratio": null
+      }
+    ],
+    "status": "PASS"
+  },
+  "errors": []
+}

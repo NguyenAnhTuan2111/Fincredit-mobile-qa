@@ -1,0 +1,8 @@
+Phase 06 environment verification, 2026-12-24 (Asia/Ho_Chi_Minh)
+Local PostgreSQL database: fincredit_qa; local backend /health returned success and database connected.
+Android: medium_phone AVD, emulator-5554, Android 16 / API 36; app package com.example.my_first_app.
+App installed APK SHA-256 matched the workspace debug APK. User's earlier successful flutter run supplied ENV=dev and local BASE_URL; local URL also present in the debug kernel. AppEnv selects the custom URL, and RealtimeService derives Socket.IO origin from it. No authenticated mobile REST or Socket.IO traffic was verified in Phase 06.
+Storage at preflight: 562 MB available, 91% used; no deletion or reinstall performed.
+Firebase Android configuration exists and the app initializes Firebase and registers messaging tokens after login; external delivery/contact was not observed or claimed. Shell-level iptables access was denied. No device firewall or controlled request proxy was configured. Online app operation could not be guaranteed to exclude external provider contact under the strict local-only constraint.
+Network experiment: before testing Wi-Fi enabled and mobile data=1; both were temporarily disabled; emulator had no listed route and could not connect to 10.0.2.2:3000. The app was launched only in this offline state for login-screen inspection. Afterward it was force-stopped before connectivity restoration; Wi-Fi enabled, mobile data=1, local backend TCP probe reachable, and app process absent were observed.
+No credentials, tokens, OTPs, customer identifiers or raw logcat are included. Postman CLI/Newman and configured mitmproxy/mitmdump were not found in PATH. No claim is made that other software is absent.

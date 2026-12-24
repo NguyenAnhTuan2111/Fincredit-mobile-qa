@@ -1,0 +1,98 @@
+[
+  {
+    "label": "regression",
+    "server_stopped": true,
+    "database_created": true,
+    "database_dropped": true
+  },
+  {
+    "label": "mut-01_baseline",
+    "server_stopped": true,
+    "database_created": true,
+    "database_dropped": true
+  },
+  {
+    "label": "mut-01_mutant",
+    "server_stopped": true,
+    "database_created": true,
+    "database_dropped": true
+  },
+  {
+    "label": "mut-01_restored",
+    "server_stopped": true,
+    "database_created": true,
+    "database_dropped": true
+  },
+  {
+    "label": "mut-02_baseline",
+    "server_stopped": true,
+    "database_created": true,
+    "database_dropped": true
+  },
+  {
+    "label": "mut-02_mutant",
+    "server_stopped": true,
+    "database_created": true,
+    "database_dropped": true
+  },
+  {
+    "label": "mut-02_restored",
+    "server_stopped": true,
+    "database_created": true,
+    "database_dropped": true
+  },
+  {
+    "label": "mut-03_baseline",
+    "server_stopped": true,
+    "database_created": true,
+    "database_dropped": true
+  },
+  {
+    "label": "mut-03_mutant",
+    "server_stopped": true,
+    "database_created": true,
+    "database_dropped": true
+  },
+  {
+    "label": "mut-03_restored",
+    "server_stopped": true,
+    "database_created": true,
+    "database_dropped": true
+  },
+  {
+    "label": "mut-04_baseline",
+    "server_stopped": true,
+    "database_created": true,
+    "database_dropped": true
+  },
+  {
+    "label": "mut-04_mutant",
+    "server_stopped": true,
+    "database_created": true,
+    "database_dropped": true
+  },
+  {
+    "label": "mut-04_restored",
+    "server_stopped": true,
+    "database_created": true,
+    "database_dropped": true
+  },
+  {
+    "label": "mut-05_baseline",
+    "server_stopped": true,
+    "database_created": true,
+    "database_dropped": true
+  },
+  {
+    "label": "mut-05_mutant",
+    "server_stopped": true,
+    "database_created": true,
+    "database_dropped": true
+  },
+  {
+    "label": "mut-05_restored",
+    "server_stopped": true,
+    "database_created": true,
+    "database_dropped": true
+  }
+]

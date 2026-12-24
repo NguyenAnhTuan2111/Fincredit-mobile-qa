@@ -1,0 +1,76 @@
+Check ID,Linked Business Rule,Linked Test Case,Verification type,Population or fixture scope,Query or execution reference,Independent expected result,Actual result,Status,Evidence,Notes
+DB-01,BR-03,TC-04; TC-06,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Read-only ownership","Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: All 39 loans; 31 Phase 04/05 labeled synthetic",phase05_data_integrity.sql,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: No orphan owner, selected fixture owned by QA user",39 loans examined; 0 orphan loans; 31 labeled synthetic,PASS,evidence/phase05/data_integrity_sanitized.jsonl,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Other 8 loans: 6 bundled demo and 2 Phase 02 synthetic."
+DB-02,BR-11; BR-12,TC-06; TC-16,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: DECIMAL reconciliation","Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Known ROLL and ROUNDING Phase 04 synthetic fixtures",phase05_financial_reconciliation.sql,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: L1 5m/0.6m/5.6m/55m; fractional 33.34,33.34,33.33",L1 expected amounts match; all 3 fractional installments match,PASS,evidence/phase05/financial_reconciliation_sanitized.jsonl,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Only first installment exists initially; remaining periods generated on payment."
+DB-03,BR-11; BR-12,TC-17; TC-18,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Read-only uniqueness/date","Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: All 59 schedules; known MONTHEND fixture from Phase 04",phase05_data_integrity.sql; phase04_readonly_verification.sql,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: No duplicate installment group; dates Feb 28 and Mar 31, 2027","59 schedules, 0 duplicate groups; prior Phase 04 dates matched",PASS,evidence/phase05/data_integrity_sanitized.jsonl; evidence/phase04/database_readonly_sanitized.jsonl,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Global uniqueness separately checked in metadata."
+DB-04,BR-13,TC-18; TC-22,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Read-only amount reconciliation","Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: All 22 joined payments, 12 labeled synthetic",phase05_data_integrity.sql,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: No amount mismatch in inspected labeled synthetic records",22 payments inspected; 0 labeled-synthetic and 0 unclassified mismatches,PASS,evidence/phase05/data_integrity_sanitized.jsonl,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Ten other payments belong to bundled demo; descriptive only, not the financial oracle."
+DB-05,BR-14,TC-19; TC-20; TC-21,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Read-only duplicate payments","Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: All 22 schedules with payments; synthetic subset",phase05_data_integrity.sql,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: No duplicate payments for inspected synthetic schedules",0 duplicate groups globally; 0 within labeled synthetic subset,PASS,evidence/phase05/data_integrity_sanitized.jsonl,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Global observation alone does not prove future concurrency safety."
+DB-06,BR-13; BR-15,TC-18; TC-22,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Known opening-balance reconciliation","Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Known Phase 04 PAYMENT fixture",phase05_financial_reconciliation.sql,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: 60m opening outstanding minus 5m paid principal = 55m",One payment; 60m - 5m = 55m,PASS,evidence/phase05/financial_reconciliation_sanitized.jsonl,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Opening balance known from fixture, not inferred for imported loans."
+DB-07,BR-03; BR-09,TC-12; TC-13; TC-14,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Read-only cross-owner audit","Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: All 10 collateral links and 8 non-null legacy asset-loan links",phase05_data_integrity.sql,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Zero cross-owner associations",0 cross-owner collateral links and 0 cross-owner legacy links,PASS,evidence/phase05/data_integrity_sanitized.jsonl,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Owner equality is not guaranteed by ordinary independent foreign keys."
+DB-08,BR-16; BR-17; BR-18; BR-19,TC-15; TC-23; TC-24; TC-25; TC-26,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Direct DB ratios/score/risk","Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Known Phase 04 DTI/LTV/EQUAL and fresh Phase 05 credit fixture",phase05_financial_reconciliation.sql; run_concurrency_tests.py,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: DTI .28; LTV .6/.3 distinct IDs; score 794; null/UNKNOWN; boundary LOW/MEDIUM/MEDIUM/HIGH",All direct DB values match; 1 and 2 distinct collateral IDs respectively,PASS,evidence/phase05/financial_reconciliation_sanitized.jsonl; evidence/phase05/concurrency_and_credit_sanitized.json,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Cumulative DB-08 coverage FULLY EXECUTED; raw DTI threshold classification precedes stored ratio rounding."
+DB-09,BR-03; BR-11; BR-13; BR-17,TC-04; TC-13; TC-18,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Metadata, orphan and rollback constraint tests","Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Public schema and synthetic CON-01 fixture",phase05_data_integrity.sql; phase05_constraint_testing.sql,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Core PK/FKs and unique constraints present; no orphans; SQLSTATE 23505 and 23503","21 PK, 23 validated FK; required unique constraints present; 0 relevant orphans; expected SQLSTATEs",PASS,evidence/phase05/data_integrity_sanitized.jsonl; evidence/phase05/constraint_transaction_sanitized.txt,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Constraint tests explicitly supplied negative IDs and rolled back; sequences were not consumed."
+DB-10,BR-13; BR-15,TC-18,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Database-level transaction rollback","Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Dedicated synthetic CON-01 loan and related rows",phase05_constraint_testing.sql,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Temporary +1 change visible inside transaction; before/after row fingerprints equal",55m -> 55m+1 -> 55m; loan/schedule/payment row hashes and counts match after rollback,PASS,evidence/phase05/constraint_transaction_sanitized.txt,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Database-level only; not proof of Express repayment rollback."
+DB-10-APP,BR-13; BR-15,TC-18,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Application-level controlled mid-operation failure","Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Not executed",src/config/db.js:withTransaction; src/controllers/schedule.controller.js:markAsPaid,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: No partial payment, schedule, debt or next-installment state after controlled mid-operation failure",,NOT RUN,,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Existing PGlite test uses a temporary trigger; this phase prohibits adding triggers. No acceptable nontrigger fault hook identified."
+CON-01,BR-13; BR-14,TC-18; TC-19,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Barrier concurrent HTTP without key","Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Fresh synthetic CON-01 fixture",run_concurrency_tests.py,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Statuses 200 and 409; one payment, one 5m reduction, no duplicate installment",200/409; payment count 1; outstanding 55m; 2 schedules; duplicate groups 0,PASS,evidence/phase05/concurrency_and_credit_sanitized.json,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Client intervals overlap; server-side execution overlap not proven."
+CON-01-REPEAT,BR-13; BR-14,TC-18; TC-19,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Repeat barrier concurrent HTTP without key","Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Separate fresh synthetic CON-01-REPEAT fixture",run_concurrency_tests.py,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Statuses 200 and 409; one payment, one 5m reduction, no duplicate installment",200/409; payment count 1; outstanding 55m; 2 schedules; duplicate groups 0,PASS,evidence/phase05/concurrency_and_credit_sanitized.json,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Independent fresh fixture; bounded trial, not exhaustive race proof."
+CON-02,BR-13; BR-20,TC-18; TC-20,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Barrier concurrent HTTP same key","Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Separate fresh synthetic CON-02 fixture",run_concurrency_tests.py,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: One payment; 200 plus 409 in progress or 200 replay; after 409 retry replay",200/409; subsequent 200 replay true; payment count 1; outstanding 55m,PASS,evidence/phase05/concurrency_and_credit_sanitized.json,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Same idempotency key and body; server-side overlap not proven."
+CON-03,BR-13; BR-14; BR-20,TC-18; TC-21,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Barrier concurrent HTTP different keys","Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Separate fresh synthetic CON-03 fixture",run_concurrency_tests.py,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: 200/409; one payment and one 5m reduction",200/409; payment count 1; outstanding 55m; no duplicate installment,PASS,evidence/phase05/concurrency_and_credit_sanitized.json,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Different valid keys; this is not the same-key payload-mismatch case."

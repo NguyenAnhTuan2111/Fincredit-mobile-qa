@@ -1,0 +1,7 @@
+Phase 06.1 continuation; Android 16 API 36; emulator-5556; fincredit_qa_10gb.
+QA APK installation PASS: installed SHA-256 ddba41230ae19e0c77c35dfded3be6c18db7a8f14428547bd836f3d34cbf2815, matching build; /data 7.6G available after installation.
+Network isolation before authenticated UI: Wi-Fi and cellular disabled, no default network, IPv4 and IPv6 route lookups unreachable, loopback TCP 127.0.0.1:3000 through ADB reverse reachable. Firebase native provider and messaging auto-init disabled in QA merged manifest. No production endpoint was contacted.
+A prior login submission failed because of incorrect automated field entry. After correcting the email field, synthetic REPAYREADY login and new-device OTP through local backend succeeded. QA OTP and credentials excluded from evidence.
+Android profile screen showed the intended synthetic fixture and income 20,000,000 VND; direct PostgreSQL comparison confirmed matching user identity, name and income. Main shell and profile opened; home, loans and repayment schedule tabs instead displayed profile/eKYC completion gate. Gate screenshot is sanitized and visually inspected.
+Before and after UI: owned loan, outstanding 60000000, first principal 5000000, interest 600000, total 5600000, status PENDING, payment count 0. No repayment attempted, no E2E payment PASS.
+App force-stopped; ADB reverse removed; Wi-Fi and cellular restored; local health success with database connected.

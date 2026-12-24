@@ -1,0 +1,15 @@
+Phase 02 sanitized preflight and verification, 2026-12-24
+Node v26.13.0; npm 11.20.0; PostgreSQL client/server 16.16.
+Flutter 3.47.7; Dart 3.13.5. Backend node_modules present.
+Host PostgreSQL 5432 accepted connections but current OS user role did not exist. Existing server was not changed.
+Docker server 29.10.2 reachable outside sandbox; no postgres image listed.
+Private PostgreSQL cluster: Unix socket only, port 55432; database fincredit_qa.
+Schema: single-transaction psql with ON_ERROR_STOP exit 0.
+Public tables 21; primary key constraints 21; foreign key constraints 23; required core tables 8/8; loan types 5.
+Backend: initial root HTTP 200 with success true and version; health HTTP 200 with success true, database connected.
+Protected smoke results: see smoke_sanitized.json and smoke_test_results.csv.
+Git check-ignore .env: ignored; mode 600.
+No external credentials configured; backend started with a clean environment.
+No raw private service logs, fixture credentials, OTP or tokens are included in evidence.
+Final check: local /health HTTP 200 and PostgreSQL socket accepting connections.
+Android emulator booted during execution but was not listed at final check. See android_sanitized.txt.

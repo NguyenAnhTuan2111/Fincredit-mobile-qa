@@ -1,0 +1,17 @@
+--- clean/src/controllers/loan.controller.js
++++ MUT-05/src/controllers/loan.controller.js
+@@ -26,14 +26,6 @@
+     // committed payment cannot appear between this history check and deletion.
+     const loanId = id(req.params.loanId);
+     found(await one('SELECT loan_id FROM loans WHERE loan_id=$1 AND user_id=$2 FOR UPDATE', [loanId, req.user.user_id], db));
+-    if (isHardDelete) {
+-      const payment = await one(
+-        'SELECT p.payment_id FROM payments p JOIN payment_schedules s ON s.schedule_id=p.schedule_id WHERE s.loan_id=$1 LIMIT 1',
+-        [loanId],
+-        db,
+-      );
+-      if (payment) fail(409, 'Không thể xóa khoản vay đã có lịch sử thanh toán.');
+-    }
+     await db.query(
+       "DELETE FROM notifications WHERE user_id=$1 AND notification_type IN ('OVERDUE_ALERT', 'PAYMENT_REMINDER') AND schedule_id IN (SELECT schedule_id FROM payment_schedules WHERE loan_id=$2)",
+       [req.user.user_id, id(req.params.loanId)],

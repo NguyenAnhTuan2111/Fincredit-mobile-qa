@@ -1,0 +1,6 @@
+{
+  "checks": 1347,
+  "failures": [],
+  "manifest_files": 128,
+  "scope": "Artifact checks only; no HTTP or suites executed; selected patterns are not exhaustive secret detection."
+}

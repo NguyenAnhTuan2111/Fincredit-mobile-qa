@@ -1,0 +1,48 @@
+{
+  "execution_tool": "Python urllib plus psql; local PostgreSQL 16",
+  "postman_collection_executed": false,
+  "postman_collection_requests": 31,
+  "http_requests_runner": 163,
+  "http_requests_preflight": 1,
+  "http_requests_total": 164,
+  "runner_assertions": 538,
+  "runner_assertions_passed": 538,
+  "runner_assertions_failed": 0,
+  "database_aggregate_assertions": 8,
+  "database_aggregate_passed": 8,
+  "database_aggregate_failed": 0,
+  "all_automated_assertions": 546,
+  "all_automated_assertions_passed": 546,
+  "all_automated_assertions_failed": 0,
+  "functional_cases": {
+    "PASS": 26
+  },
+  "modules": {
+    "Auth": {
+      "PASS": 4
+    },
+    "Authorization": {
+      "PASS": 1
+    },
+    "Collateral": {
+      "PASS": 4
+    },
+    "Credit": {
+      "PASS": 4
+    },
+    "Loans": {
+      "PASS": 6
+    },
+    "Repayment": {
+      "PASS": 5
+    },
+    "Schedules": {
+      "PASS": 2
+    }
+  },
+  "database_specifications": {
+    "fully_executed": 7,
+    "partially_executed": 1,
+    "not_executed": 0
+  }
+}

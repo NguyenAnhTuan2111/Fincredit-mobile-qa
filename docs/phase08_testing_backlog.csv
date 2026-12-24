@@ -1,0 +1,89 @@
+Scenario ID,Module,Testing Objective,Existing Coverage Gap,Proposed Test Approach,Independent Expected Behavior or Requirement Source,Priority,Reason for Selection
+P08-01,Loans,Chặn thay đổi điều khoản không được hỗ trợ sau thanh toán,"Cần xác minh hành vi nâng cao ngoài bộ 26 ca chức năng ban đầu; xem kết quả Phase 08 riêng.
+Chi tiết kỹ thuật gốc (English): Only direct balance edit tested","Trả kỳ đầu; thử đổi lãi/kỳ hạn/tài sản; so khoản vay, schedule và payment trước/sau.","Đối chiếu oracle số học độc lập/bất biến dữ liệu và mã nguồn liên quan; không coi quy tắc suy ra là chính sách đã duyệt.
+Chi tiết kỹ thuật gốc (English): Source editLoan paid-history rejection; confirm product approval",P0,"Ưu tiên theo rủi ro tài chính, tính toàn vẹn và phạm vi bằng chứng; không tăng số ca gốc bằng retest.
+Chi tiết kỹ thuật gốc (English): Protects repayment history"
+P08-02,Loans,Bảo toàn lịch sử khi xóa cứng,"Cần xác minh hành vi nâng cao ngoài bộ 26 ca chức năng ban đầu; xem kết quả Phase 08 riêng.
+Chi tiết kỹ thuật gốc (English): Delete with paid history untested","So sánh xóa khoản chưa trả và đã trả; đối chiếu payments, schedules và liên kết.","Đối chiếu oracle số học độc lập/bất biến dữ liệu và mã nguồn liên quan; không coi quy tắc suy ra là chính sách đã duyệt.
+Chi tiết kỹ thuật gốc (English): Source deleteLoan guard; confirm intended deletion policy",P0,"Ưu tiên theo rủi ro tài chính, tính toàn vẹn và phạm vi bằng chứng; không tăng số ca gốc bằng retest.
+Chi tiết kỹ thuật gốc (English): Prevents loss of financial audit history"
+P08-03,Loans,Làm rõ đóng mềm đối với dư nợ và lịch sử,"Cần xác minh hành vi nâng cao ngoài bộ 26 ca chức năng ban đầu; xem kết quả Phase 08 riêng.
+Chi tiết kỹ thuật gốc (English): Soft delete/close not executed","Đóng các fixture riêng chưa trả/đã trả một phần; kiểm tra trạng thái, dư nợ và lịch.","Đối chiếu oracle số học độc lập/bất biến dữ liệu và mã nguồn liên quan; không coi quy tắc suy ra là chính sách đã duyệt.
+Chi tiết kỹ thuật gốc (English): Product owner must specify debt and schedule treatment; source close behavior is provisional",P0,"Ưu tiên theo rủi ro tài chính, tính toàn vẹn và phạm vi bằng chứng; không tăng số ca gốc bằng retest.
+Chi tiết kỹ thuật gốc (English): Closing a loan can hide or alter outstanding debt"
+P08-04,Repayment,Thực thi quyền sở hữu khi sửa/xóa/trả nợ,"Cần xác minh hành vi nâng cao ngoài bộ 26 ca chức năng ban đầu; xem kết quả Phase 08 riêng.
+Chi tiết kỹ thuật gốc (English): Foreign GET and link only","B thử sửa/xóa khoản vay, đổi hạn schedule và thanh toán khoản của A; so DB trước/sau.","Đối chiếu oracle số học độc lập/bất biến dữ liệu và mã nguồn liên quan; không coi quy tắc suy ra là chính sách đã duyệt.
+Chi tiết kỹ thuật gốc (English): Owner-scoped contract BR-03 inferred from source; require approval",P0,"Ưu tiên theo rủi ro tài chính, tính toàn vẹn và phạm vi bằng chứng; không tăng số ca gốc bằng retest.
+Chi tiết kỹ thuật gốc (English): Unauthorized financial changes"
+P08-05,Repayment,Rollback khi giao dịch ứng dụng lỗi giữa chừng,"Cần xác minh hành vi nâng cao ngoài bộ 26 ca chức năng ban đầu; xem kết quả Phase 08 riêng.
+Chi tiết kỹ thuật gốc (English): DB-10 only exercised database rollback",Tạo PostgreSQL/backend dùng một lần; INSERT payment qua API; gây lỗi BEFORE UPDATE chỉ sau khi payment đã tồn tại trong transaction; so snapshot; xóa trigger/DB.,"Đối chiếu oracle số học độc lập/bất biến dữ liệu và mã nguồn liên quan; không coi quy tắc suy ra là chính sách đã duyệt.
+Chi tiết kỹ thuật gốc (English): Atomicity expectation BR-13; verify authorization for fault injection",P0,"Ưu tiên theo rủi ro tài chính, tính toàn vẹn và phạm vi bằng chứng; không tăng số ca gốc bằng retest.
+Chi tiết kỹ thuật gốc (English): Detects inconsistent payment and debt after failures"
+P08-06,Schedules,Khoản đã đóng từ chối trả nợ bổ sung,"Cần xác minh hành vi nâng cao ngoài bộ 26 ca chức năng ban đầu; xem kết quả Phase 08 riêng.
+Chi tiết kỹ thuật gốc (English): Final close checked, closed negative path absent",Trả kỳ cuối; thử trả lại/replay/sửa schedule; đối chiếu payment và dư nợ.,"Đối chiếu oracle số học độc lập/bất biến dữ liệu và mã nguồn liên quan; không coi quy tắc suy ra là chính sách đã duyệt.
+Chi tiết kỹ thuật gốc (English): BR-13/15 source-derived; clarify replay contract separately",P0,"Ưu tiên theo rủi ro tài chính, tính toàn vẹn và phạm vi bằng chứng; không tăng số ca gốc bằng retest.
+Chi tiết kỹ thuật gốc (English): Prevents payments or phantom schedules on closed loans"
+P08-07,Schedules,Chuyển trạng thái quá hạn và thanh toán,"Cần xác minh hành vi nâng cao ngoài bộ 26 ca chức năng ban đầu; xem kết quả Phase 08 riêng.
+Chi tiết kỹ thuật gốc (English): Overdue paths not covered",Tạo fixture quá hạn có kiểm soát; đồng bộ; trả nợ; đối chiếu snapshot DB.,"Đối chiếu oracle số học độc lập/bất biến dữ liệu và mã nguồn liên quan; không coi quy tắc suy ra là chính sách đã duyệt.
+Chi tiết kỹ thuật gốc (English): Source refreshLoanStatus and pay eligibility; validate calendar policy",P1,"Ưu tiên theo rủi ro tài chính, tính toàn vẹn và phạm vi bằng chứng; không tăng số ca gốc bằng retest.
+Chi tiết kỹ thuật gốc (English): Overdue is a supported operational state"
+P08-08,Credit health,Cộng nghĩa vụ sắp trả của nhiều khoản vay,"Cần xác minh hành vi nâng cao ngoài bộ 26 ca chức năng ban đầu; xem kết quả Phase 08 riêng.
+Chi tiết kỹ thuật gốc (English): DTI fixtures have one loan","Tạo nhiều khoản hoạt động; cộng độc lập một kỳ sắp trả mỗi khoản, chia thu nhập; so API/DB.","Đối chiếu oracle số học độc lập/bất biến dữ liệu và mã nguồn liên quan; không coi quy tắc suy ra là chính sách đã duyệt.
+Chi tiết kỹ thuật gốc (English): Arithmetic oracle plus source selection semantics; obtain product approval",P0,"Ưu tiên theo rủi ro tài chính, tính toàn vẹn và phạm vi bằng chứng; không tăng số ca gốc bằng retest.
+Chi tiết kỹ thuật gốc (English): Multi-loan DTI can materially misstate affordability"
+P08-09,Schedules,Kiểm tra khấu hao đầy đủ với số tiền lẻ,"Cần xác minh hành vi nâng cao ngoài bộ 26 ca chức năng ban đầu; xem kết quả Phase 08 riêng.
+Chi tiết kỹ thuật gốc (English): One 3-month fractional example","Với 100.01/3, 17.09/4, 19.99/5: tính độc lập Decimal cho gốc, lãi, tổng, dư nợ và trạng thái đóng sau mỗi kỳ.","Đối chiếu oracle số học độc lập/bất biến dữ liệu và mã nguồn liên quan; không coi quy tắc suy ra là chính sách đã duyệt.
+Chi tiết kỹ thuật gốc (English): Independent Decimal calculations with approved rounding rule",P0,"Ưu tiên theo rủi ro tài chính, tính toàn vẹn và phạm vi bằng chứng; không tăng số ca gốc bằng retest.
+Chi tiết kỹ thuật gốc (English): Detects cumulative rounding drift"
+P08-10,Schedules,Năm nhuận và ngày cuối tháng,"Cần xác minh hành vi nâng cao ngoài bộ 26 ca chức năng ban đầu; xem kết quả Phase 08 riêng.
+Chi tiết kỹ thuật gốc (English): Only February/March non-leap end-month covered",Tạo fixture mới cho năm nhuận/cuối tháng; kiểm tra từng hạn kỳ được sinh tiếp.,"Đối chiếu oracle số học độc lập/bất biến dữ liệu và mã nguồn liên quan; không coi quy tắc suy ra là chính sách đã duyệt.
+Chi tiết kỹ thuật gốc (English): Calendar arithmetic; confirm day-cap policy from BR-12",P1,"Ưu tiên theo rủi ro tài chính, tính toàn vẹn và phạm vi bằng chứng; không tăng số ca gốc bằng retest.
+Chi tiết kỹ thuật gốc (English): Avoids off-by-one due dates"
+P08-11,Collateral,Xóa tài sản đang liên kết,"Cần xác minh hành vi nâng cao ngoài bộ 26 ca chức năng ban đầu; xem kết quả Phase 08 riêng.
+Chi tiết kỹ thuật gốc (English): Deletion not covered","Thử xóa tài sản của khoản đang hoạt động và khoản riêng đã đóng; so liên kết, dư nợ, tỷ lệ tín dụng.","Đối chiếu oracle số học độc lập/bất biến dữ liệu và mã nguồn liên quan; không coi quy tắc suy ra là chính sách đã duyệt.
+Chi tiết kỹ thuật gốc (English): Source deleteCollateral branches; obtain approved lifecycle policy",P0,"Ưu tiên theo rủi ro tài chính, tính toàn vẹn và phạm vi bằng chứng; không tăng số ca gốc bằng retest.
+Chi tiết kỹ thuật gốc (English): May invalidate collateral backing or leave dangling links"
+P08-12,Collateral,Tài sản dùng chung và hủy liên kết,"Cần xác minh hành vi nâng cao ngoài bộ 26 ca chức năng ban đầu; xem kết quả Phase 08 riêng.
+Chi tiết kỹ thuật gốc (English): Cap tested but association lifecycle not",Liên kết một tài sản với hai khoản cùng chủ; thay đổi tài sản qua API được hỗ trợ; đối chiếu mọi liên kết/tỷ lệ.,"Đối chiếu oracle số học độc lập/bất biến dữ liệu và mã nguồn liên quan; không coi quy tắc suy ra là chính sách đã duyệt.
+Chi tiết kỹ thuật gốc (English): Source editLoan/linkCollateral; no separate collateral update route; product semantics unapproved",P1,"Ưu tiên theo rủi ro tài chính, tính toàn vẹn và phạm vi bằng chứng; không tăng số ca gốc bằng retest.
+Chi tiết kỹ thuật gốc (English): Detects double counting and unintended association removal"
+P08-13,Credit health,Tính lại sau trả nợ và đổi tài sản,"Cần xác minh hành vi nâng cao ngoài bộ 26 ca chức năng ban đầu; xem kết quả Phase 08 riêng.
+Chi tiết kỹ thuật gốc (English): Only static credit snapshots tested",So trước/sau thanh toán và thao tác tài sản được hỗ trợ trên fixture riêng; tính DTI/LTV độc lập.,"Đối chiếu oracle số học độc lập/bất biến dữ liệu và mã nguồn liên quan; không coi quy tắc suy ra là chính sách đã duyệt.
+Chi tiết kỹ thuật gốc (English): Independent arithmetic with BR-16/17 selection rules pending approval",P0,"Ưu tiên theo rủi ro tài chính, tính toàn vẹn và phạm vi bằng chứng; không tăng số ca gốc bằng retest.
+Chi tiết kỹ thuật gốc (English): Prevents stale or inconsistent displayed risk"
+P08-14,API validation,Từ chối kiểu JSON sai và giá trị biên,"Cần xác minh hành vi nâng cao ngoài bộ 26 ca chức năng ban đầu; xem kết quả Phase 08 riêng.
+Chi tiết kỹ thuật gốc (English): Numeric min/max only","Gửi null, boolean, string, array, object, gốc cực lớn và kỳ hạn lẻ; đối chiếu số khoản vay/schedule.","Đối chiếu oracle số học độc lập/bất biến dữ liệu và mã nguồn liên quan; không coi quy tắc suy ra là chính sách đã duyệt.
+Chi tiết kỹ thuật gốc (English): Published API contract if approved; otherwise characterize coercion before asserting rejection",P1,"Ưu tiên theo rủi ro tài chính, tính toàn vẹn và phạm vi bằng chứng; không tăng số ca gốc bằng retest.
+Chi tiết kỹ thuật gốc (English): Type coercion can corrupt financial data"
+P08-15,Authentication,Đối chiếu danh tính đăng nhập với fixture độc lập,"Cần xác minh hành vi nâng cao ngoài bộ 26 ca chức năng ban đầu; xem kết quả Phase 08 riêng.
+Chi tiết kỹ thuật gốc (English): TC-02 compares login ID with profile ID from same response",Xác định trước user_id từ fixture; đăng nhập/GET hồ sơ; thử mật khẩu sai.,"Đối chiếu oracle số học độc lập/bất biến dữ liệu và mã nguồn liên quan; không coi quy tắc suy ra là chính sách đã duyệt.
+Chi tiết kỹ thuật gốc (English): Fixture identity plus approved authentication contract",P0,"Ưu tiên theo rủi ro tài chính, tính toàn vẹn và phạm vi bằng chứng; không tăng số ca gốc bằng retest.
+Chi tiết kỹ thuật gốc (English): Detects wrong-account authentication"
+P08-16,Repayment,Thanh toán đồng thời các kỳ độc lập,"Cần xác minh hành vi nâng cao ngoài bộ 26 ca chức năng ban đầu; xem kết quả Phase 08 riêng.
+Chi tiết kỹ thuật gốc (English): Races only target same installment",Thanh toán hai kỳ hợp lệ thuộc hai khoản khác nhau; ghi thời gian client và đối chiếu DB.,"Đối chiếu oracle số học độc lập/bất biến dữ liệu và mã nguồn liên quan; không coi quy tắc suy ra là chính sách đã duyệt.
+Chi tiết kỹ thuật gốc (English): BR-13 arithmetic; if ordering blocks concurrent dues document expected conflict",P1,"Ưu tiên theo rủi ro tài chính, tính toàn vẹn và phạm vi bằng chứng; không tăng số ca gốc bằng retest.
+Chi tiết kỹ thuật gốc (English): Different schedule concurrency may expose different locking behavior"
+P08-17,Repayment,Idempotency khi đổi payload và mất response,"Cần xác minh hành vi nâng cao ngoài bộ 26 ca chức năng ban đầu; xem kết quả Phase 08 riêng.
+Chi tiết kỹ thuật gốc (English): Same-key sequential and one race tested; response loss untested",Proxy chuyển tiếp pay và chỉ bỏ response sau bằng chứng commit; retry cùng payload rồi đổi payload; so payment/dư nợ.,"Đối chiếu oracle số học độc lập/bất biến dữ liệu và mã nguồn liên quan; không coi quy tắc suy ra là chính sách đã duyệt.
+Chi tiết kỹ thuật gốc (English): BR-20 inferred source behavior; require approved retry contract",P0,"Ưu tiên theo rủi ro tài chính, tính toàn vẹn và phạm vi bằng chứng; không tăng số ca gốc bằng retest.
+Chi tiết kỹ thuật gốc (English): Ambiguous success can cause duplicate financial effects"
+P08-18,Credit health,Nhánh rủi ro LTV và quá hạn,"Cần xác minh hành vi nâng cao ngoài bộ 26 ca chức năng ban đầu; xem kết quả Phase 08 riêng.
+Chi tiết kỹ thuật gốc (English): TC-26 only DTI thresholds","Fixture riêng tại 70%/85%, vừa trên ngưỡng LTV và trường hợp quá hạn; đối chiếu risk.","Đối chiếu oracle số học độc lập/bất biến dữ liệu và mã nguồn liên quan; không coi quy tắc suy ra là chính sách đã duyệt.
+Chi tiết kỹ thuật gốc (English): BR-19 source thresholds; seek owner-approved policy",P1,"Ưu tiên theo rủi ro tài chính, tính toàn vẹn và phạm vi bằng chứng; không tăng số ca gốc bằng retest.
+Chi tiết kỹ thuật gốc (English): Risk classification changes credit decisions"
+P08-19,Authorization,Thao tác tài sản liên kết khác chủ,"Cần xác minh hành vi nâng cao ngoài bộ 26 ca chức năng ban đầu; xem kết quả Phase 08 riêng.
+Chi tiết kỹ thuật gốc (English): Foreign link tested, delete untested","Người dùng khác thử xóa tài sản, liên kết tài sản và gán collateral cho khoản vay; so DB.","Đối chiếu oracle số học độc lập/bất biến dữ liệu và mã nguồn liên quan; không coi quy tắc suy ra là chính sách đã duyệt.
+Chi tiết kỹ thuật gốc (English): Owner isolation BR-03; independent before/after DB",P0,"Ưu tiên theo rủi ro tài chính, tính toàn vẹn và phạm vi bằng chứng; không tăng số ca gốc bằng retest.
+Chi tiết kỹ thuật gốc (English): Stops cross-user collateral mutation"
+P08-20,Test harness,Runner trả lỗi đúng và assertion có thể kiểm tra,"Cần xác minh hành vi nâng cao ngoài bộ 26 ca chức năng ban đầu; xem kết quả Phase 08 riêng.
+Chi tiết kỹ thuật gốc (English): Runner exit status zero despite case FAIL/BLOCKED; expected identity derived","Kiểm tra tổng hợp trạng thái, thiếu ca, route động và khử token; retest TC-02/07 riêng.","Đối chiếu oracle số học độc lập/bất biến dữ liệu và mã nguồn liên quan; không coi quy tắc suy ra là chính sách đã duyệt.
+Chi tiết kỹ thuật gốc (English): Test harness contract; no business-policy assumption",P1,"Ưu tiên theo rủi ro tài chính, tính toàn vẹn và phạm vi bằng chứng; không tăng số ca gốc bằng retest.
+Chi tiết kỹ thuật gốc (English): Prevents misleading automated pass signals"
+P08-21,Credit health,Không thu nhập hoặc thiếu lịch hợp lệ với nhiều khoản,"Cần xác minh hành vi nâng cao ngoài bộ 26 ca chức năng ban đầu; xem kết quả Phase 08 riêng.
+Chi tiết kỹ thuật gốc (English): Only zero income on one loan","Tạo hai khoản, đặt thu nhập 0; fixture khác thiếu schedule đủ điều kiện có kiểm soát; tính lại hồ sơ.","Đối chiếu oracle số học độc lập/bất biến dữ liệu và mã nguồn liên quan; không coi quy tắc suy ra là chính sách đã duyệt.
+Chi tiết kỹ thuật gốc (English): BR-16 source-derived unknown behavior pending approval",P1,"Ưu tiên theo rủi ro tài chính, tính toàn vẹn và phạm vi bằng chứng; không tăng số ca gốc bằng retest.
+Chi tiết kỹ thuật gốc (English): Unknown data must not appear as a valid ratio"
+P08-22,Loan validation,Tương tác các giới hạn vay tín chấp,"Cần xác minh hành vi nâng cao ngoài bộ 26 ca chức năng ban đầu; xem kết quả Phase 08 riêng.
+Chi tiết kỹ thuật gốc (English): Only income minimum tested","Dùng người dùng riêng cho biên tối đa 3 khoản, tổng nợ 12× thu nhập và DTI dự kiến 60%.","Đối chiếu oracle số học độc lập/bất biến dữ liệu và mã nguồn liên quan; không coi quy tắc suy ra là chính sách đã duyệt.
+Chi tiết kỹ thuật gốc (English): BR-08 source limits; require product owner approval",P1,"Ưu tiên theo rủi ro tài chính, tính toàn vẹn và phạm vi bằng chứng; không tăng số ca gốc bằng retest.
+Chi tiết kỹ thuật gốc (English): Multiple capacity rules can interact unexpectedly"

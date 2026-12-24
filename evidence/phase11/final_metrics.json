@@ -1,0 +1,66 @@
+{
+  "logical_api_operations_analyzed": 61,
+  "api_coverage_phase08_snapshot": {
+    "PARTIALLY TESTED": 17,
+    "SETUP ONLY": 3,
+    "NOT TESTED": 38,
+    "TESTED": 3
+  },
+  "public_database_tables": 21,
+  "implementation_derived_business_rules": 20,
+  "original_functional_cases": 26,
+  "original_mobile_cases": 8,
+  "advanced_scenarios": 22,
+  "phase04_initial_functional_statuses": {
+    "PASS": 26,
+    "FAIL": 0,
+    "BLOCKED": 0
+  },
+  "phase08_advanced_statuses": {
+    "PASS": 20,
+    "FAIL": 1,
+    "BLOCKED": 1
+  },
+  "phase10_functional_statuses": {
+    "PASS": 26
+  },
+  "phase10_defect_retest_groups": {
+    "PASS": 6
+  },
+  "phase10_advanced_statuses": {
+    "PASS": 6,
+    "BLOCKED": 1
+  },
+  "p0802_initial_status": "FAIL",
+  "p0802_latest_retest_status": "PASS",
+  "bug001_status": "CLOSED",
+  "bug001_verified": true,
+  "android_smoke_statuses": {
+    "PASS": 4,
+    "BLOCKED": 1
+  },
+  "mobile_statuses": {
+    "BLOCKED": 8
+  },
+  "full_mobile_e2e_statuses": {
+    "BLOCKED": 3
+  },
+  "historical_api_db_e2e_subsets_pass": 3,
+  "mutations": {
+    "KILLED": 5
+  },
+  "selected_mutation_score_percent": 100.0,
+  "rtm_original_case_execution_coverage": {
+    "FULLY EXECUTED": 15,
+    "PARTIALLY EXECUTED": 5
+  },
+  "phase05_db_result_rows_historical": {
+    "PASS": 14,
+    "NOT RUN": 1
+  },
+  "phase10_structural_checks": 144,
+  "phase10_historical_preserved_files": 52,
+  "phase10_cleaned_disposable_environments": 17,
+  "postman_collection_requests": 31,
+  "postman_collection_executed": false
+}

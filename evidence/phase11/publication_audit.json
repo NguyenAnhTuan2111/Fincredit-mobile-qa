@@ -1,0 +1,18 @@
+{
+  "public_files": 128,
+  "normalized_publication_copies": [
+    "docs/environment_setup.md",
+    "evidence/phase10/workbook_open_check.json"
+  ],
+  "normalization": "Replace operator home/workspace prefixes only in publication text copies; original evidence retained.",
+  "runtime_or_fixture_secrets_copied": false,
+  "screenshots_visually_reviewed": [
+    "evidence/phase06/MOB-SMK-02-offline-login.png",
+    "evidence/phase06_followup/profile_completion_gate.png",
+    "evidence/phase09/profile_gate.png"
+  ],
+  "binary_audit": "All XLSX XML members are inspected by validate_publication.py; screenshots inspected visually and PNG metadata inspected.",
+  "excluded": "Caches, bytecode, private preservation baseline, logs, credentials, .env, application trees, existing Git history. Nonessential Markdown phase journals, publication instructions and CV content retained outside the public tree.",
+  "approval_status": "PENDING USER REVIEW; no git init, commit or push performed",
+  "public_markdown_files": 18
+}

@@ -1,0 +1,344 @@
+{
+  "timestamp_utc": "2026-12-24T14:11:26.332230+00:00",
+  "execution_tool": "Python urllib + psql; real local PostgreSQL",
+  "postman_executed": false,
+  "http_requests": 9,
+  "assertions": 35,
+  "assertions_passed": 35,
+  "assertions_failed": 0,
+  "case_results": {
+    "TC-02": {
+      "status": "PASS",
+      "actual": "All specified assertions and variants passed.",
+      "assertions": 14,
+      "requests": 3
+    },
+    "TC-07": {
+      "status": "PASS",
+      "actual": "All specified assertions and variants passed.",
+      "assertions": 21,
+      "requests": 6
+    }
+  },
+  "checks": [
+    {
+      "case": "TC-02",
+      "assertion": "independent fixture A exists uniquely",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-02",
+      "assertion": "independent fixture B exists uniquely",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-02",
+      "assertion": "login status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-02",
+      "assertion": "login success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-02",
+      "assertion": "login access token present",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-02",
+      "assertion": "login status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-02",
+      "assertion": "login success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-02",
+      "assertion": "login access token present",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-02",
+      "assertion": "A login matches independently resolved fixture",
+      "pass": true,
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "case": "TC-02",
+      "assertion": "B login matches independently resolved fixture",
+      "pass": true,
+      "actual": 3,
+      "expected": 3
+    },
+    {
+      "case": "TC-02",
+      "assertion": "A and B independent identities",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-02",
+      "assertion": "A profile status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-02",
+      "assertion": "A profile success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-02",
+      "assertion": "profile matches independent A fixture",
+      "pass": true,
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "case": "TC-07",
+      "assertion": "synthetic registration status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-07",
+      "assertion": "synthetic registration success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-07",
+      "assertion": "registration challenge present",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-07",
+      "assertion": "synthetic OTP status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-07",
+      "assertion": "synthetic OTP success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-07",
+      "assertion": "OTP verified",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-07",
+      "assertion": "principal fixture exists",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-07",
+      "assertion": "invalid principal status",
+      "pass": true,
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "case": "TC-07",
+      "assertion": "invalid principal success flag",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "case": "TC-07",
+      "assertion": "invalid principal loan and schedule non-mutation",
+      "pass": true,
+      "actual": {
+        "loans": 0,
+        "schedules": 0
+      },
+      "expected": {
+        "loans": 0,
+        "schedules": 0
+      }
+    },
+    {
+      "case": "TC-07",
+      "assertion": "invalid principal status",
+      "pass": true,
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "case": "TC-07",
+      "assertion": "invalid principal success flag",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "case": "TC-07",
+      "assertion": "invalid principal loan and schedule non-mutation",
+      "pass": true,
+      "actual": {
+        "loans": 0,
+        "schedules": 0
+      },
+      "expected": {
+        "loans": 0,
+        "schedules": 0
+      }
+    },
+    {
+      "case": "TC-07",
+      "assertion": "invalid principal status",
+      "pass": true,
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "case": "TC-07",
+      "assertion": "invalid principal success flag",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "case": "TC-07",
+      "assertion": "invalid principal loan and schedule non-mutation",
+      "pass": true,
+      "actual": {
+        "loans": 0,
+        "schedules": 0
+      },
+      "expected": {
+        "loans": 0,
+        "schedules": 0
+      }
+    },
+    {
+      "case": "TC-07",
+      "assertion": "minimum principal status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-07",
+      "assertion": "minimum principal success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-07",
+      "assertion": "loan DB row count",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-07",
+      "assertion": "minimum principal stored",
+      "pass": true,
+      "actual": "0.01",
+      "expected": "0.01"
+    },
+    {
+      "case": "TC-07",
+      "assertion": "minimum principal schedule exists",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    }
+  ],
+  "requests": [
+    {
+      "case": "TC-02",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "case": "TC-02",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "case": "TC-02",
+      "method": "GET",
+      "path": "/user/profile",
+      "status": 200
+    },
+    {
+      "case": "TC-07",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201
+    },
+    {
+      "case": "TC-07",
+      "method": "POST",
+      "path": "/auth/verify-otp",
+      "status": 200
+    },
+    {
+      "case": "TC-07",
+      "method": "POST",
+      "path": "/loans",
+      "status": 400
+    },
+    {
+      "case": "TC-07",
+      "method": "POST",
+      "path": "/loans",
+      "status": 400
+    },
+    {
+      "case": "TC-07",
+      "method": "POST",
+      "path": "/loans",
+      "status": 400
+    },
+    {
+      "case": "TC-07",
+      "method": "POST",
+      "path": "/loans",
+      "status": 201
+    }
+  ]
+}

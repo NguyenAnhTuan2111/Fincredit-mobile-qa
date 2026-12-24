@@ -1,0 +1,8 @@
+{"check" : "DB-01", "loan_count" : 1, "all_owned" : true}
+{"check" : "DB-02", "installments" : [{"period" : 1, "principal" : 33.34, "interest" : 1.00, "total" : 34.34, "remaining" : 66.67}, {"period" : 2, "principal" : 33.34, "interest" : 0.67, "total" : 34.01, "remaining" : 33.33}, {"period" : 3, "principal" : 33.33, "interest" : 0.33, "total" : 33.66, "remaining" : 0.00}]}
+{"check" : "DB-03", "dates" : ["2027-02-28", "2027-03-31"], "duplicate_groups" : 0}
+{"check" : "DB-04", "payment_count" : 1, "matches_schedule" : true, "manual" : true, "paid" : true}
+{"check" : "DB-05", "scenarios" : [{"label" : "KEYMISMATCH", "payment_count" : 1}, {"label" : "REPLAY", "payment_count" : 1}]}
+{"check" : "DB-06", "opening_principal" : 60000000.00, "outstanding" : 55000000.00, "paid_principal" : 5000000.00, "reconciled" : true}
+{"check" : "DB-07", "mismatched_collateral_links" : 0, "mismatched_legacy_links" : 0}
+{"check" : "DB-08", "scenarios" : [{"label" : "DTI", "stored_dti" : 0.2800, "independent_dti" : 0.2800, "stored_ltv" : null, "independent_ltv" : null, "collateral_value" : null}, {"label" : "EQUAL", "stored_dti" : 0.2800, "independent_dti" : 0.2800, "stored_ltv" : 0.3000, "independent_ltv" : 0.3000, "collateral_value" : 200000000.00}, {"label" : "LTV", "stored_dti" : 0.2800, "independent_dti" : 0.2800, "stored_ltv" : 0.6000, "independent_ltv" : 0.6000, "collateral_value" : 100000000.00}]}

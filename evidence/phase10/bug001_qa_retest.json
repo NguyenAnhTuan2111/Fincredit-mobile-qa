@@ -1,0 +1,2842 @@
+[
+  {
+    "id": "BUG001-PARTIAL",
+    "status": "PASS",
+    "actual": "HTTP 409; exact before/after financial snapshots unchanged; subsequent repayment successful.",
+    "evidence": [
+      {
+        "scenario": "BUG001-PARTIAL",
+        "kind": "http",
+        "label": "POST /auth/register",
+        "status": 201,
+        "response": {
+          "success": true,
+          "message": "Thao t\u00e1c th\u00e0nh c\u00f4ng.",
+          "data": {
+            "user_id": 26
+          }
+        },
+        "replayed": null
+      },
+      {
+        "scenario": "BUG001-PARTIAL",
+        "kind": "assertion",
+        "label": "register status",
+        "passed": true,
+        "actual": 201,
+        "expected": 201
+      },
+      {
+        "scenario": "BUG001-PARTIAL",
+        "kind": "assertion",
+        "label": "register success",
+        "passed": true,
+        "actual": true,
+        "expected": true
+      },
+      {
+        "scenario": "BUG001-PARTIAL",
+        "kind": "http",
+        "label": "POST /auth/verify-otp",
+        "status": 200,
+        "response": {
+          "success": true,
+          "message": "Thao t\u00e1c th\u00e0nh c\u00f4ng.",
+          "data": {
+            "verified": true,
+            "expires_at": "2026-12-24T15:48:19.000Z",
+            "user_id": 26
+          }
+        },
+        "replayed": null
+      },
+      {
+        "scenario": "BUG001-PARTIAL",
+        "kind": "assertion",
+        "label": "OTP status",
+        "passed": true,
+        "actual": 200,
+        "expected": 200
+      },
+      {
+        "scenario": "BUG001-PARTIAL",
+        "kind": "assertion",
+        "label": "OTP success",
+        "passed": true,
+        "actual": true,
+        "expected": true
+      },
+      {
+        "scenario": "BUG001-PARTIAL",
+        "kind": "assertion",
+        "label": "fixture independently resolved by email",
+        "passed": true,
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "scenario": "BUG001-PARTIAL",
+        "kind": "assertion",
+        "label": "OTP identity matches independent DB fixture",
+        "passed": true,
+        "actual": 26,
+        "expected": 26
+      },
+      {
+        "scenario": "BUG001-PARTIAL",
+        "kind": "http",
+        "label": "POST /loans",
+        "status": 201,
+        "response": {
+          "success": true,
+          "message": "Thao t\u00e1c th\u00e0nh c\u00f4ng.",
+          "data": {
+            "loan_id": "136",
+            "user_id": 26,
+            "loan_type_id": 5,
+            "loan_name": "QA P08 loan",
+            "lender_name": "QA lender",
+            "loan_type": "OTHER",
+            "principal_amount": 60000000,
+            "interest_rate": 12,
+            "interest_method": "REDUCING_BALANCE",
+            "term_months": 12,
+            "start_date": "2028-01-31",
+            "end_date": "2029-01-31",
+            "payment_day_of_month": 31,
+            "outstanding_amount": 60000000,
+            "early_payment_fee_rate": 0,
+            "status": "ACTIVE",
+            "created_at": "2026-12-24T15:33:19.700Z",
+            "updated_at": "2026-12-24T15:33:19.700Z",
+            "contract_number": null,
+            "collaterals": [],
+            "remaining_term_months": 12,
+            "next_payment_date": "2028-02-29",
+            "next_payment_amount": 5600000,
+            "lender": "QA lender",
+            "loan_type_code": "OTHER",
+            "remaining_principal": 60000000,
+            "interest_calculation_method": "REDUCING_BALANCE",
+            "due_date": "2029-01-31",
+            "ltv_ratio": null
+          }
+        },
+        "replayed": null
+      },
+      {
+        "scenario": "BUG001-PARTIAL",
+        "kind": "assertion",
+        "label": "loan create status",
+        "passed": true,
+        "actual": 201,
+        "expected": 201
+      },
+      {
+        "scenario": "BUG001-PARTIAL",
+        "kind": "assertion",
+        "label": "loan create success",
+        "passed": true,
+        "actual": true,
+        "expected": true
+      },
+      {
+        "scenario": "BUG001-PARTIAL",
+        "kind": "http",
+        "label": "GET /payment-schedules",
+        "status": 200,
+        "response": {
+          "success": true,
+          "message": "Thao t\u00e1c th\u00e0nh c\u00f4ng.",
+          "data": [
+            {
+              "schedule_id": 52,
+              "loan_id": 136,
+              "installment_number": 1,
+              "due_date": "2028-02-29",
+              "principal_amount": 5000000,
+              "interest_amount": 600000,
+              "fee_amount": 0,
+              "total_amount": 5600000,
+              "remaining_balance": 55000000,
+              "status": "UNPAID",
+              "paid_at": null,
+              "created_at": "2026-12-24T15:33:19.700Z",
+              "loan_name": "QA P08 loan",
+              "lender_name": "QA lender",
+              "period_number": 1,
+              "principal_due": 5000000,
+              "interest_due": 600000,
+              "total_due": 5600000
+            }
+          ]
+        },
+        "replayed": null
+      },
+      {
+        "scenario": "BUG001-PARTIAL",
+        "kind": "assertion",
+        "label": "schedule list status",
+        "passed": true,
+        "actual": 200,
+        "expected": 200
+      },
+      {
+        "scenario": "BUG001-PARTIAL",
+        "kind": "assertion",
+        "label": "schedule list success",
+        "passed": true,
+        "actual": true,
+        "expected": true
+      },
+      {
+        "scenario": "BUG001-PARTIAL",
+        "kind": "assertion",
+        "label": "one initial schedule",
+        "passed": true,
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "scenario": "BUG001-PARTIAL",
+        "kind": "http",
+        "label": "POST /payment-schedules/<id>/pay",
+        "status": 200,
+        "response": {
+          "success": true,
+          "message": "Thao t\u00e1c th\u00e0nh c\u00f4ng.",
+          "data": {
+            "schedule_id": 52,
+            "loan_id": 136,
+            "installment_number": 1,
+            "due_date": "2028-02-29",
+            "principal_amount": 5000000,
+            "interest_amount": 600000,
+            "fee_amount": 0,
+            "total_amount": 5600000,
+            "remaining_balance": 55000000,
+            "status": "PAID",
+            "paid_at": "2026-12-24T15:33:19.707Z",
+            "created_at": "2026-12-24T15:33:19.700Z",
+            "period_number": 1,
+            "principal_due": 5000000,
+            "interest_due": 600000,
+            "total_due": 5600000
+          }
+        },
+        "replayed": null
+      },
+      {
+        "scenario": "BUG001-PARTIAL",
+        "kind": "assertion",
+        "label": "pay status",
+        "passed": true,
+        "actual": 200,
+        "expected": 200
+      },
+      {
+        "scenario": "BUG001-PARTIAL",
+        "kind": "assertion",
+        "label": "pay success",
+        "passed": true,
+        "actual": true,
+        "expected": true
+      },
+      {
+        "scenario": "BUG001-PARTIAL",
+        "kind": "database",
+        "label": "independent full financial snapshot",
+        "loan_id": 136,
+        "state": {
+          "loans": [
+            {
+              "loan_id": 136,
+              "user_id": 26,
+              "loan_type_id": 5,
+              "loan_name": "QA P08 loan",
+              "lender_name": "QA lender",
+              "loan_type": "OTHER",
+              "principal_amount": 60000000.0,
+              "interest_rate": 0.12,
+              "interest_method": "REDUCING_BALANCE",
+              "term_months": 12,
+              "start_date": "2028-01-31",
+              "end_date": "2029-01-31",
+              "payment_day_of_month": 31,
+              "outstanding_amount": 55000000.0,
+              "early_payment_fee_rate": 0.0,
+              "status": "ACTIVE",
+              "created_at": "2026-12-24T15:33:19.700236",
+              "updated_at": "2026-12-24T15:33:19.70674",
+              "contract_number": null
+            }
+          ],
+          "schedules": [
+            {
+              "schedule_id": 52,
+              "loan_id": 136,
+              "installment_number": 1,
+              "due_date": "2028-02-29",
+              "principal_amount": 5000000.0,
+              "interest_amount": 600000.0,
+              "fee_amount": 0.0,
+              "total_amount": 5600000.0,
+              "remaining_balance": 55000000.0,
+              "status": "PAID",
+              "paid_at": "2026-12-24T15:33:19.707",
+              "created_at": "2026-12-24T15:33:19.700236"
+            },
+            {
+              "schedule_id": 53,
+              "loan_id": 136,
+              "installment_number": 2,
+              "due_date": "2028-03-31",
+              "principal_amount": 5000000.0,
+              "interest_amount": 550000.0,
+              "fee_amount": 0.0,
+              "total_amount": 5550000.0,
+              "remaining_balance": 50000000.0,
+              "status": "PENDING",
+              "paid_at": null,
+              "created_at": "2026-12-24T15:33:19.70674"
+            }
+          ],
+          "payments": [
+            {
+              "payment_id": 19,
+              "schedule_id": 52,
+              "paid_amount": 5600000.0,
+              "paid_date": "2026-12-24T15:33:19.707",
+              "payment_method": "MANUAL",
+              "transaction_reference": null,
+              "note": null,
+              "created_at": "2026-12-24T15:33:19.70674"
+            }
+          ],
+          "links": []
+        }
+      },
+      {
+        "scenario": "BUG001-PARTIAL",
+        "kind": "assertion",
+        "label": "retest has exactly one recorded payment",
+        "passed": true,
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "scenario": "BUG001-PARTIAL",
+        "kind": "assertion",
+        "label": "retest payment lifecycle",
+        "passed": true,
+        "actual": "ACTIVE",
+        "expected": "ACTIVE"
+      },
+      {
+        "scenario": "BUG001-PARTIAL",
+        "kind": "http",
+        "label": "DELETE /loans/<id>",
+        "status": 409,
+        "response": {
+          "success": false,
+          "message": "Kh\u00f4ng th\u1ec3 x\u00f3a kho\u1ea3n vay \u0111\u00e3 c\u00f3 l\u1ecbch s\u1eed thanh to\u00e1n."
+        },
+        "replayed": null
+      },
+      {
+        "scenario": "BUG001-PARTIAL",
+        "kind": "assertion",
+        "label": "paid hard deletion rejected status",
+        "passed": true,
+        "actual": 409,
+        "expected": 409
+      },
+      {
+        "scenario": "BUG001-PARTIAL",
+        "kind": "assertion",
+        "label": "paid hard deletion rejected success",
+        "passed": true,
+        "actual": false,
+        "expected": false
+      },
+      {
+        "scenario": "BUG001-PARTIAL",
+        "kind": "database",
+        "label": "independent full financial snapshot",
+        "loan_id": 136,
+        "state": {
+          "loans": [
+            {
+              "loan_id": 136,
+              "user_id": 26,
+              "loan_type_id": 5,
+              "loan_name": "QA P08 loan",
+              "lender_name": "QA lender",
+              "loan_type": "OTHER",
+              "principal_amount": 60000000.0,
+              "interest_rate": 0.12,
+              "interest_method": "REDUCING_BALANCE",
+              "term_months": 12,
+              "start_date": "2028-01-31",
+              "end_date": "2029-01-31",
+              "payment_day_of_month": 31,
+              "outstanding_amount": 55000000.0,
+              "early_payment_fee_rate": 0.0,
+              "status": "ACTIVE",
+              "created_at": "2026-12-24T15:33:19.700236",
+              "updated_at": "2026-12-24T15:33:19.70674",
+              "contract_number": null
+            }
+          ],
+          "schedules": [
+            {
+              "schedule_id": 52,
+              "loan_id": 136,
+              "installment_number": 1,
+              "due_date": "2028-02-29",
+              "principal_amount": 5000000.0,
+              "interest_amount": 600000.0,
+              "fee_amount": 0.0,
+              "total_amount": 5600000.0,
+              "remaining_balance": 55000000.0,
+              "status": "PAID",
+              "paid_at": "2026-12-24T15:33:19.707",
+              "created_at": "2026-12-24T15:33:19.700236"
+            },
+            {
+              "schedule_id": 53,
+              "loan_id": 136,
+              "installment_number": 2,
+              "due_date": "2028-03-31",
+              "principal_amount": 5000000.0,
+              "interest_amount": 550000.0,
+              "fee_amount": 0.0,
+              "total_amount": 5550000.0,
+              "remaining_balance": 50000000.0,
+              "status": "PENDING",
+              "paid_at": null,
+              "created_at": "2026-12-24T15:33:19.70674"
+            }
+          ],
+          "payments": [
+            {
+              "payment_id": 19,
+              "schedule_id": 52,
+              "paid_amount": 5600000.0,
+              "paid_date": "2026-12-24T15:33:19.707",
+              "payment_method": "MANUAL",
+              "transaction_reference": null,
+              "note": null,
+              "created_at": "2026-12-24T15:33:19.70674"
+            }
+          ],
+          "links": []
+        }
+      },
+      {
+        "scenario": "BUG001-PARTIAL",
+        "kind": "assertion",
+        "label": "all loan schedule payment link fields preserved",
+        "passed": true,
+        "actual": {
+          "loans": [
+            {
+              "loan_id": 136,
+              "user_id": 26,
+              "loan_type_id": 5,
+              "loan_name": "QA P08 loan",
+              "lender_name": "QA lender",
+              "loan_type": "OTHER",
+              "principal_amount": 60000000.0,
+              "interest_rate": 0.12,
+              "interest_method": "REDUCING_BALANCE",
+              "term_months": 12,
+              "start_date": "2028-01-31",
+              "end_date": "2029-01-31",
+              "payment_day_of_month": 31,
+              "outstanding_amount": 55000000.0,
+              "early_payment_fee_rate": 0.0,
+              "status": "ACTIVE",
+              "created_at": "2026-12-24T15:33:19.700236",
+              "updated_at": "2026-12-24T15:33:19.70674",
+              "contract_number": null
+            }
+          ],
+          "schedules": [
+            {
+              "schedule_id": 52,
+              "loan_id": 136,
+              "installment_number": 1,
+              "due_date": "2028-02-29",
+              "principal_amount": 5000000.0,
+              "interest_amount": 600000.0,
+              "fee_amount": 0.0,
+              "total_amount": 5600000.0,
+              "remaining_balance": 55000000.0,
+              "status": "PAID",
+              "paid_at": "2026-12-24T15:33:19.707",
+              "created_at": "2026-12-24T15:33:19.700236"
+            },
+            {
+              "schedule_id": 53,
+              "loan_id": 136,
+              "installment_number": 2,
+              "due_date": "2028-03-31",
+              "principal_amount": 5000000.0,
+              "interest_amount": 550000.0,
+              "fee_amount": 0.0,
+              "total_amount": 5550000.0,
+              "remaining_balance": 50000000.0,
+              "status": "PENDING",
+              "paid_at": null,
+              "created_at": "2026-12-24T15:33:19.70674"
+            }
+          ],
+          "payments": [
+            {
+              "payment_id": 19,
+              "schedule_id": 52,
+              "paid_amount": 5600000.0,
+              "paid_date": "2026-12-24T15:33:19.707",
+              "payment_method": "MANUAL",
+              "transaction_reference": null,
+              "note": null,
+              "created_at": "2026-12-24T15:33:19.70674"
+            }
+          ],
+          "links": []
+        },
+        "expected": {
+          "loans": [
+            {
+              "loan_id": 136,
+              "user_id": 26,
+              "loan_type_id": 5,
+              "loan_name": "QA P08 loan",
+              "lender_name": "QA lender",
+              "loan_type": "OTHER",
+              "principal_amount": 60000000.0,
+              "interest_rate": 0.12,
+              "interest_method": "REDUCING_BALANCE",
+              "term_months": 12,
+              "start_date": "2028-01-31",
+              "end_date": "2029-01-31",
+              "payment_day_of_month": 31,
+              "outstanding_amount": 55000000.0,
+              "early_payment_fee_rate": 0.0,
+              "status": "ACTIVE",
+              "created_at": "2026-12-24T15:33:19.700236",
+              "updated_at": "2026-12-24T15:33:19.70674",
+              "contract_number": null
+            }
+          ],
+          "schedules": [
+            {
+              "schedule_id": 52,
+              "loan_id": 136,
+              "installment_number": 1,
+              "due_date": "2028-02-29",
+              "principal_amount": 5000000.0,
+              "interest_amount": 600000.0,
+              "fee_amount": 0.0,
+              "total_amount": 5600000.0,
+              "remaining_balance": 55000000.0,
+              "status": "PAID",
+              "paid_at": "2026-12-24T15:33:19.707",
+              "created_at": "2026-12-24T15:33:19.700236"
+            },
+            {
+              "schedule_id": 53,
+              "loan_id": 136,
+              "installment_number": 2,
+              "due_date": "2028-03-31",
+              "principal_amount": 5000000.0,
+              "interest_amount": 550000.0,
+              "fee_amount": 0.0,
+              "total_amount": 5550000.0,
+              "remaining_balance": 50000000.0,
+              "status": "PENDING",
+              "paid_at": null,
+              "created_at": "2026-12-24T15:33:19.70674"
+            }
+          ],
+          "payments": [
+            {
+              "payment_id": 19,
+              "schedule_id": 52,
+              "paid_amount": 5600000.0,
+              "paid_date": "2026-12-24T15:33:19.707",
+              "payment_method": "MANUAL",
+              "transaction_reference": null,
+              "note": null,
+              "created_at": "2026-12-24T15:33:19.70674"
+            }
+          ],
+          "links": []
+        }
+      },
+      {
+        "scenario": "BUG001-PARTIAL",
+        "kind": "assertion",
+        "label": "one next unpaid installment",
+        "passed": true,
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "scenario": "BUG001-PARTIAL",
+        "kind": "http",
+        "label": "POST /payment-schedules/<id>/pay",
+        "status": 200,
+        "response": {
+          "success": true,
+          "message": "Thao t\u00e1c th\u00e0nh c\u00f4ng.",
+          "data": {
+            "schedule_id": 53,
+            "loan_id": 136,
+            "installment_number": 2,
+            "due_date": "2028-03-31",
+            "principal_amount": 5000000,
+            "interest_amount": 550000,
+            "fee_amount": 0,
+            "total_amount": 5550000,
+            "remaining_balance": 50000000,
+            "status": "PAID",
+            "paid_at": "2026-12-24T15:33:19.925Z",
+            "created_at": "2026-12-24T15:33:19.706Z",
+            "period_number": 2,
+            "principal_due": 5000000,
+            "interest_due": 550000,
+            "total_due": 5550000
+          }
+        },
+        "replayed": null
+      },
+      {
+        "scenario": "BUG001-PARTIAL",
+        "kind": "assertion",
+        "label": "pay status",
+        "passed": true,
+        "actual": 200,
+        "expected": 200
+      },
+      {
+        "scenario": "BUG001-PARTIAL",
+        "kind": "assertion",
+        "label": "pay success",
+        "passed": true,
+        "actual": true,
+        "expected": true
+      },
+      {
+        "scenario": "BUG001-PARTIAL",
+        "kind": "database",
+        "label": "independent full financial snapshot",
+        "loan_id": 136,
+        "state": {
+          "loans": [
+            {
+              "loan_id": 136,
+              "user_id": 26,
+              "loan_type_id": 5,
+              "loan_name": "QA P08 loan",
+              "lender_name": "QA lender",
+              "loan_type": "OTHER",
+              "principal_amount": 60000000.0,
+              "interest_rate": 0.12,
+              "interest_method": "REDUCING_BALANCE",
+              "term_months": 12,
+              "start_date": "2028-01-31",
+              "end_date": "2029-01-31",
+              "payment_day_of_month": 31,
+              "outstanding_amount": 50000000.0,
+              "early_payment_fee_rate": 0.0,
+              "status": "ACTIVE",
+              "created_at": "2026-12-24T15:33:19.700236",
+              "updated_at": "2026-12-24T15:33:19.924865",
+              "contract_number": null
+            }
+          ],
+          "schedules": [
+            {
+              "schedule_id": 52,
+              "loan_id": 136,
+              "installment_number": 1,
+              "due_date": "2028-02-29",
+              "principal_amount": 5000000.0,
+              "interest_amount": 600000.0,
+              "fee_amount": 0.0,
+              "total_amount": 5600000.0,
+              "remaining_balance": 55000000.0,
+              "status": "PAID",
+              "paid_at": "2026-12-24T15:33:19.707",
+              "created_at": "2026-12-24T15:33:19.700236"
+            },
+            {
+              "schedule_id": 53,
+              "loan_id": 136,
+              "installment_number": 2,
+              "due_date": "2028-03-31",
+              "principal_amount": 5000000.0,
+              "interest_amount": 550000.0,
+              "fee_amount": 0.0,
+              "total_amount": 5550000.0,
+              "remaining_balance": 50000000.0,
+              "status": "PAID",
+              "paid_at": "2026-12-24T15:33:19.925",
+              "created_at": "2026-12-24T15:33:19.70674"
+            },
+            {
+              "schedule_id": 54,
+              "loan_id": 136,
+              "installment_number": 3,
+              "due_date": "2028-04-30",
+              "principal_amount": 5000000.0,
+              "interest_amount": 500000.0,
+              "fee_amount": 0.0,
+              "total_amount": 5500000.0,
+              "remaining_balance": 45000000.0,
+              "status": "PENDING",
+              "paid_at": null,
+              "created_at": "2026-12-24T15:33:19.924865"
+            }
+          ],
+          "payments": [
+            {
+              "payment_id": 19,
+              "schedule_id": 52,
+              "paid_amount": 5600000.0,
+              "paid_date": "2026-12-24T15:33:19.707",
+              "payment_method": "MANUAL",
+              "transaction_reference": null,
+              "note": null,
+              "created_at": "2026-12-24T15:33:19.70674"
+            },
+            {
+              "payment_id": 20,
+              "schedule_id": 53,
+              "paid_amount": 5550000.0,
+              "paid_date": "2026-12-24T15:33:19.925",
+              "payment_method": "MANUAL",
+              "transaction_reference": null,
+              "note": null,
+              "created_at": "2026-12-24T15:33:19.924865"
+            }
+          ],
+          "links": []
+        }
+      },
+      {
+        "scenario": "BUG001-PARTIAL",
+        "kind": "assertion",
+        "label": "repayment after rejected deletion works",
+        "passed": true,
+        "actual": {
+          "payments": 2,
+          "outstanding": 50000000.0
+        },
+        "expected": {
+          "payments": 2,
+          "outstanding": 50000000
+        }
+      }
+    ]
+  },
+  {
+    "id": "BUG001-FULL",
+    "status": "PASS",
+    "actual": "HTTP 409; exact before/after financial snapshots unchanged; fully repaid CLOSED loan history preserved.",
+    "evidence": [
+      {
+        "scenario": "BUG001-FULL",
+        "kind": "http",
+        "label": "POST /auth/register",
+        "status": 201,
+        "response": {
+          "success": true,
+          "message": "Thao t\u00e1c th\u00e0nh c\u00f4ng.",
+          "data": {
+            "user_id": 27
+          }
+        },
+        "replayed": null
+      },
+      {
+        "scenario": "BUG001-FULL",
+        "kind": "assertion",
+        "label": "register status",
+        "passed": true,
+        "actual": 201,
+        "expected": 201
+      },
+      {
+        "scenario": "BUG001-FULL",
+        "kind": "assertion",
+        "label": "register success",
+        "passed": true,
+        "actual": true,
+        "expected": true
+      },
+      {
+        "scenario": "BUG001-FULL",
+        "kind": "http",
+        "label": "POST /auth/verify-otp",
+        "status": 200,
+        "response": {
+          "success": true,
+          "message": "Thao t\u00e1c th\u00e0nh c\u00f4ng.",
+          "data": {
+            "verified": true,
+            "expires_at": "2026-12-24T15:48:20.000Z",
+            "user_id": 27
+          }
+        },
+        "replayed": null
+      },
+      {
+        "scenario": "BUG001-FULL",
+        "kind": "assertion",
+        "label": "OTP status",
+        "passed": true,
+        "actual": 200,
+        "expected": 200
+      },
+      {
+        "scenario": "BUG001-FULL",
+        "kind": "assertion",
+        "label": "OTP success",
+        "passed": true,
+        "actual": true,
+        "expected": true
+      },
+      {
+        "scenario": "BUG001-FULL",
+        "kind": "assertion",
+        "label": "fixture independently resolved by email",
+        "passed": true,
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "scenario": "BUG001-FULL",
+        "kind": "assertion",
+        "label": "OTP identity matches independent DB fixture",
+        "passed": true,
+        "actual": 27,
+        "expected": 27
+      },
+      {
+        "scenario": "BUG001-FULL",
+        "kind": "http",
+        "label": "POST /loans",
+        "status": 201,
+        "response": {
+          "success": true,
+          "message": "Thao t\u00e1c th\u00e0nh c\u00f4ng.",
+          "data": {
+            "loan_id": "137",
+            "user_id": 27,
+            "loan_type_id": 5,
+            "loan_name": "QA P08 loan",
+            "lender_name": "QA lender",
+            "loan_type": "OTHER",
+            "principal_amount": 60000000,
+            "interest_rate": 12,
+            "interest_method": "REDUCING_BALANCE",
+            "term_months": 1,
+            "start_date": "2028-01-31",
+            "end_date": "2028-02-29",
+            "payment_day_of_month": 31,
+            "outstanding_amount": 60000000,
+            "early_payment_fee_rate": 0,
+            "status": "ACTIVE",
+            "created_at": "2026-12-24T15:33:20.290Z",
+            "updated_at": "2026-12-24T15:33:20.290Z",
+            "contract_number": null,
+            "collaterals": [],
+            "remaining_term_months": 1,
+            "next_payment_date": "2028-02-29",
+            "next_payment_amount": 60600000,
+            "lender": "QA lender",
+            "loan_type_code": "OTHER",
+            "remaining_principal": 60000000,
+            "interest_calculation_method": "REDUCING_BALANCE",
+            "due_date": "2028-02-29",
+            "ltv_ratio": null
+          }
+        },
+        "replayed": null
+      },
+      {
+        "scenario": "BUG001-FULL",
+        "kind": "assertion",
+        "label": "loan create status",
+        "passed": true,
+        "actual": 201,
+        "expected": 201
+      },
+      {
+        "scenario": "BUG001-FULL",
+        "kind": "assertion",
+        "label": "loan create success",
+        "passed": true,
+        "actual": true,
+        "expected": true
+      },
+      {
+        "scenario": "BUG001-FULL",
+        "kind": "http",
+        "label": "GET /payment-schedules",
+        "status": 200,
+        "response": {
+          "success": true,
+          "message": "Thao t\u00e1c th\u00e0nh c\u00f4ng.",
+          "data": [
+            {
+              "schedule_id": 55,
+              "loan_id": 137,
+              "installment_number": 1,
+              "due_date": "2028-02-29",
+              "principal_amount": 60000000,
+              "interest_amount": 600000,
+              "fee_amount": 0,
+              "total_amount": 60600000,
+              "remaining_balance": 0,
+              "status": "UNPAID",
+              "paid_at": null,
+              "created_at": "2026-12-24T15:33:20.290Z",
+              "loan_name": "QA P08 loan",
+              "lender_name": "QA lender",
+              "period_number": 1,
+              "principal_due": 60000000,
+              "interest_due": 600000,
+              "total_due": 60600000
+            }
+          ]
+        },
+        "replayed": null
+      },
+      {
+        "scenario": "BUG001-FULL",
+        "kind": "assertion",
+        "label": "schedule list status",
+        "passed": true,
+        "actual": 200,
+        "expected": 200
+      },
+      {
+        "scenario": "BUG001-FULL",
+        "kind": "assertion",
+        "label": "schedule list success",
+        "passed": true,
+        "actual": true,
+        "expected": true
+      },
+      {
+        "scenario": "BUG001-FULL",
+        "kind": "assertion",
+        "label": "one initial schedule",
+        "passed": true,
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "scenario": "BUG001-FULL",
+        "kind": "http",
+        "label": "POST /payment-schedules/<id>/pay",
+        "status": 200,
+        "response": {
+          "success": true,
+          "message": "Thao t\u00e1c th\u00e0nh c\u00f4ng.",
+          "data": {
+            "schedule_id": 55,
+            "loan_id": 137,
+            "installment_number": 1,
+            "due_date": "2028-02-29",
+            "principal_amount": 60000000,
+            "interest_amount": 600000,
+            "fee_amount": 0,
+            "total_amount": 60600000,
+            "remaining_balance": 0,
+            "status": "PAID",
+            "paid_at": "2026-12-24T15:33:20.297Z",
+            "created_at": "2026-12-24T15:33:20.290Z",
+            "period_number": 1,
+            "principal_due": 60000000,
+            "interest_due": 600000,
+            "total_due": 60600000
+          }
+        },
+        "replayed": null
+      },
+      {
+        "scenario": "BUG001-FULL",
+        "kind": "assertion",
+        "label": "pay status",
+        "passed": true,
+        "actual": 200,
+        "expected": 200
+      },
+      {
+        "scenario": "BUG001-FULL",
+        "kind": "assertion",
+        "label": "pay success",
+        "passed": true,
+        "actual": true,
+        "expected": true
+      },
+      {
+        "scenario": "BUG001-FULL",
+        "kind": "database",
+        "label": "independent full financial snapshot",
+        "loan_id": 137,
+        "state": {
+          "loans": [
+            {
+              "loan_id": 137,
+              "user_id": 27,
+              "loan_type_id": 5,
+              "loan_name": "QA P08 loan",
+              "lender_name": "QA lender",
+              "loan_type": "OTHER",
+              "principal_amount": 60000000.0,
+              "interest_rate": 0.12,
+              "interest_method": "REDUCING_BALANCE",
+              "term_months": 1,
+              "start_date": "2028-01-31",
+              "end_date": "2028-02-29",
+              "payment_day_of_month": 31,
+              "outstanding_amount": 0.0,
+              "early_payment_fee_rate": 0.0,
+              "status": "CLOSED",
+              "created_at": "2026-12-24T15:33:20.290638",
+              "updated_at": "2026-12-24T15:33:20.296743",
+              "contract_number": null
+            }
+          ],
+          "schedules": [
+            {
+              "schedule_id": 55,
+              "loan_id": 137,
+              "installment_number": 1,
+              "due_date": "2028-02-29",
+              "principal_amount": 60000000.0,
+              "interest_amount": 600000.0,
+              "fee_amount": 0.0,
+              "total_amount": 60600000.0,
+              "remaining_balance": 0.0,
+              "status": "PAID",
+              "paid_at": "2026-12-24T15:33:20.297",
+              "created_at": "2026-12-24T15:33:20.290638"
+            }
+          ],
+          "payments": [
+            {
+              "payment_id": 21,
+              "schedule_id": 55,
+              "paid_amount": 60600000.0,
+              "paid_date": "2026-12-24T15:33:20.297",
+              "payment_method": "MANUAL",
+              "transaction_reference": null,
+              "note": null,
+              "created_at": "2026-12-24T15:33:20.296743"
+            }
+          ],
+          "links": []
+        }
+      },
+      {
+        "scenario": "BUG001-FULL",
+        "kind": "assertion",
+        "label": "retest has exactly one recorded payment",
+        "passed": true,
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "scenario": "BUG001-FULL",
+        "kind": "assertion",
+        "label": "retest payment lifecycle",
+        "passed": true,
+        "actual": "CLOSED",
+        "expected": "CLOSED"
+      },
+      {
+        "scenario": "BUG001-FULL",
+        "kind": "http",
+        "label": "DELETE /loans/<id>",
+        "status": 409,
+        "response": {
+          "success": false,
+          "message": "Kh\u00f4ng th\u1ec3 x\u00f3a kho\u1ea3n vay \u0111\u00e3 c\u00f3 l\u1ecbch s\u1eed thanh to\u00e1n."
+        },
+        "replayed": null
+      },
+      {
+        "scenario": "BUG001-FULL",
+        "kind": "assertion",
+        "label": "paid hard deletion rejected status",
+        "passed": true,
+        "actual": 409,
+        "expected": 409
+      },
+      {
+        "scenario": "BUG001-FULL",
+        "kind": "assertion",
+        "label": "paid hard deletion rejected success",
+        "passed": true,
+        "actual": false,
+        "expected": false
+      },
+      {
+        "scenario": "BUG001-FULL",
+        "kind": "database",
+        "label": "independent full financial snapshot",
+        "loan_id": 137,
+        "state": {
+          "loans": [
+            {
+              "loan_id": 137,
+              "user_id": 27,
+              "loan_type_id": 5,
+              "loan_name": "QA P08 loan",
+              "lender_name": "QA lender",
+              "loan_type": "OTHER",
+              "principal_amount": 60000000.0,
+              "interest_rate": 0.12,
+              "interest_method": "REDUCING_BALANCE",
+              "term_months": 1,
+              "start_date": "2028-01-31",
+              "end_date": "2028-02-29",
+              "payment_day_of_month": 31,
+              "outstanding_amount": 0.0,
+              "early_payment_fee_rate": 0.0,
+              "status": "CLOSED",
+              "created_at": "2026-12-24T15:33:20.290638",
+              "updated_at": "2026-12-24T15:33:20.296743",
+              "contract_number": null
+            }
+          ],
+          "schedules": [
+            {
+              "schedule_id": 55,
+              "loan_id": 137,
+              "installment_number": 1,
+              "due_date": "2028-02-29",
+              "principal_amount": 60000000.0,
+              "interest_amount": 600000.0,
+              "fee_amount": 0.0,
+              "total_amount": 60600000.0,
+              "remaining_balance": 0.0,
+              "status": "PAID",
+              "paid_at": "2026-12-24T15:33:20.297",
+              "created_at": "2026-12-24T15:33:20.290638"
+            }
+          ],
+          "payments": [
+            {
+              "payment_id": 21,
+              "schedule_id": 55,
+              "paid_amount": 60600000.0,
+              "paid_date": "2026-12-24T15:33:20.297",
+              "payment_method": "MANUAL",
+              "transaction_reference": null,
+              "note": null,
+              "created_at": "2026-12-24T15:33:20.296743"
+            }
+          ],
+          "links": []
+        }
+      },
+      {
+        "scenario": "BUG001-FULL",
+        "kind": "assertion",
+        "label": "all loan schedule payment link fields preserved",
+        "passed": true,
+        "actual": {
+          "loans": [
+            {
+              "loan_id": 137,
+              "user_id": 27,
+              "loan_type_id": 5,
+              "loan_name": "QA P08 loan",
+              "lender_name": "QA lender",
+              "loan_type": "OTHER",
+              "principal_amount": 60000000.0,
+              "interest_rate": 0.12,
+              "interest_method": "REDUCING_BALANCE",
+              "term_months": 1,
+              "start_date": "2028-01-31",
+              "end_date": "2028-02-29",
+              "payment_day_of_month": 31,
+              "outstanding_amount": 0.0,
+              "early_payment_fee_rate": 0.0,
+              "status": "CLOSED",
+              "created_at": "2026-12-24T15:33:20.290638",
+              "updated_at": "2026-12-24T15:33:20.296743",
+              "contract_number": null
+            }
+          ],
+          "schedules": [
+            {
+              "schedule_id": 55,
+              "loan_id": 137,
+              "installment_number": 1,
+              "due_date": "2028-02-29",
+              "principal_amount": 60000000.0,
+              "interest_amount": 600000.0,
+              "fee_amount": 0.0,
+              "total_amount": 60600000.0,
+              "remaining_balance": 0.0,
+              "status": "PAID",
+              "paid_at": "2026-12-24T15:33:20.297",
+              "created_at": "2026-12-24T15:33:20.290638"
+            }
+          ],
+          "payments": [
+            {
+              "payment_id": 21,
+              "schedule_id": 55,
+              "paid_amount": 60600000.0,
+              "paid_date": "2026-12-24T15:33:20.297",
+              "payment_method": "MANUAL",
+              "transaction_reference": null,
+              "note": null,
+              "created_at": "2026-12-24T15:33:20.296743"
+            }
+          ],
+          "links": []
+        },
+        "expected": {
+          "loans": [
+            {
+              "loan_id": 137,
+              "user_id": 27,
+              "loan_type_id": 5,
+              "loan_name": "QA P08 loan",
+              "lender_name": "QA lender",
+              "loan_type": "OTHER",
+              "principal_amount": 60000000.0,
+              "interest_rate": 0.12,
+              "interest_method": "REDUCING_BALANCE",
+              "term_months": 1,
+              "start_date": "2028-01-31",
+              "end_date": "2028-02-29",
+              "payment_day_of_month": 31,
+              "outstanding_amount": 0.0,
+              "early_payment_fee_rate": 0.0,
+              "status": "CLOSED",
+              "created_at": "2026-12-24T15:33:20.290638",
+              "updated_at": "2026-12-24T15:33:20.296743",
+              "contract_number": null
+            }
+          ],
+          "schedules": [
+            {
+              "schedule_id": 55,
+              "loan_id": 137,
+              "installment_number": 1,
+              "due_date": "2028-02-29",
+              "principal_amount": 60000000.0,
+              "interest_amount": 600000.0,
+              "fee_amount": 0.0,
+              "total_amount": 60600000.0,
+              "remaining_balance": 0.0,
+              "status": "PAID",
+              "paid_at": "2026-12-24T15:33:20.297",
+              "created_at": "2026-12-24T15:33:20.290638"
+            }
+          ],
+          "payments": [
+            {
+              "payment_id": 21,
+              "schedule_id": 55,
+              "paid_amount": 60600000.0,
+              "paid_date": "2026-12-24T15:33:20.297",
+              "payment_method": "MANUAL",
+              "transaction_reference": null,
+              "note": null,
+              "created_at": "2026-12-24T15:33:20.296743"
+            }
+          ],
+          "links": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "BUG001-UNPAID",
+    "status": "PASS",
+    "actual": "Unpaid loan hard deletion 200; no loan/schedule/payment/link remains.",
+    "evidence": [
+      {
+        "scenario": "BUG001-UNPAID",
+        "kind": "http",
+        "label": "POST /auth/register",
+        "status": 201,
+        "response": {
+          "success": true,
+          "message": "Thao t\u00e1c th\u00e0nh c\u00f4ng.",
+          "data": {
+            "user_id": 28
+          }
+        },
+        "replayed": null
+      },
+      {
+        "scenario": "BUG001-UNPAID",
+        "kind": "assertion",
+        "label": "register status",
+        "passed": true,
+        "actual": 201,
+        "expected": 201
+      },
+      {
+        "scenario": "BUG001-UNPAID",
+        "kind": "assertion",
+        "label": "register success",
+        "passed": true,
+        "actual": true,
+        "expected": true
+      },
+      {
+        "scenario": "BUG001-UNPAID",
+        "kind": "http",
+        "label": "POST /auth/verify-otp",
+        "status": 200,
+        "response": {
+          "success": true,
+          "message": "Thao t\u00e1c th\u00e0nh c\u00f4ng.",
+          "data": {
+            "verified": true,
+            "expires_at": "2026-12-24T15:48:20.000Z",
+            "user_id": 28
+          }
+        },
+        "replayed": null
+      },
+      {
+        "scenario": "BUG001-UNPAID",
+        "kind": "assertion",
+        "label": "OTP status",
+        "passed": true,
+        "actual": 200,
+        "expected": 200
+      },
+      {
+        "scenario": "BUG001-UNPAID",
+        "kind": "assertion",
+        "label": "OTP success",
+        "passed": true,
+        "actual": true,
+        "expected": true
+      },
+      {
+        "scenario": "BUG001-UNPAID",
+        "kind": "assertion",
+        "label": "fixture independently resolved by email",
+        "passed": true,
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "scenario": "BUG001-UNPAID",
+        "kind": "assertion",
+        "label": "OTP identity matches independent DB fixture",
+        "passed": true,
+        "actual": 28,
+        "expected": 28
+      },
+      {
+        "scenario": "BUG001-UNPAID",
+        "kind": "http",
+        "label": "POST /loans",
+        "status": 201,
+        "response": {
+          "success": true,
+          "message": "Thao t\u00e1c th\u00e0nh c\u00f4ng.",
+          "data": {
+            "loan_id": "138",
+            "user_id": 28,
+            "loan_type_id": 5,
+            "loan_name": "QA P08 loan",
+            "lender_name": "QA lender",
+            "loan_type": "OTHER",
+            "principal_amount": 60000000,
+            "interest_rate": 12,
+            "interest_method": "REDUCING_BALANCE",
+            "term_months": 12,
+            "start_date": "2028-01-31",
+            "end_date": "2029-01-31",
+            "payment_day_of_month": 31,
+            "outstanding_amount": 60000000,
+            "early_payment_fee_rate": 0,
+            "status": "ACTIVE",
+            "created_at": "2026-12-24T15:33:20.771Z",
+            "updated_at": "2026-12-24T15:33:20.771Z",
+            "contract_number": null,
+            "collaterals": [],
+            "remaining_term_months": 12,
+            "next_payment_date": "2028-02-29",
+            "next_payment_amount": 5600000,
+            "lender": "QA lender",
+            "loan_type_code": "OTHER",
+            "remaining_principal": 60000000,
+            "interest_calculation_method": "REDUCING_BALANCE",
+            "due_date": "2029-01-31",
+            "ltv_ratio": null
+          }
+        },
+        "replayed": null
+      },
+      {
+        "scenario": "BUG001-UNPAID",
+        "kind": "assertion",
+        "label": "loan create status",
+        "passed": true,
+        "actual": 201,
+        "expected": 201
+      },
+      {
+        "scenario": "BUG001-UNPAID",
+        "kind": "assertion",
+        "label": "loan create success",
+        "passed": true,
+        "actual": true,
+        "expected": true
+      },
+      {
+        "scenario": "BUG001-UNPAID",
+        "kind": "http",
+        "label": "GET /payment-schedules",
+        "status": 200,
+        "response": {
+          "success": true,
+          "message": "Thao t\u00e1c th\u00e0nh c\u00f4ng.",
+          "data": [
+            {
+              "schedule_id": 56,
+              "loan_id": 138,
+              "installment_number": 1,
+              "due_date": "2028-02-29",
+              "principal_amount": 5000000,
+              "interest_amount": 600000,
+              "fee_amount": 0,
+              "total_amount": 5600000,
+              "remaining_balance": 55000000,
+              "status": "UNPAID",
+              "paid_at": null,
+              "created_at": "2026-12-24T15:33:20.771Z",
+              "loan_name": "QA P08 loan",
+              "lender_name": "QA lender",
+              "period_number": 1,
+              "principal_due": 5000000,
+              "interest_due": 600000,
+              "total_due": 5600000
+            }
+          ]
+        },
+        "replayed": null
+      },
+      {
+        "scenario": "BUG001-UNPAID",
+        "kind": "assertion",
+        "label": "schedule list status",
+        "passed": true,
+        "actual": 200,
+        "expected": 200
+      },
+      {
+        "scenario": "BUG001-UNPAID",
+        "kind": "assertion",
+        "label": "schedule list success",
+        "passed": true,
+        "actual": true,
+        "expected": true
+      },
+      {
+        "scenario": "BUG001-UNPAID",
+        "kind": "assertion",
+        "label": "one initial schedule",
+        "passed": true,
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "scenario": "BUG001-UNPAID",
+        "kind": "database",
+        "label": "independent full financial snapshot",
+        "loan_id": 138,
+        "state": {
+          "loans": [
+            {
+              "loan_id": 138,
+              "user_id": 28,
+              "loan_type_id": 5,
+              "loan_name": "QA P08 loan",
+              "lender_name": "QA lender",
+              "loan_type": "OTHER",
+              "principal_amount": 60000000.0,
+              "interest_rate": 0.12,
+              "interest_method": "REDUCING_BALANCE",
+              "term_months": 12,
+              "start_date": "2028-01-31",
+              "end_date": "2029-01-31",
+              "payment_day_of_month": 31,
+              "outstanding_amount": 60000000.0,
+              "early_payment_fee_rate": 0.0,
+              "status": "ACTIVE",
+              "created_at": "2026-12-24T15:33:20.771616",
+              "updated_at": "2026-12-24T15:33:20.771616",
+              "contract_number": null
+            }
+          ],
+          "schedules": [
+            {
+              "schedule_id": 56,
+              "loan_id": 138,
+              "installment_number": 1,
+              "due_date": "2028-02-29",
+              "principal_amount": 5000000.0,
+              "interest_amount": 600000.0,
+              "fee_amount": 0.0,
+              "total_amount": 5600000.0,
+              "remaining_balance": 55000000.0,
+              "status": "PENDING",
+              "paid_at": null,
+              "created_at": "2026-12-24T15:33:20.771616"
+            }
+          ],
+          "payments": [],
+          "links": []
+        }
+      },
+      {
+        "scenario": "BUG001-UNPAID",
+        "kind": "assertion",
+        "label": "unpaid fixture has no payment",
+        "passed": true,
+        "actual": 0,
+        "expected": 0
+      },
+      {
+        "scenario": "BUG001-UNPAID",
+        "kind": "http",
+        "label": "DELETE /loans/<id>",
+        "status": 200,
+        "response": {
+          "success": true,
+          "message": "Thao t\u00e1c th\u00e0nh c\u00f4ng.",
+          "data": {
+            "loan_id": 138
+          }
+        },
+        "replayed": null
+      },
+      {
+        "scenario": "BUG001-UNPAID",
+        "kind": "assertion",
+        "label": "unpaid hard deletion allowed status",
+        "passed": true,
+        "actual": 200,
+        "expected": 200
+      },
+      {
+        "scenario": "BUG001-UNPAID",
+        "kind": "assertion",
+        "label": "unpaid hard deletion allowed success",
+        "passed": true,
+        "actual": true,
+        "expected": true
+      },
+      {
+        "scenario": "BUG001-UNPAID",
+        "kind": "database",
+        "label": "independent full financial snapshot",
+        "loan_id": 138,
+        "state": {
+          "loans": [],
+          "schedules": [],
+          "payments": [],
+          "links": []
+        }
+      },
+      {
+        "scenario": "BUG001-UNPAID",
+        "kind": "assertion",
+        "label": "unpaid loan schedules and links removed",
+        "passed": true,
+        "actual": {
+          "loans": [],
+          "schedules": [],
+          "payments": [],
+          "links": []
+        },
+        "expected": {
+          "loans": [],
+          "schedules": [],
+          "payments": [],
+          "links": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "BUG001-FOREIGN",
+    "status": "PASS",
+    "actual": "Foreign paid-loan deletion 404; no financial change.",
+    "evidence": [
+      {
+        "scenario": "BUG001-FOREIGN",
+        "kind": "http",
+        "label": "POST /auth/register",
+        "status": 201,
+        "response": {
+          "success": true,
+          "message": "Thao t\u00e1c th\u00e0nh c\u00f4ng.",
+          "data": {
+            "user_id": 29
+          }
+        },
+        "replayed": null
+      },
+      {
+        "scenario": "BUG001-FOREIGN",
+        "kind": "assertion",
+        "label": "register status",
+        "passed": true,
+        "actual": 201,
+        "expected": 201
+      },
+      {
+        "scenario": "BUG001-FOREIGN",
+        "kind": "assertion",
+        "label": "register success",
+        "passed": true,
+        "actual": true,
+        "expected": true
+      },
+      {
+        "scenario": "BUG001-FOREIGN",
+        "kind": "http",
+        "label": "POST /auth/verify-otp",
+        "status": 200,
+        "response": {
+          "success": true,
+          "message": "Thao t\u00e1c th\u00e0nh c\u00f4ng.",
+          "data": {
+            "verified": true,
+            "expires_at": "2026-12-24T15:48:21.000Z",
+            "user_id": 29
+          }
+        },
+        "replayed": null
+      },
+      {
+        "scenario": "BUG001-FOREIGN",
+        "kind": "assertion",
+        "label": "OTP status",
+        "passed": true,
+        "actual": 200,
+        "expected": 200
+      },
+      {
+        "scenario": "BUG001-FOREIGN",
+        "kind": "assertion",
+        "label": "OTP success",
+        "passed": true,
+        "actual": true,
+        "expected": true
+      },
+      {
+        "scenario": "BUG001-FOREIGN",
+        "kind": "assertion",
+        "label": "fixture independently resolved by email",
+        "passed": true,
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "scenario": "BUG001-FOREIGN",
+        "kind": "assertion",
+        "label": "OTP identity matches independent DB fixture",
+        "passed": true,
+        "actual": 29,
+        "expected": 29
+      },
+      {
+        "scenario": "BUG001-FOREIGN",
+        "kind": "http",
+        "label": "POST /auth/register",
+        "status": 201,
+        "response": {
+          "success": true,
+          "message": "Thao t\u00e1c th\u00e0nh c\u00f4ng.",
+          "data": {
+            "user_id": 30
+          }
+        },
+        "replayed": null
+      },
+      {
+        "scenario": "BUG001-FOREIGN",
+        "kind": "assertion",
+        "label": "register status",
+        "passed": true,
+        "actual": 201,
+        "expected": 201
+      },
+      {
+        "scenario": "BUG001-FOREIGN",
+        "kind": "assertion",
+        "label": "register success",
+        "passed": true,
+        "actual": true,
+        "expected": true
+      },
+      {
+        "scenario": "BUG001-FOREIGN",
+        "kind": "http",
+        "label": "POST /auth/verify-otp",
+        "status": 200,
+        "response": {
+          "success": true,
+          "message": "Thao t\u00e1c th\u00e0nh c\u00f4ng.",
+          "data": {
+            "verified": true,
+            "expires_at": "2026-12-24T15:48:21.000Z",
+            "user_id": 30
+          }
+        },
+        "replayed": null
+      },
+      {
+        "scenario": "BUG001-FOREIGN",
+        "kind": "assertion",
+        "label": "OTP status",
+        "passed": true,
+        "actual": 200,
+        "expected": 200
+      },
+      {
+        "scenario": "BUG001-FOREIGN",
+        "kind": "assertion",
+        "label": "OTP success",
+        "passed": true,
+        "actual": true,
+        "expected": true
+      },
+      {
+        "scenario": "BUG001-FOREIGN",
+        "kind": "assertion",
+        "label": "fixture independently resolved by email",
+        "passed": true,
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "scenario": "BUG001-FOREIGN",
+        "kind": "assertion",
+        "label": "OTP identity matches independent DB fixture",
+        "passed": true,
+        "actual": 30,
+        "expected": 30
+      },
+      {
+        "scenario": "BUG001-FOREIGN",
+        "kind": "http",
+        "label": "POST /loans",
+        "status": 201,
+        "response": {
+          "success": true,
+          "message": "Thao t\u00e1c th\u00e0nh c\u00f4ng.",
+          "data": {
+            "loan_id": "139",
+            "user_id": 29,
+            "loan_type_id": 5,
+            "loan_name": "QA P08 loan",
+            "lender_name": "QA lender",
+            "loan_type": "OTHER",
+            "principal_amount": 60000000,
+            "interest_rate": 12,
+            "interest_method": "REDUCING_BALANCE",
+            "term_months": 12,
+            "start_date": "2028-01-31",
+            "end_date": "2029-01-31",
+            "payment_day_of_month": 31,
+            "outstanding_amount": 60000000,
+            "early_payment_fee_rate": 0,
+            "status": "ACTIVE",
+            "created_at": "2026-12-24T15:33:21.517Z",
+            "updated_at": "2026-12-24T15:33:21.517Z",
+            "contract_number": null,
+            "collaterals": [],
+            "remaining_term_months": 12,
+            "next_payment_date": "2028-02-29",
+            "next_payment_amount": 5600000,
+            "lender": "QA lender",
+            "loan_type_code": "OTHER",
+            "remaining_principal": 60000000,
+            "interest_calculation_method": "REDUCING_BALANCE",
+            "due_date": "2029-01-31",
+            "ltv_ratio": null
+          }
+        },
+        "replayed": null
+      },
+      {
+        "scenario": "BUG001-FOREIGN",
+        "kind": "assertion",
+        "label": "loan create status",
+        "passed": true,
+        "actual": 201,
+        "expected": 201
+      },
+      {
+        "scenario": "BUG001-FOREIGN",
+        "kind": "assertion",
+        "label": "loan create success",
+        "passed": true,
+        "actual": true,
+        "expected": true
+      },
+      {
+        "scenario": "BUG001-FOREIGN",
+        "kind": "http",
+        "label": "GET /payment-schedules",
+        "status": 200,
+        "response": {
+          "success": true,
+          "message": "Thao t\u00e1c th\u00e0nh c\u00f4ng.",
+          "data": [
+            {
+              "schedule_id": 57,
+              "loan_id": 139,
+              "installment_number": 1,
+              "due_date": "2028-02-29",
+              "principal_amount": 5000000,
+              "interest_amount": 600000,
+              "fee_amount": 0,
+              "total_amount": 5600000,
+              "remaining_balance": 55000000,
+              "status": "UNPAID",
+              "paid_at": null,
+              "created_at": "2026-12-24T15:33:21.517Z",
+              "loan_name": "QA P08 loan",
+              "lender_name": "QA lender",
+              "period_number": 1,
+              "principal_due": 5000000,
+              "interest_due": 600000,
+              "total_due": 5600000
+            }
+          ]
+        },
+        "replayed": null
+      },
+      {
+        "scenario": "BUG001-FOREIGN",
+        "kind": "assertion",
+        "label": "schedule list status",
+        "passed": true,
+        "actual": 200,
+        "expected": 200
+      },
+      {
+        "scenario": "BUG001-FOREIGN",
+        "kind": "assertion",
+        "label": "schedule list success",
+        "passed": true,
+        "actual": true,
+        "expected": true
+      },
+      {
+        "scenario": "BUG001-FOREIGN",
+        "kind": "assertion",
+        "label": "one initial schedule",
+        "passed": true,
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "scenario": "BUG001-FOREIGN",
+        "kind": "http",
+        "label": "POST /payment-schedules/<id>/pay",
+        "status": 200,
+        "response": {
+          "success": true,
+          "message": "Thao t\u00e1c th\u00e0nh c\u00f4ng.",
+          "data": {
+            "schedule_id": 57,
+            "loan_id": 139,
+            "installment_number": 1,
+            "due_date": "2028-02-29",
+            "principal_amount": 5000000,
+            "interest_amount": 600000,
+            "fee_amount": 0,
+            "total_amount": 5600000,
+            "remaining_balance": 55000000,
+            "status": "PAID",
+            "paid_at": "2026-12-24T15:33:21.526Z",
+            "created_at": "2026-12-24T15:33:21.517Z",
+            "period_number": 1,
+            "principal_due": 5000000,
+            "interest_due": 600000,
+            "total_due": 5600000
+          }
+        },
+        "replayed": null
+      },
+      {
+        "scenario": "BUG001-FOREIGN",
+        "kind": "assertion",
+        "label": "pay status",
+        "passed": true,
+        "actual": 200,
+        "expected": 200
+      },
+      {
+        "scenario": "BUG001-FOREIGN",
+        "kind": "assertion",
+        "label": "pay success",
+        "passed": true,
+        "actual": true,
+        "expected": true
+      },
+      {
+        "scenario": "BUG001-FOREIGN",
+        "kind": "database",
+        "label": "independent full financial snapshot",
+        "loan_id": 139,
+        "state": {
+          "loans": [
+            {
+              "loan_id": 139,
+              "user_id": 29,
+              "loan_type_id": 5,
+              "loan_name": "QA P08 loan",
+              "lender_name": "QA lender",
+              "loan_type": "OTHER",
+              "principal_amount": 60000000.0,
+              "interest_rate": 0.12,
+              "interest_method": "REDUCING_BALANCE",
+              "term_months": 12,
+              "start_date": "2028-01-31",
+              "end_date": "2029-01-31",
+              "payment_day_of_month": 31,
+              "outstanding_amount": 55000000.0,
+              "early_payment_fee_rate": 0.0,
+              "status": "ACTIVE",
+              "created_at": "2026-12-24T15:33:21.517878",
+              "updated_at": "2026-12-24T15:33:21.52582",
+              "contract_number": null
+            }
+          ],
+          "schedules": [
+            {
+              "schedule_id": 57,
+              "loan_id": 139,
+              "installment_number": 1,
+              "due_date": "2028-02-29",
+              "principal_amount": 5000000.0,
+              "interest_amount": 600000.0,
+              "fee_amount": 0.0,
+              "total_amount": 5600000.0,
+              "remaining_balance": 55000000.0,
+              "status": "PAID",
+              "paid_at": "2026-12-24T15:33:21.526",
+              "created_at": "2026-12-24T15:33:21.517878"
+            },
+            {
+              "schedule_id": 58,
+              "loan_id": 139,
+              "installment_number": 2,
+              "due_date": "2028-03-31",
+              "principal_amount": 5000000.0,
+              "interest_amount": 550000.0,
+              "fee_amount": 0.0,
+              "total_amount": 5550000.0,
+              "remaining_balance": 50000000.0,
+              "status": "PENDING",
+              "paid_at": null,
+              "created_at": "2026-12-24T15:33:21.52582"
+            }
+          ],
+          "payments": [
+            {
+              "payment_id": 22,
+              "schedule_id": 57,
+              "paid_amount": 5600000.0,
+              "paid_date": "2026-12-24T15:33:21.526",
+              "payment_method": "MANUAL",
+              "transaction_reference": null,
+              "note": null,
+              "created_at": "2026-12-24T15:33:21.52582"
+            }
+          ],
+          "links": []
+        }
+      },
+      {
+        "scenario": "BUG001-FOREIGN",
+        "kind": "http",
+        "label": "DELETE /loans/<id>",
+        "status": 404,
+        "response": {
+          "success": false,
+          "message": "Kh\u00f4ng t\u00ecm th\u1ea5y d\u1eef li\u1ec7u."
+        },
+        "replayed": null
+      },
+      {
+        "scenario": "BUG001-FOREIGN",
+        "kind": "assertion",
+        "label": "foreign paid delete rejected status",
+        "passed": true,
+        "actual": 404,
+        "expected": 404
+      },
+      {
+        "scenario": "BUG001-FOREIGN",
+        "kind": "assertion",
+        "label": "foreign paid delete rejected success",
+        "passed": true,
+        "actual": false,
+        "expected": false
+      },
+      {
+        "scenario": "BUG001-FOREIGN",
+        "kind": "database",
+        "label": "independent full financial snapshot",
+        "loan_id": 139,
+        "state": {
+          "loans": [
+            {
+              "loan_id": 139,
+              "user_id": 29,
+              "loan_type_id": 5,
+              "loan_name": "QA P08 loan",
+              "lender_name": "QA lender",
+              "loan_type": "OTHER",
+              "principal_amount": 60000000.0,
+              "interest_rate": 0.12,
+              "interest_method": "REDUCING_BALANCE",
+              "term_months": 12,
+              "start_date": "2028-01-31",
+              "end_date": "2029-01-31",
+              "payment_day_of_month": 31,
+              "outstanding_amount": 55000000.0,
+              "early_payment_fee_rate": 0.0,
+              "status": "ACTIVE",
+              "created_at": "2026-12-24T15:33:21.517878",
+              "updated_at": "2026-12-24T15:33:21.52582",
+              "contract_number": null
+            }
+          ],
+          "schedules": [
+            {
+              "schedule_id": 57,
+              "loan_id": 139,
+              "installment_number": 1,
+              "due_date": "2028-02-29",
+              "principal_amount": 5000000.0,
+              "interest_amount": 600000.0,
+              "fee_amount": 0.0,
+              "total_amount": 5600000.0,
+              "remaining_balance": 55000000.0,
+              "status": "PAID",
+              "paid_at": "2026-12-24T15:33:21.526",
+              "created_at": "2026-12-24T15:33:21.517878"
+            },
+            {
+              "schedule_id": 58,
+              "loan_id": 139,
+              "installment_number": 2,
+              "due_date": "2028-03-31",
+              "principal_amount": 5000000.0,
+              "interest_amount": 550000.0,
+              "fee_amount": 0.0,
+              "total_amount": 5550000.0,
+              "remaining_balance": 50000000.0,
+              "status": "PENDING",
+              "paid_at": null,
+              "created_at": "2026-12-24T15:33:21.52582"
+            }
+          ],
+          "payments": [
+            {
+              "payment_id": 22,
+              "schedule_id": 57,
+              "paid_amount": 5600000.0,
+              "paid_date": "2026-12-24T15:33:21.526",
+              "payment_method": "MANUAL",
+              "transaction_reference": null,
+              "note": null,
+              "created_at": "2026-12-24T15:33:21.52582"
+            }
+          ],
+          "links": []
+        }
+      },
+      {
+        "scenario": "BUG001-FOREIGN",
+        "kind": "assertion",
+        "label": "foreign deletion leaves full financial snapshot unchanged",
+        "passed": true,
+        "actual": null,
+        "expected": null
+      }
+    ]
+  },
+  {
+    "id": "BUG001-RACE-PAY-FIRST",
+    "status": "PASS",
+    "actual": "Proven server lock overlap; {\"delete\": 409, \"pay\": 200}; final PostgreSQL state reconciled.",
+    "evidence": [
+      {
+        "scenario": "BUG001-RACE-PAY-FIRST",
+        "kind": "http",
+        "label": "POST /auth/register",
+        "status": 201,
+        "response": {
+          "success": true,
+          "message": "Thao t\u00e1c th\u00e0nh c\u00f4ng.",
+          "data": {
+            "user_id": 31
+          }
+        },
+        "replayed": null
+      },
+      {
+        "scenario": "BUG001-RACE-PAY-FIRST",
+        "kind": "assertion",
+        "label": "register status",
+        "passed": true,
+        "actual": 201,
+        "expected": 201
+      },
+      {
+        "scenario": "BUG001-RACE-PAY-FIRST",
+        "kind": "assertion",
+        "label": "register success",
+        "passed": true,
+        "actual": true,
+        "expected": true
+      },
+      {
+        "scenario": "BUG001-RACE-PAY-FIRST",
+        "kind": "http",
+        "label": "POST /auth/verify-otp",
+        "status": 200,
+        "response": {
+          "success": true,
+          "message": "Thao t\u00e1c th\u00e0nh c\u00f4ng.",
+          "data": {
+            "verified": true,
+            "expires_at": "2026-12-24T15:48:21.000Z",
+            "user_id": 31
+          }
+        },
+        "replayed": null
+      },
+      {
+        "scenario": "BUG001-RACE-PAY-FIRST",
+        "kind": "assertion",
+        "label": "OTP status",
+        "passed": true,
+        "actual": 200,
+        "expected": 200
+      },
+      {
+        "scenario": "BUG001-RACE-PAY-FIRST",
+        "kind": "assertion",
+        "label": "OTP success",
+        "passed": true,
+        "actual": true,
+        "expected": true
+      },
+      {
+        "scenario": "BUG001-RACE-PAY-FIRST",
+        "kind": "assertion",
+        "label": "fixture independently resolved by email",
+        "passed": true,
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "scenario": "BUG001-RACE-PAY-FIRST",
+        "kind": "assertion",
+        "label": "OTP identity matches independent DB fixture",
+        "passed": true,
+        "actual": 31,
+        "expected": 31
+      },
+      {
+        "scenario": "BUG001-RACE-PAY-FIRST",
+        "kind": "http",
+        "label": "POST /loans",
+        "status": 201,
+        "response": {
+          "success": true,
+          "message": "Thao t\u00e1c th\u00e0nh c\u00f4ng.",
+          "data": {
+            "loan_id": "140",
+            "user_id": 31,
+            "loan_type_id": 5,
+            "loan_name": "QA P08 loan",
+            "lender_name": "QA lender",
+            "loan_type": "OTHER",
+            "principal_amount": 60000000,
+            "interest_rate": 12,
+            "interest_method": "REDUCING_BALANCE",
+            "term_months": 12,
+            "start_date": "2028-01-31",
+            "end_date": "2029-01-31",
+            "payment_day_of_month": 31,
+            "outstanding_amount": 60000000,
+            "early_payment_fee_rate": 0,
+            "status": "ACTIVE",
+            "created_at": "2026-12-24T15:33:22.013Z",
+            "updated_at": "2026-12-24T15:33:22.013Z",
+            "contract_number": null,
+            "collaterals": [],
+            "remaining_term_months": 12,
+            "next_payment_date": "2028-02-29",
+            "next_payment_amount": 5600000,
+            "lender": "QA lender",
+            "loan_type_code": "OTHER",
+            "remaining_principal": 60000000,
+            "interest_calculation_method": "REDUCING_BALANCE",
+            "due_date": "2029-01-31",
+            "ltv_ratio": null
+          }
+        },
+        "replayed": null
+      },
+      {
+        "scenario": "BUG001-RACE-PAY-FIRST",
+        "kind": "assertion",
+        "label": "loan create status",
+        "passed": true,
+        "actual": 201,
+        "expected": 201
+      },
+      {
+        "scenario": "BUG001-RACE-PAY-FIRST",
+        "kind": "assertion",
+        "label": "loan create success",
+        "passed": true,
+        "actual": true,
+        "expected": true
+      },
+      {
+        "scenario": "BUG001-RACE-PAY-FIRST",
+        "kind": "http",
+        "label": "GET /payment-schedules",
+        "status": 200,
+        "response": {
+          "success": true,
+          "message": "Thao t\u00e1c th\u00e0nh c\u00f4ng.",
+          "data": [
+            {
+              "schedule_id": 59,
+              "loan_id": 140,
+              "installment_number": 1,
+              "due_date": "2028-02-29",
+              "principal_amount": 5000000,
+              "interest_amount": 600000,
+              "fee_amount": 0,
+              "total_amount": 5600000,
+              "remaining_balance": 55000000,
+              "status": "UNPAID",
+              "paid_at": null,
+              "created_at": "2026-12-24T15:33:22.013Z",
+              "loan_name": "QA P08 loan",
+              "lender_name": "QA lender",
+              "period_number": 1,
+              "principal_due": 5000000,
+              "interest_due": 600000,
+              "total_due": 5600000
+            }
+          ]
+        },
+        "replayed": null
+      },
+      {
+        "scenario": "BUG001-RACE-PAY-FIRST",
+        "kind": "assertion",
+        "label": "schedule list status",
+        "passed": true,
+        "actual": 200,
+        "expected": 200
+      },
+      {
+        "scenario": "BUG001-RACE-PAY-FIRST",
+        "kind": "assertion",
+        "label": "schedule list success",
+        "passed": true,
+        "actual": true,
+        "expected": true
+      },
+      {
+        "scenario": "BUG001-RACE-PAY-FIRST",
+        "kind": "assertion",
+        "label": "one initial schedule",
+        "passed": true,
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "scenario": "BUG001-RACE-PAY-FIRST",
+        "kind": "concurrency",
+        "label": "both backend transactions blocked on loan lock before coordinator release",
+        "first_enqueued": "pay",
+        "first_waiters": [
+          {
+            "pid": 128498,
+            "wait_event_type": "Lock",
+            "wait_event": "transactionid",
+            "query": "SELECT * FROM loans WHERE loan_id=$1 AND user_id=$2 FOR UPDATE"
+          }
+        ],
+        "both_waiters": [
+          {
+            "pid": 128498,
+            "wait_event_type": "Lock",
+            "wait_event": "transactionid",
+            "query": "SELECT * FROM loans WHERE loan_id=$1 AND user_id=$2 FOR UPDATE"
+          },
+          {
+            "pid": 128508,
+            "wait_event_type": "Lock",
+            "wait_event": "tuple",
+            "query": "SELECT loan_id FROM loans WHERE loan_id=$1 AND user_id=$2 FOR UPDATE"
+          }
+        ],
+        "server_overlap_proven": true
+      },
+      {
+        "scenario": "BUG001-RACE-PAY-FIRST",
+        "kind": "http",
+        "label": "POST /payment-schedules/<id>/pay",
+        "status": 200,
+        "response": {
+          "success": true,
+          "message": "Thao t\u00e1c th\u00e0nh c\u00f4ng.",
+          "data": {
+            "schedule_id": 59,
+            "loan_id": 140,
+            "installment_number": 1,
+            "due_date": "2028-02-29",
+            "principal_amount": 5000000,
+            "interest_amount": 600000,
+            "fee_amount": 0,
+            "total_amount": 5600000,
+            "remaining_balance": 55000000,
+            "status": "PAID",
+            "paid_at": "2026-12-24T15:33:22.100Z",
+            "created_at": "2026-12-24T15:33:22.013Z",
+            "period_number": 1,
+            "principal_due": 5000000,
+            "interest_due": 600000,
+            "total_due": 5600000
+          }
+        },
+        "replayed": null
+      },
+      {
+        "scenario": "BUG001-RACE-PAY-FIRST",
+        "kind": "http",
+        "label": "DELETE /loans/<id>",
+        "status": 409,
+        "response": {
+          "success": false,
+          "message": "Kh\u00f4ng th\u1ec3 x\u00f3a kho\u1ea3n vay \u0111\u00e3 c\u00f3 l\u1ecbch s\u1eed thanh to\u00e1n."
+        },
+        "replayed": null
+      },
+      {
+        "scenario": "BUG001-RACE-PAY-FIRST",
+        "kind": "concurrency",
+        "label": "actual HTTP outcomes",
+        "statuses": {
+          "pay": 200,
+          "delete": 409
+        }
+      },
+      {
+        "scenario": "BUG001-RACE-PAY-FIRST",
+        "kind": "database",
+        "label": "independent full financial snapshot",
+        "loan_id": 140,
+        "state": {
+          "loans": [
+            {
+              "loan_id": 140,
+              "user_id": 31,
+              "loan_type_id": 5,
+              "loan_name": "QA P08 loan",
+              "lender_name": "QA lender",
+              "loan_type": "OTHER",
+              "principal_amount": 60000000.0,
+              "interest_rate": 0.12,
+              "interest_method": "REDUCING_BALANCE",
+              "term_months": 12,
+              "start_date": "2028-01-31",
+              "end_date": "2029-01-31",
+              "payment_day_of_month": 31,
+              "outstanding_amount": 55000000.0,
+              "early_payment_fee_rate": 0.0,
+              "status": "ACTIVE",
+              "created_at": "2026-12-24T15:33:22.013008",
+              "updated_at": "2026-12-24T15:33:22.046818",
+              "contract_number": null
+            }
+          ],
+          "schedules": [
+            {
+              "schedule_id": 59,
+              "loan_id": 140,
+              "installment_number": 1,
+              "due_date": "2028-02-29",
+              "principal_amount": 5000000.0,
+              "interest_amount": 600000.0,
+              "fee_amount": 0.0,
+              "total_amount": 5600000.0,
+              "remaining_balance": 55000000.0,
+              "status": "PAID",
+              "paid_at": "2026-12-24T15:33:22.1",
+              "created_at": "2026-12-24T15:33:22.013008"
+            },
+            {
+              "schedule_id": 60,
+              "loan_id": 140,
+              "installment_number": 2,
+              "due_date": "2028-03-31",
+              "principal_amount": 5000000.0,
+              "interest_amount": 550000.0,
+              "fee_amount": 0.0,
+              "total_amount": 5550000.0,
+              "remaining_balance": 50000000.0,
+              "status": "PENDING",
+              "paid_at": null,
+              "created_at": "2026-12-24T15:33:22.046818"
+            }
+          ],
+          "payments": [
+            {
+              "payment_id": 23,
+              "schedule_id": 59,
+              "paid_amount": 5600000.0,
+              "paid_date": "2026-12-24T15:33:22.1",
+              "payment_method": "MANUAL",
+              "transaction_reference": null,
+              "note": null,
+              "created_at": "2026-12-24T15:33:22.046818"
+            }
+          ],
+          "links": []
+        }
+      },
+      {
+        "scenario": "BUG001-RACE-PAY-FIRST",
+        "kind": "assertion",
+        "label": "successful payment prevents hard deletion",
+        "passed": true,
+        "actual": {
+          "pay": 200,
+          "delete": 409
+        },
+        "expected": {
+          "pay": 200,
+          "delete": 409
+        }
+      },
+      {
+        "scenario": "BUG001-RACE-PAY-FIRST",
+        "kind": "assertion",
+        "label": "committed payment history survives concurrent deletion",
+        "passed": true,
+        "actual": {
+          "loans": [
+            {
+              "loan_id": 140,
+              "user_id": 31,
+              "loan_type_id": 5,
+              "loan_name": "QA P08 loan",
+              "lender_name": "QA lender",
+              "loan_type": "OTHER",
+              "principal_amount": 60000000.0,
+              "interest_rate": 0.12,
+              "interest_method": "REDUCING_BALANCE",
+              "term_months": 12,
+              "start_date": "2028-01-31",
+              "end_date": "2029-01-31",
+              "payment_day_of_month": 31,
+              "outstanding_amount": 55000000.0,
+              "early_payment_fee_rate": 0.0,
+              "status": "ACTIVE",
+              "created_at": "2026-12-24T15:33:22.013008",
+              "updated_at": "2026-12-24T15:33:22.046818",
+              "contract_number": null
+            }
+          ],
+          "schedules": [
+            {
+              "schedule_id": 59,
+              "loan_id": 140,
+              "installment_number": 1,
+              "due_date": "2028-02-29",
+              "principal_amount": 5000000.0,
+              "interest_amount": 600000.0,
+              "fee_amount": 0.0,
+              "total_amount": 5600000.0,
+              "remaining_balance": 55000000.0,
+              "status": "PAID",
+              "paid_at": "2026-12-24T15:33:22.1",
+              "created_at": "2026-12-24T15:33:22.013008"
+            },
+            {
+              "schedule_id": 60,
+              "loan_id": 140,
+              "installment_number": 2,
+              "due_date": "2028-03-31",
+              "principal_amount": 5000000.0,
+              "interest_amount": 550000.0,
+              "fee_amount": 0.0,
+              "total_amount": 5550000.0,
+              "remaining_balance": 50000000.0,
+              "status": "PENDING",
+              "paid_at": null,
+              "created_at": "2026-12-24T15:33:22.046818"
+            }
+          ],
+          "payments": [
+            {
+              "payment_id": 23,
+              "schedule_id": 59,
+              "paid_amount": 5600000.0,
+              "paid_date": "2026-12-24T15:33:22.1",
+              "payment_method": "MANUAL",
+              "transaction_reference": null,
+              "note": null,
+              "created_at": "2026-12-24T15:33:22.046818"
+            }
+          ],
+          "links": []
+        },
+        "expected": {
+          "loan_count": 1,
+          "payment_count": 1,
+          "outstanding": 55000000
+        }
+      }
+    ]
+  },
+  {
+    "id": "BUG001-RACE-DELETE-FIRST",
+    "status": "PASS",
+    "actual": "Proven server lock overlap; {\"delete\": 200, \"pay\": 404}; final PostgreSQL state reconciled.",
+    "evidence": [
+      {
+        "scenario": "BUG001-RACE-DELETE-FIRST",
+        "kind": "http",
+        "label": "POST /auth/register",
+        "status": 201,
+        "response": {
+          "success": true,
+          "message": "Thao t\u00e1c th\u00e0nh c\u00f4ng.",
+          "data": {
+            "user_id": 32
+          }
+        },
+        "replayed": null
+      },
+      {
+        "scenario": "BUG001-RACE-DELETE-FIRST",
+        "kind": "assertion",
+        "label": "register status",
+        "passed": true,
+        "actual": 201,
+        "expected": 201
+      },
+      {
+        "scenario": "BUG001-RACE-DELETE-FIRST",
+        "kind": "assertion",
+        "label": "register success",
+        "passed": true,
+        "actual": true,
+        "expected": true
+      },
+      {
+        "scenario": "BUG001-RACE-DELETE-FIRST",
+        "kind": "http",
+        "label": "POST /auth/verify-otp",
+        "status": 200,
+        "response": {
+          "success": true,
+          "message": "Thao t\u00e1c th\u00e0nh c\u00f4ng.",
+          "data": {
+            "verified": true,
+            "expires_at": "2026-12-24T15:48:22.000Z",
+            "user_id": 32
+          }
+        },
+        "replayed": null
+      },
+      {
+        "scenario": "BUG001-RACE-DELETE-FIRST",
+        "kind": "assertion",
+        "label": "OTP status",
+        "passed": true,
+        "actual": 200,
+        "expected": 200
+      },
+      {
+        "scenario": "BUG001-RACE-DELETE-FIRST",
+        "kind": "assertion",
+        "label": "OTP success",
+        "passed": true,
+        "actual": true,
+        "expected": true
+      },
+      {
+        "scenario": "BUG001-RACE-DELETE-FIRST",
+        "kind": "assertion",
+        "label": "fixture independently resolved by email",
+        "passed": true,
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "scenario": "BUG001-RACE-DELETE-FIRST",
+        "kind": "assertion",
+        "label": "OTP identity matches independent DB fixture",
+        "passed": true,
+        "actual": 32,
+        "expected": 32
+      },
+      {
+        "scenario": "BUG001-RACE-DELETE-FIRST",
+        "kind": "http",
+        "label": "POST /loans",
+        "status": 201,
+        "response": {
+          "success": true,
+          "message": "Thao t\u00e1c th\u00e0nh c\u00f4ng.",
+          "data": {
+            "loan_id": "141",
+            "user_id": 32,
+            "loan_type_id": 5,
+            "loan_name": "QA P08 loan",
+            "lender_name": "QA lender",
+            "loan_type": "OTHER",
+            "principal_amount": 60000000,
+            "interest_rate": 12,
+            "interest_method": "REDUCING_BALANCE",
+            "term_months": 12,
+            "start_date": "2028-01-31",
+            "end_date": "2029-01-31",
+            "payment_day_of_month": 31,
+            "outstanding_amount": 60000000,
+            "early_payment_fee_rate": 0,
+            "status": "ACTIVE",
+            "created_at": "2026-12-24T15:33:22.466Z",
+            "updated_at": "2026-12-24T15:33:22.466Z",
+            "contract_number": null,
+            "collaterals": [],
+            "remaining_term_months": 12,
+            "next_payment_date": "2028-02-29",
+            "next_payment_amount": 5600000,
+            "lender": "QA lender",
+            "loan_type_code": "OTHER",
+            "remaining_principal": 60000000,
+            "interest_calculation_method": "REDUCING_BALANCE",
+            "due_date": "2029-01-31",
+            "ltv_ratio": null
+          }
+        },
+        "replayed": null
+      },
+      {
+        "scenario": "BUG001-RACE-DELETE-FIRST",
+        "kind": "assertion",
+        "label": "loan create status",
+        "passed": true,
+        "actual": 201,
+        "expected": 201
+      },
+      {
+        "scenario": "BUG001-RACE-DELETE-FIRST",
+        "kind": "assertion",
+        "label": "loan create success",
+        "passed": true,
+        "actual": true,
+        "expected": true
+      },
+      {
+        "scenario": "BUG001-RACE-DELETE-FIRST",
+        "kind": "http",
+        "label": "GET /payment-schedules",
+        "status": 200,
+        "response": {
+          "success": true,
+          "message": "Thao t\u00e1c th\u00e0nh c\u00f4ng.",
+          "data": [
+            {
+              "schedule_id": 61,
+              "loan_id": 141,
+              "installment_number": 1,
+              "due_date": "2028-02-29",
+              "principal_amount": 5000000,
+              "interest_amount": 600000,
+              "fee_amount": 0,
+              "total_amount": 5600000,
+              "remaining_balance": 55000000,
+              "status": "UNPAID",
+              "paid_at": null,
+              "created_at": "2026-12-24T15:33:22.466Z",
+              "loan_name": "QA P08 loan",
+              "lender_name": "QA lender",
+              "period_number": 1,
+              "principal_due": 5000000,
+              "interest_due": 600000,
+              "total_due": 5600000
+            }
+          ]
+        },
+        "replayed": null
+      },
+      {
+        "scenario": "BUG001-RACE-DELETE-FIRST",
+        "kind": "assertion",
+        "label": "schedule list status",
+        "passed": true,
+        "actual": 200,
+        "expected": 200
+      },
+      {
+        "scenario": "BUG001-RACE-DELETE-FIRST",
+        "kind": "assertion",
+        "label": "schedule list success",
+        "passed": true,
+        "actual": true,
+        "expected": true
+      },
+      {
+        "scenario": "BUG001-RACE-DELETE-FIRST",
+        "kind": "assertion",
+        "label": "one initial schedule",
+        "passed": true,
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "scenario": "BUG001-RACE-DELETE-FIRST",
+        "kind": "concurrency",
+        "label": "both backend transactions blocked on loan lock before coordinator release",
+        "first_enqueued": "delete",
+        "first_waiters": [
+          {
+            "pid": 128498,
+            "wait_event_type": "Lock",
+            "wait_event": "transactionid",
+            "query": "SELECT loan_id FROM loans WHERE loan_id=$1 AND user_id=$2 FOR UPDATE"
+          }
+        ],
+        "both_waiters": [
+          {
+            "pid": 128498,
+            "wait_event_type": "Lock",
+            "wait_event": "transactionid",
+            "query": "SELECT loan_id FROM loans WHERE loan_id=$1 AND user_id=$2 FOR UPDATE"
+          },
+          {
+            "pid": 128508,
+            "wait_event_type": "Lock",
+            "wait_event": "tuple",
+            "query": "SELECT * FROM loans WHERE loan_id=$1 AND user_id=$2 FOR UPDATE"
+          }
+        ],
+        "server_overlap_proven": true
+      },
+      {
+        "scenario": "BUG001-RACE-DELETE-FIRST",
+        "kind": "http",
+        "label": "DELETE /loans/<id>",
+        "status": 200,
+        "response": {
+          "success": true,
+          "message": "Thao t\u00e1c th\u00e0nh c\u00f4ng.",
+          "data": {
+            "loan_id": 141
+          }
+        },
+        "replayed": null
+      },
+      {
+        "scenario": "BUG001-RACE-DELETE-FIRST",
+        "kind": "http",
+        "label": "POST /payment-schedules/<id>/pay",
+        "status": 404,
+        "response": {
+          "success": false,
+          "message": "Kh\u00f4ng t\u00ecm th\u1ea5y d\u1eef li\u1ec7u."
+        },
+        "replayed": null
+      },
+      {
+        "scenario": "BUG001-RACE-DELETE-FIRST",
+        "kind": "concurrency",
+        "label": "actual HTTP outcomes",
+        "statuses": {
+          "delete": 200,
+          "pay": 404
+        }
+      },
+      {
+        "scenario": "BUG001-RACE-DELETE-FIRST",
+        "kind": "database",
+        "label": "independent full financial snapshot",
+        "loan_id": 141,
+        "state": {
+          "loans": [],
+          "schedules": [],
+          "payments": [],
+          "links": []
+        }
+      },
+      {
+        "scenario": "BUG001-RACE-DELETE-FIRST",
+        "kind": "assertion",
+        "label": "delete-first rejects payment rather than erasing a successful one",
+        "passed": true,
+        "actual": {
+          "delete": 200,
+          "pay": 404
+        },
+        "expected": {
+          "delete": 200,
+          "pay": 404
+        }
+      },
+      {
+        "scenario": "BUG001-RACE-DELETE-FIRST",
+        "kind": "assertion",
+        "label": "delete-first leaves no financial records and no successful payment",
+        "passed": true,
+        "actual": {
+          "loans": [],
+          "schedules": [],
+          "payments": [],
+          "links": []
+        },
+        "expected": {
+          "loans": [],
+          "schedules": [],
+          "payments": [],
+          "links": []
+        }
+      }
+    ]
+  }
+]

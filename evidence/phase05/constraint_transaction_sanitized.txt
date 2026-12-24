@@ -1,0 +1,5 @@
+{"check" : "DB-10-before", "outstanding" : 55000000.00, "loan_row_hash" : "c967285f35659ce4c13d7d7290892336", "payment_count" : 1, "payment_rows_hash" : "c9bd51020b89bca7d19bb63549fdba07", "schedule_count" : 2, "schedule_rows_hash" : "c535d46c83b59e64e4de8bd47cff9043"}
+psql:qa-portfolio/database-testing/phase05_constraint_testing.sql:28: NOTICE:  DB-09 unique SQLSTATE=23505
+psql:qa-portfolio/database-testing/phase05_constraint_testing.sql:28: NOTICE:  DB-09 foreign key SQLSTATE=23503
+{"check" : "DB-10-during", "outstanding" : 55000001.00, "loan_row_hash" : "565319897fe611173ca54032713029a4", "payment_count" : 1, "payment_rows_hash" : "c9bd51020b89bca7d19bb63549fdba07", "schedule_count" : 2, "schedule_rows_hash" : "c535d46c83b59e64e4de8bd47cff9043"}
+{"check" : "DB-10-after", "outstanding" : 55000000.00, "loan_row_hash" : "c967285f35659ce4c13d7d7290892336", "payment_count" : 1, "payment_rows_hash" : "c9bd51020b89bca7d19bb63549fdba07", "schedule_count" : 2, "schedule_rows_hash" : "c535d46c83b59e64e4de8bd47cff9043"}

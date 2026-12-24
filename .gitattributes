@@ -1,0 +1,2 @@
+# A single space is a valid empty context line in a unified diff.
+*.diff whitespace=-blank-at-eol

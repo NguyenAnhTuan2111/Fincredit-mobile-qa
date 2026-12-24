@@ -1,0 +1,6 @@
+Device: emulator-5554, Android 16 / API 36.
+Execution: application opened with Wi-Fi and mobile data disabled; local backend TCP probe failed before launch.
+Observed empty login UI: "Chào mừng trở lại!", "Email", "Mật khẩu", "Đăng nhập", "Đăng ký ngay"; both input fields were empty.
+Screenshot: MOB-SMK-02-offline-login.png. No password, OTP, token, email or financial account details were entered or captured.
+This evidence verifies the login screen only; it does not verify authentication or backend connectivity.
+Screenshot captured: 2026-12-24 18:17:21 +07:00.

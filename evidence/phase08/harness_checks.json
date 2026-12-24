@@ -1,0 +1,54 @@
+[
+  {
+    "check": "pass",
+    "actual_exit": 0,
+    "expected_exit": 0,
+    "pass": true
+  },
+  {
+    "check": "failed",
+    "actual_exit": 1,
+    "expected_exit": 1,
+    "pass": true
+  },
+  {
+    "check": "blocked",
+    "actual_exit": 1,
+    "expected_exit": 1,
+    "pass": true
+  },
+  {
+    "check": "error",
+    "actual_exit": 1,
+    "expected_exit": 1,
+    "pass": true
+  },
+  {
+    "check": "missing",
+    "actual_exit": 1,
+    "expected_exit": 1,
+    "pass": true
+  },
+  {
+    "check": "empty",
+    "actual_exit": 1,
+    "expected_exit": 1,
+    "pass": true
+  },
+  {
+    "check": "case classifications and mismatch expected/actual",
+    "pass": true
+  },
+  {
+    "check": "all three runners use shared fail-closed aggregation",
+    "pass": true
+  },
+  {
+    "check": "advanced runner uses current isolated backend dynamically",
+    "pass": true
+  },
+  {
+    "check": "token aliases removed from captured response evidence",
+    "pass": true
+  }
+]

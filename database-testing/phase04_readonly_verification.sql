@@ -1,0 +1,24 @@
+-- Read-only verification for the latest synthetic Phase 04 fixtures only.
+-- Run with psql against the dedicated QA database. It does not output identities or tokens.
+\pset tuples_only on
+\pset format unaligned
+WITH u AS (SELECT user_id FROM users WHERE full_name='QA Synthetic ROLL' ORDER BY user_id DESC LIMIT 1)
+SELECT json_build_object('check','DB-01','loan_count',count(*),'all_owned',COALESCE(bool_and(l.user_id=u.user_id),false)) FROM loans l JOIN u ON l.user_id=u.user_id;
+WITH u AS (SELECT user_id FROM users WHERE full_name='QA Synthetic ROUNDING' ORDER BY user_id DESC LIMIT 1)
+SELECT json_build_object('check','DB-02','installments',json_agg(json_build_object('period',s.installment_number,'principal',s.principal_amount,'interest',s.interest_amount,'total',s.total_amount,'remaining',s.remaining_balance) ORDER BY s.installment_number)) FROM payment_schedules s JOIN loans l USING(loan_id) JOIN u ON l.user_id=u.user_id;
+WITH u AS (SELECT user_id FROM users WHERE full_name='QA Synthetic MONTHEND' ORDER BY user_id DESC LIMIT 1), selected AS (SELECT s.* FROM payment_schedules s JOIN loans l USING(loan_id) JOIN u ON l.user_id=u.user_id)
+SELECT json_build_object('check','DB-03','dates',(SELECT json_agg(due_date ORDER BY installment_number) FROM selected),'duplicate_groups',(SELECT count(*) FROM (SELECT loan_id,installment_number FROM selected GROUP BY loan_id,installment_number HAVING count(*)>1) d));
+WITH u AS (SELECT user_id FROM users WHERE full_name='QA Synthetic PAYMENT' ORDER BY user_id DESC LIMIT 1)
+SELECT json_build_object('check','DB-04','payment_count',count(*),'matches_schedule',COALESCE(bool_and(p.paid_amount=s.total_amount),false),'manual',COALESCE(bool_and(p.payment_method='MANUAL'),false),'paid',COALESCE(bool_and(s.status='PAID'),false)) FROM payments p JOIN payment_schedules s USING(schedule_id) JOIN loans l USING(loan_id) JOIN u ON l.user_id=u.user_id;
+WITH u AS (SELECT DISTINCT ON(full_name) user_id,full_name FROM users WHERE full_name IN ('QA Synthetic REPLAY','QA Synthetic KEYMISMATCH') ORDER BY full_name,user_id DESC)
+SELECT json_build_object('check','DB-05','scenarios',json_agg(json_build_object('label',replace(u.full_name,'QA Synthetic ',''),'payment_count',(SELECT count(*) FROM payments p JOIN payment_schedules s USING(schedule_id) JOIN loans l USING(loan_id) WHERE l.user_id=u.user_id)) ORDER BY u.full_name)) FROM u;
+WITH u AS (SELECT user_id FROM users WHERE full_name='QA Synthetic PAYMENT' ORDER BY user_id DESC LIMIT 1)
+SELECT json_build_object('check','DB-06','opening_principal',l.principal_amount,'outstanding',l.outstanding_amount,'paid_principal',s.principal_amount,'reconciled',l.principal_amount-s.principal_amount=l.outstanding_amount) FROM loans l JOIN u ON l.user_id=u.user_id JOIN payment_schedules s ON s.loan_id=l.loan_id AND s.status='PAID';
+SELECT json_build_object('check','DB-07','mismatched_collateral_links',count(*) FILTER (WHERE l.user_id<>a.user_id),'mismatched_legacy_links',(SELECT count(*) FROM assets a2 JOIN loans l2 ON a2.loan_id=l2.loan_id JOIN users u2 ON u2.user_id=a2.user_id WHERE u2.full_name LIKE 'QA Synthetic %' AND a2.user_id<>l2.user_id)) FROM loan_collaterals lc JOIN loans l ON l.loan_id=lc.loan_id JOIN assets a ON a.asset_id=lc.asset_id JOIN users u ON u.user_id=l.user_id WHERE u.full_name LIKE 'QA Synthetic %';
+WITH u AS (SELECT DISTINCT ON(full_name) user_id,full_name,monthly_income FROM users WHERE full_name IN ('QA Synthetic DTI','QA Synthetic LTV','QA Synthetic EQUAL') ORDER BY full_name,user_id DESC), vals AS (
+ SELECT u.*,p.dti_ratio,p.ltv_ratio,
+ (SELECT sum((SELECT s.total_amount FROM payment_schedules s WHERE s.loan_id=l.loan_id AND s.status<>'PAID' ORDER BY s.due_date,s.installment_number LIMIT 1)) FROM loans l WHERE l.user_id=u.user_id AND l.status IN ('ACTIVE','OVERDUE') AND l.outstanding_amount>0) AS next_dues,
+ (SELECT sum(l.outstanding_amount) FROM loans l WHERE l.user_id=u.user_id AND l.status IN ('ACTIVE','OVERDUE') AND (EXISTS(SELECT 1 FROM loan_collaterals lc WHERE lc.loan_id=l.loan_id) OR EXISTS(SELECT 1 FROM assets a WHERE a.loan_id=l.loan_id))) AS secured_debt,
+ (SELECT sum(a.asset_value) FROM assets a WHERE a.user_id=u.user_id AND (EXISTS(SELECT 1 FROM loan_collaterals lc JOIN loans l ON l.loan_id=lc.loan_id WHERE lc.asset_id=a.asset_id AND l.user_id=u.user_id AND l.status IN ('ACTIVE','OVERDUE')) OR EXISTS(SELECT 1 FROM loans l WHERE l.loan_id=a.loan_id AND l.user_id=u.user_id AND l.status IN ('ACTIVE','OVERDUE')))) AS collateral_value
+ FROM u JOIN credit_profiles p ON p.user_id=u.user_id)
+SELECT json_build_object('check','DB-08','scenarios',json_agg(json_build_object('label',replace(full_name,'QA Synthetic ',''),'stored_dti',dti_ratio,'independent_dti',round(next_dues/monthly_income,4),'stored_ltv',ltv_ratio,'independent_ltv',CASE WHEN collateral_value>0 THEN round(secured_debt/collateral_value,4) ELSE NULL END,'collateral_value',collateral_value) ORDER BY full_name)) FROM vals;

@@ -1,0 +1,34 @@
+# Runtime, credentials and private operator files
+.env
+.env.*
+*.log
+*.pid
+*.pem
+*.key
+*.p12
+*.pfx
+*service-account*.json
+*service_account*.json
+firebase-adminsdk*.json
+fixtures.json
+*-fixtures.json
+*.private.*
+private_*
+# Generated tools and application artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+.dart_tool/
+build/
+*.apk
+*.aab
+.idea/
+.vscode/
+.DS_Store
+~$*
+# Applications and their existing history are not portfolio content
+Mobile_programming/
+Mobile_programming_api/
+publication-staging/

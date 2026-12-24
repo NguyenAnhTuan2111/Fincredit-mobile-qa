@@ -1,0 +1,6 @@
+Functional statuses: {'PASS': 26}
+Mobile statuses: {'NOT RUN': 8}
+RTM coverage: {'FULLY EXECUTED': 15, 'PARTIALLY EXECUTED': 5}
+HTTP runner: 163 assertions: 538 failed: 0 DB assertions: 8 failed: 0
+Postman collection: folders 8 requests 31 scripts syntax checked 32 not executed
+Structural failures: 0

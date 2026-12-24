@@ -1,0 +1,1033 @@
+{
+  "timestamp_utc": "2026-12-24T11:18:27.075126+00:00",
+  "state": {
+    "smoke_fixture_ready": true,
+    "unpaid_repayment_fixture_ready": true,
+    "repayment_baseline": {
+      "user_id": 32,
+      "outstanding_amount": 60000000.0,
+      "status": "ACTIVE",
+      "principal_amount": 5000000.0,
+      "interest_amount": 600000.0,
+      "total_amount": 5600000.0,
+      "schedule_status": "PENDING",
+      "payment_count": 0,
+      "schedule_count": 1
+    },
+    "independent_synthetic_users": 6
+  },
+  "flows": {
+    "E2E-01": {
+      "api": "PASS",
+      "database": "PASS",
+      "mobile": "NOT RUN",
+      "before": {
+        "user_id": 33,
+        "outstanding_amount": 60000000.0,
+        "status": "ACTIVE",
+        "principal_amount": 5000000.0,
+        "interest_amount": 600000.0,
+        "total_amount": 5600000.0,
+        "schedule_status": "PENDING",
+        "payment_count": 0,
+        "schedule_count": 1
+      },
+      "after": {
+        "user_id": 33,
+        "outstanding_amount": 55000000.0,
+        "status": "ACTIVE",
+        "principal_amount": 5000000.0,
+        "interest_amount": 600000.0,
+        "total_amount": 5600000.0,
+        "schedule_status": "PAID",
+        "payment_count": 1,
+        "schedule_count": 2
+      },
+      "next_total": 5550000
+    },
+    "E2E-02": {
+      "api": "PASS",
+      "database": "PASS",
+      "mobile": "NOT RUN",
+      "foreign_get_status": 404,
+      "foreign_link_status": 404,
+      "correct_owner_link_count": 1,
+      "foreign_link_count": 0
+    },
+    "E2E-03": {
+      "api": "PASS",
+      "database": "PASS",
+      "mobile": "NOT RUN",
+      "first_ltv_percent": 60,
+      "second_ltv_percent": 30,
+      "dti_percent": 28,
+      "db": {
+        "dti_ratio": 0.28,
+        "ltv_ratio": 0.3,
+        "asset_count": 2,
+        "collateral_value": 200000000.0
+      }
+    }
+  },
+  "http_requests": 43,
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/auth/verify-otp",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/loans",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/payment-schedules",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/auth/verify-otp",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/loans",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/payment-schedules",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/auth/verify-otp",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/loans",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/payment-schedules",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/payment-schedules/<id>/pay",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/loans/<id>",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/payment-schedules",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/auth/verify-otp",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/loans",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/payment-schedules",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/auth/verify-otp",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/loans",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/payment-schedules",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/collaterals",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/collaterals/<id>/link",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/loans/<id>",
+      "status": 404
+    },
+    {
+      "method": "POST",
+      "path": "/collaterals/<id>/link",
+      "status": 404
+    },
+    {
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/auth/verify-otp",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/loans",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/payment-schedules",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/collaterals",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/collaterals/<id>/link",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/credit-profile/recalculate",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/collaterals",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/collaterals/<id>/link",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/credit-profile/recalculate",
+      "status": 200
+    }
+  ],
+  "assertions": [
+    {
+      "check": "register SMOKE HTTP",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "check": "register SMOKE success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "verify SMOKE HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "check": "verify SMOKE success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "OTP verified SMOKE",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "check": "login SMOKE HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "check": "login SMOKE success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "access token issued SMOKE",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "check": "create loan SMOKE HTTP",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "check": "create loan SMOKE success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "get schedule SMOKE HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "check": "get schedule SMOKE success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "one initial schedule SMOKE",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "check": "unique financial snapshot",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "check": "smoke baseline ownership and debt",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "check": "register REPAYREADY HTTP",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "check": "register REPAYREADY success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "verify REPAYREADY HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "check": "verify REPAYREADY success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "OTP verified REPAYREADY",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "check": "login REPAYREADY HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "check": "login REPAYREADY success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "access token issued REPAYREADY",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "check": "create loan REPAYREADY HTTP",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "check": "create loan REPAYREADY success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "get schedule REPAYREADY HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "check": "get schedule REPAYREADY success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "one initial schedule REPAYREADY",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "check": "unique financial snapshot",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "check": "unpaid mobile repayment fixture",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "check": "mobile repayment oracle",
+      "pass": true,
+      "actual": 5600000.0,
+      "expected": 5600000
+    },
+    {
+      "check": "register E2E01 HTTP",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "check": "register E2E01 success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "verify E2E01 HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "check": "verify E2E01 success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "OTP verified E2E01",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "check": "login E2E01 HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "check": "login E2E01 success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "access token issued E2E01",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "check": "create loan E2E01 HTTP",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "check": "create loan E2E01 success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "get schedule E2E01 HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "check": "get schedule E2E01 success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "one initial schedule E2E01",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "check": "unique financial snapshot",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "check": "E2E01 before",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "check": "E2E01 manual payment HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "check": "E2E01 manual payment success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "E2E01 API paid",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "check": "E2E01 read loan HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "check": "E2E01 read loan success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "E2E01 read schedules HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "check": "E2E01 read schedules success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "unique financial snapshot",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "check": "E2E01 balance",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "check": "E2E01 DB payment and rolling schedule",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "check": "E2E01 next installment",
+      "pass": true,
+      "actual": 5550000,
+      "expected": 5550000
+    },
+    {
+      "check": "register ISOLATIONA HTTP",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "check": "register ISOLATIONA success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "verify ISOLATIONA HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "check": "verify ISOLATIONA success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "OTP verified ISOLATIONA",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "check": "login ISOLATIONA HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "check": "login ISOLATIONA success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "access token issued ISOLATIONA",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "check": "create loan ISOLATIONA HTTP",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "check": "create loan ISOLATIONA success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "get schedule ISOLATIONA HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "check": "get schedule ISOLATIONA success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "one initial schedule ISOLATIONA",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "check": "register ISOLATIONB HTTP",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "check": "register ISOLATIONB success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "verify ISOLATIONB HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "check": "verify ISOLATIONB success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "OTP verified ISOLATIONB",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "check": "login ISOLATIONB HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "check": "login ISOLATIONB success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "access token issued ISOLATIONB",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "check": "create loan ISOLATIONB HTTP",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "check": "create loan ISOLATIONB success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "get schedule ISOLATIONB HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "check": "get schedule ISOLATIONB success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "one initial schedule ISOLATIONB",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "check": "create asset HTTP",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "check": "create asset success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "link collateral HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "check": "link collateral success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "E2E02 cross-user GET HTTP",
+      "pass": true,
+      "actual": 404,
+      "expected": 404
+    },
+    {
+      "check": "E2E02 cross-user GET success",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "check": "E2E02 no foreign data",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "check": "link collateral HTTP",
+      "pass": true,
+      "actual": 404,
+      "expected": 404
+    },
+    {
+      "check": "link collateral success",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "check": "E2E02 ownership link",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "check": "E2E02 rejected foreign link",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "check": "register CREDIT HTTP",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "check": "register CREDIT success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "verify CREDIT HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "check": "verify CREDIT success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "OTP verified CREDIT",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "check": "login CREDIT HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "check": "login CREDIT success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "access token issued CREDIT",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "check": "create loan CREDIT HTTP",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "check": "create loan CREDIT success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "get schedule CREDIT HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "check": "get schedule CREDIT success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "one initial schedule CREDIT",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "check": "create asset HTTP",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "check": "create asset success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "link collateral HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "check": "link collateral success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "E2E03 first credit HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "check": "E2E03 first credit success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "E2E03 first DTI/LTV",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "check": "create asset HTTP",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "check": "create asset success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "E2E03 distinct asset ids",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "check": "link collateral HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "check": "link collateral success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "E2E03 second credit HTTP",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "check": "E2E03 second credit success",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "E2E03 second DTI/LTV",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "check": "E2E03 DB ratios and assets",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    }
+  ],
+  "assertions_passed": 123,
+  "assertions_failed": 0,
+  "error": null
+}

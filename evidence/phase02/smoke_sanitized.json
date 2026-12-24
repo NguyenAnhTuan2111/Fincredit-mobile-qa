@@ -1,0 +1,46 @@
+{
+  "fixture_count": 2,
+  "fixture_notes": [],
+  "results": [
+    {
+      "id": "SMK-01",
+      "actual": "HTTP 200; success=True; version_present=True",
+      "status": "PASS"
+    },
+    {
+      "id": "SMK-02",
+      "actual": "HTTP 200; success=True; database=connected",
+      "status": "PASS"
+    },
+    {
+      "id": "SMK-03",
+      "actual": "HTTP 200; success=True; token_present=True; identity_matches=True",
+      "status": "PASS"
+    },
+    {
+      "id": "SMK-04",
+      "actual": "HTTP 200; success=True; token_present=True; identity_matches=True",
+      "status": "PASS"
+    },
+    {
+      "id": "SMK-05",
+      "actual": "HTTP 401; success=False",
+      "status": "PASS"
+    },
+    {
+      "id": "SMK-06",
+      "actual": "HTTP 200; success=True; identity_matches=True",
+      "status": "PASS"
+    },
+    {
+      "id": "SMK-07",
+      "actual": "HTTP 200; success=True; array=True; count=0",
+      "status": "PASS"
+    },
+    {
+      "id": "SMK-08",
+      "actual": "recalculate HTTP 200; GET HTTP 200; success=True; score_field=True; risk_field=True",
+      "status": "PASS"
+    }
+  ]
+}

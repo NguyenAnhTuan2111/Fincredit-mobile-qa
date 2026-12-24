@@ -1,0 +1,5197 @@
+{
+  "timestamp_utc": "2026-12-24T15:33:19.442372+00:00",
+  "case_results": {
+    "TC-02": {
+      "status": "PASS",
+      "actual": "All specified assertions and variants passed.",
+      "assertions": 14,
+      "requests": 3
+    },
+    "TC-03": {
+      "status": "PASS",
+      "actual": "All specified assertions and variants passed.",
+      "assertions": 6,
+      "requests": 2
+    },
+    "TC-04": {
+      "status": "PASS",
+      "actual": "All specified assertions and variants passed.",
+      "assertions": 12,
+      "requests": 3
+    },
+    "TC-05": {
+      "status": "PASS",
+      "actual": "All specified assertions and variants passed.",
+      "assertions": 14,
+      "requests": 5
+    },
+    "TC-06": {
+      "status": "PASS",
+      "actual": "All specified assertions and variants passed.",
+      "assertions": 22,
+      "requests": 4
+    },
+    "TC-16": {
+      "status": "PASS",
+      "actual": "All specified assertions and variants passed.",
+      "assertions": 24,
+      "requests": 5
+    },
+    "TC-17": {
+      "status": "PASS",
+      "actual": "All specified assertions and variants passed.",
+      "assertions": 18,
+      "requests": 5
+    },
+    "TC-18": {
+      "status": "PASS",
+      "actual": "All specified assertions and variants passed.",
+      "assertions": 29,
+      "requests": 5
+    },
+    "TC-19": {
+      "status": "PASS",
+      "actual": "All specified assertions and variants passed.",
+      "assertions": 21,
+      "requests": 6
+    },
+    "TC-20": {
+      "status": "PASS",
+      "actual": "All specified assertions and variants passed.",
+      "assertions": 23,
+      "requests": 6
+    },
+    "TC-21": {
+      "status": "PASS",
+      "actual": "All specified assertions and variants passed.",
+      "assertions": 21,
+      "requests": 6
+    },
+    "TC-22": {
+      "status": "PASS",
+      "actual": "All specified assertions and variants passed.",
+      "assertions": 19,
+      "requests": 5
+    },
+    "TC-12": {
+      "status": "PASS",
+      "actual": "All specified assertions and variants passed.",
+      "assertions": 19,
+      "requests": 6
+    },
+    "TC-13": {
+      "status": "PASS",
+      "actual": "All specified assertions and variants passed.",
+      "assertions": 7,
+      "requests": 2
+    },
+    "TC-14": {
+      "status": "PASS",
+      "actual": "All specified assertions and variants passed.",
+      "assertions": 46,
+      "requests": 16
+    },
+    "TC-15": {
+      "status": "PASS",
+      "actual": "All specified assertions and variants passed.",
+      "assertions": 35,
+      "requests": 12
+    },
+    "TC-23": {
+      "status": "PASS",
+      "actual": "All specified assertions and variants passed.",
+      "assertions": 21,
+      "requests": 6
+    },
+    "TC-24": {
+      "status": "PASS",
+      "actual": "All specified assertions and variants passed.",
+      "assertions": 26,
+      "requests": 8
+    },
+    "TC-25": {
+      "status": "PASS",
+      "actual": "All specified assertions and variants passed.",
+      "assertions": 27,
+      "requests": 9
+    },
+    "TC-26": {
+      "status": "PASS",
+      "actual": "All specified assertions and variants passed.",
+      "assertions": 41,
+      "requests": 16
+    },
+    "TC-01": {
+      "status": "PASS",
+      "actual": "All specified assertions and variants passed.",
+      "assertions": 7,
+      "requests": 3
+    },
+    "TC-07": {
+      "status": "PASS",
+      "actual": "All specified assertions and variants passed.",
+      "assertions": 21,
+      "requests": 6
+    },
+    "TC-08": {
+      "status": "PASS",
+      "actual": "All specified assertions and variants passed.",
+      "assertions": 18,
+      "requests": 6
+    },
+    "TC-09": {
+      "status": "PASS",
+      "actual": "All specified assertions and variants passed.",
+      "assertions": 24,
+      "requests": 8
+    },
+    "TC-10": {
+      "status": "PASS",
+      "actual": "All specified assertions and variants passed.",
+      "assertions": 23,
+      "requests": 7
+    },
+    "TC-11": {
+      "status": "PASS",
+      "actual": "All specified assertions and variants passed.",
+      "assertions": 14,
+      "requests": 5
+    }
+  },
+  "assertions": [
+    {
+      "case": "TC-02",
+      "assertion": "independent fixture A exists uniquely",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-02",
+      "assertion": "independent fixture B exists uniquely",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-02",
+      "assertion": "login status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-02",
+      "assertion": "login success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-02",
+      "assertion": "login access token present",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-02",
+      "assertion": "login status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-02",
+      "assertion": "login success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-02",
+      "assertion": "login access token present",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-02",
+      "assertion": "A login matches independently resolved fixture",
+      "pass": true,
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "case": "TC-02",
+      "assertion": "B login matches independently resolved fixture",
+      "pass": true,
+      "actual": 3,
+      "expected": 3
+    },
+    {
+      "case": "TC-02",
+      "assertion": "A and B independent identities",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-02",
+      "assertion": "A profile status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-02",
+      "assertion": "A profile success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-02",
+      "assertion": "profile matches independent A fixture",
+      "pass": true,
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "case": "TC-03",
+      "assertion": "unauthenticated profile status",
+      "pass": true,
+      "actual": 401,
+      "expected": 401
+    },
+    {
+      "case": "TC-03",
+      "assertion": "unauthenticated profile success flag",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "case": "TC-03",
+      "assertion": "rejected profile has no data",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-03",
+      "assertion": "unauthenticated profile status",
+      "pass": true,
+      "actual": 401,
+      "expected": 401
+    },
+    {
+      "case": "TC-03",
+      "assertion": "unauthenticated profile success flag",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "case": "TC-03",
+      "assertion": "rejected profile has no data",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-04",
+      "assertion": "create loan status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-04",
+      "assertion": "create loan success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-04",
+      "assertion": "created loan ID",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-04",
+      "assertion": "loan DB row count",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-04",
+      "assertion": "cross-user loan status",
+      "pass": true,
+      "actual": 404,
+      "expected": 404
+    },
+    {
+      "case": "TC-04",
+      "assertion": "cross-user loan success flag",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "case": "TC-04",
+      "assertion": "cross-user response has no financial data",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-04",
+      "assertion": "own loan status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-04",
+      "assertion": "own loan success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-04",
+      "assertion": "A retrieves own loan",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-04",
+      "assertion": "loan DB row count",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-04",
+      "assertion": "foreign GET leaves loan unchanged",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-05",
+      "assertion": "list sessions status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-05",
+      "assertion": "list sessions success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-05",
+      "assertion": "identify current session",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-05",
+      "assertion": "login status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-05",
+      "assertion": "login success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-05",
+      "assertion": "login access token present",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-05",
+      "assertion": "independent session belongs to A",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-05",
+      "assertion": "revoke target status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-05",
+      "assertion": "revoke target success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-05",
+      "assertion": "revoked session status",
+      "pass": true,
+      "actual": 401,
+      "expected": 401
+    },
+    {
+      "case": "TC-05",
+      "assertion": "revoked session success flag",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "case": "TC-05",
+      "assertion": "independent session remains valid status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-05",
+      "assertion": "independent session remains valid success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-05",
+      "assertion": "other session identity",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-06",
+      "assertion": "synthetic registration status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-06",
+      "assertion": "synthetic registration success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-06",
+      "assertion": "registration challenge present",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-06",
+      "assertion": "synthetic OTP status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-06",
+      "assertion": "synthetic OTP success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-06",
+      "assertion": "OTP verified",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-06",
+      "assertion": "create loan status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-06",
+      "assertion": "create loan success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-06",
+      "assertion": "created loan ID",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-06",
+      "assertion": "schedules status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-06",
+      "assertion": "schedules success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-06",
+      "assertion": "schedules array",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-06",
+      "assertion": "initial schedule count",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-06",
+      "assertion": "loan DB row count",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-06",
+      "assertion": "loan ownership",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-06",
+      "assertion": "initial outstanding",
+      "pass": true,
+      "actual": "60000000.0",
+      "expected": "60000000"
+    },
+    {
+      "case": "TC-06",
+      "assertion": "only one initial schedule",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-06",
+      "assertion": "first principal_amount",
+      "pass": true,
+      "actual": "5000000.0",
+      "expected": "5000000"
+    },
+    {
+      "case": "TC-06",
+      "assertion": "first interest_amount",
+      "pass": true,
+      "actual": "600000.0",
+      "expected": "600000"
+    },
+    {
+      "case": "TC-06",
+      "assertion": "first total_amount",
+      "pass": true,
+      "actual": "5600000.0",
+      "expected": "5600000"
+    },
+    {
+      "case": "TC-06",
+      "assertion": "first remaining_balance",
+      "pass": true,
+      "actual": "55000000.0",
+      "expected": "55000000"
+    },
+    {
+      "case": "TC-06",
+      "assertion": "first end-month date",
+      "pass": true,
+      "actual": "2027-02-28",
+      "expected": "2027-02-28"
+    },
+    {
+      "case": "TC-16",
+      "assertion": "baseline schedule exists",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-16",
+      "assertion": "L1 principal_amount",
+      "pass": true,
+      "actual": "5000000.0",
+      "expected": "5000000"
+    },
+    {
+      "case": "TC-16",
+      "assertion": "L1 interest_amount",
+      "pass": true,
+      "actual": "600000.0",
+      "expected": "600000"
+    },
+    {
+      "case": "TC-16",
+      "assertion": "L1 total_amount",
+      "pass": true,
+      "actual": "5600000.0",
+      "expected": "5600000"
+    },
+    {
+      "case": "TC-16",
+      "assertion": "L1 remaining_balance",
+      "pass": true,
+      "actual": "55000000.0",
+      "expected": "55000000"
+    },
+    {
+      "case": "TC-16",
+      "assertion": "synthetic registration status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-16",
+      "assertion": "synthetic registration success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-16",
+      "assertion": "registration challenge present",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-16",
+      "assertion": "synthetic OTP status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-16",
+      "assertion": "synthetic OTP success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-16",
+      "assertion": "OTP verified",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-16",
+      "assertion": "create loan status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-16",
+      "assertion": "create loan success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-16",
+      "assertion": "created loan ID",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-16",
+      "assertion": "fractional first principal_amount",
+      "pass": true,
+      "actual": "33.34",
+      "expected": "33.34"
+    },
+    {
+      "case": "TC-16",
+      "assertion": "fractional first interest_amount",
+      "pass": true,
+      "actual": "1.0",
+      "expected": "1.00"
+    },
+    {
+      "case": "TC-16",
+      "assertion": "fractional first total_amount",
+      "pass": true,
+      "actual": "34.34",
+      "expected": "34.34"
+    },
+    {
+      "case": "TC-16",
+      "assertion": "fractional first remaining_balance",
+      "pass": true,
+      "actual": "66.67",
+      "expected": "66.67"
+    },
+    {
+      "case": "TC-16",
+      "assertion": "fractional pay status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-16",
+      "assertion": "fractional pay success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-16",
+      "assertion": "fractional pay status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-16",
+      "assertion": "fractional pay success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-16",
+      "assertion": "three rolling installments after two payments",
+      "pass": true,
+      "actual": 3,
+      "expected": 3
+    },
+    {
+      "case": "TC-16",
+      "assertion": "fractional final principal",
+      "pass": true,
+      "actual": "33.33",
+      "expected": "33.33"
+    },
+    {
+      "case": "TC-17",
+      "assertion": "synthetic registration status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-17",
+      "assertion": "synthetic registration success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-17",
+      "assertion": "registration challenge present",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-17",
+      "assertion": "synthetic OTP status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-17",
+      "assertion": "synthetic OTP success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-17",
+      "assertion": "OTP verified",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-17",
+      "assertion": "create loan status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-17",
+      "assertion": "create loan success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-17",
+      "assertion": "created loan ID",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-17",
+      "assertion": "schedules status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-17",
+      "assertion": "schedules success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-17",
+      "assertion": "schedules array",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-17",
+      "assertion": "initial schedule count",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-17",
+      "assertion": "February day cap",
+      "pass": true,
+      "actual": "2027-02-28",
+      "expected": "2027-02-28"
+    },
+    {
+      "case": "TC-17",
+      "assertion": "pay first installment status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-17",
+      "assertion": "pay first installment success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-17",
+      "assertion": "second schedule generated",
+      "pass": true,
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "case": "TC-17",
+      "assertion": "March day preserved",
+      "pass": true,
+      "actual": "2027-03-31",
+      "expected": "2027-03-31"
+    },
+    {
+      "case": "TC-18",
+      "assertion": "synthetic registration status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-18",
+      "assertion": "synthetic registration success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-18",
+      "assertion": "registration challenge present",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-18",
+      "assertion": "synthetic OTP status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-18",
+      "assertion": "synthetic OTP success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-18",
+      "assertion": "OTP verified",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-18",
+      "assertion": "create loan status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-18",
+      "assertion": "create loan success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-18",
+      "assertion": "created loan ID",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-18",
+      "assertion": "schedules status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-18",
+      "assertion": "schedules success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-18",
+      "assertion": "schedules array",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-18",
+      "assertion": "initial schedule count",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-18",
+      "assertion": "loan DB row count",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-18",
+      "assertion": "before payment",
+      "pass": true,
+      "actual": "60000000.0",
+      "expected": "60000000"
+    },
+    {
+      "case": "TC-18",
+      "assertion": "manual payment status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-18",
+      "assertion": "manual payment success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-18",
+      "assertion": "paid response status",
+      "pass": true,
+      "actual": "PAID",
+      "expected": "PAID"
+    },
+    {
+      "case": "TC-18",
+      "assertion": "one payment",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-18",
+      "assertion": "payment equals total",
+      "pass": true,
+      "actual": "5600000.0",
+      "expected": "5600000"
+    },
+    {
+      "case": "TC-18",
+      "assertion": "manual payment method",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-18",
+      "assertion": "loan DB row count",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-18",
+      "assertion": "post-payment balance",
+      "pass": true,
+      "actual": "55000000.0",
+      "expected": "55000000"
+    },
+    {
+      "case": "TC-18",
+      "assertion": "rolling schedule count",
+      "pass": true,
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "case": "TC-18",
+      "assertion": "DB schedule PAID",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-18",
+      "assertion": "next principal_amount",
+      "pass": true,
+      "actual": "5000000.0",
+      "expected": "5000000"
+    },
+    {
+      "case": "TC-18",
+      "assertion": "next interest_amount",
+      "pass": true,
+      "actual": "550000.0",
+      "expected": "550000"
+    },
+    {
+      "case": "TC-18",
+      "assertion": "next total_amount",
+      "pass": true,
+      "actual": "5550000.0",
+      "expected": "5550000"
+    },
+    {
+      "case": "TC-18",
+      "assertion": "no duplicate installment number",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-19",
+      "assertion": "synthetic registration status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-19",
+      "assertion": "synthetic registration success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-19",
+      "assertion": "registration challenge present",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-19",
+      "assertion": "synthetic OTP status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-19",
+      "assertion": "synthetic OTP success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-19",
+      "assertion": "OTP verified",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-19",
+      "assertion": "create loan status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-19",
+      "assertion": "create loan success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-19",
+      "assertion": "created loan ID",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-19",
+      "assertion": "schedules status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-19",
+      "assertion": "schedules success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-19",
+      "assertion": "schedules array",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-19",
+      "assertion": "initial schedule count",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-19",
+      "assertion": "first pay status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-19",
+      "assertion": "first pay success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-19",
+      "assertion": "loan DB row count",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-19",
+      "assertion": "repeat paid status",
+      "pass": true,
+      "actual": 409,
+      "expected": 409
+    },
+    {
+      "case": "TC-19",
+      "assertion": "repeat paid success flag",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "case": "TC-19",
+      "assertion": "duplicate payment absent",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-19",
+      "assertion": "loan DB row count",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-19",
+      "assertion": "duplicate balance unchanged",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-20",
+      "assertion": "synthetic registration status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-20",
+      "assertion": "synthetic registration success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-20",
+      "assertion": "registration challenge present",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-20",
+      "assertion": "synthetic OTP status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-20",
+      "assertion": "synthetic OTP success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-20",
+      "assertion": "OTP verified",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-20",
+      "assertion": "create loan status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-20",
+      "assertion": "create loan success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-20",
+      "assertion": "created loan ID",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-20",
+      "assertion": "schedules status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-20",
+      "assertion": "schedules success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-20",
+      "assertion": "schedules array",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-20",
+      "assertion": "initial schedule count",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-20",
+      "assertion": "initial keyed pay status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-20",
+      "assertion": "initial keyed pay success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-20",
+      "assertion": "loan DB row count",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-20",
+      "assertion": "keyed replay status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-20",
+      "assertion": "keyed replay success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-20",
+      "assertion": "replay response header",
+      "pass": true,
+      "actual": "true",
+      "expected": "true"
+    },
+    {
+      "case": "TC-20",
+      "assertion": "replayed response body identical",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-20",
+      "assertion": "replay payment count",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-20",
+      "assertion": "loan DB row count",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-20",
+      "assertion": "replay balance unchanged",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-21",
+      "assertion": "synthetic registration status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-21",
+      "assertion": "synthetic registration success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-21",
+      "assertion": "registration challenge present",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-21",
+      "assertion": "synthetic OTP status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-21",
+      "assertion": "synthetic OTP success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-21",
+      "assertion": "OTP verified",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-21",
+      "assertion": "create loan status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-21",
+      "assertion": "create loan success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-21",
+      "assertion": "created loan ID",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-21",
+      "assertion": "schedules status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-21",
+      "assertion": "schedules success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-21",
+      "assertion": "schedules array",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-21",
+      "assertion": "initial schedule count",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-21",
+      "assertion": "initial keyed pay status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-21",
+      "assertion": "initial keyed pay success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-21",
+      "assertion": "loan DB row count",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-21",
+      "assertion": "key mismatch status",
+      "pass": true,
+      "actual": 422,
+      "expected": 422
+    },
+    {
+      "case": "TC-21",
+      "assertion": "key mismatch success flag",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "case": "TC-21",
+      "assertion": "mismatch payment count",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-21",
+      "assertion": "loan DB row count",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-21",
+      "assertion": "mismatch balance unchanged",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-22",
+      "assertion": "synthetic registration status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-22",
+      "assertion": "synthetic registration success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-22",
+      "assertion": "registration challenge present",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-22",
+      "assertion": "synthetic OTP status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-22",
+      "assertion": "synthetic OTP success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-22",
+      "assertion": "OTP verified",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-22",
+      "assertion": "create loan status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-22",
+      "assertion": "create loan success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-22",
+      "assertion": "created loan ID",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-22",
+      "assertion": "schedules status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-22",
+      "assertion": "schedules success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-22",
+      "assertion": "schedules array",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-22",
+      "assertion": "pay final status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-22",
+      "assertion": "pay final success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-22",
+      "assertion": "loan DB row count",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-22",
+      "assertion": "one final paid schedule",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-22",
+      "assertion": "closed outstanding",
+      "pass": true,
+      "actual": "0.0",
+      "expected": "0"
+    },
+    {
+      "case": "TC-22",
+      "assertion": "loan status closed",
+      "pass": true,
+      "actual": "CLOSED",
+      "expected": "CLOSED"
+    },
+    {
+      "case": "TC-22",
+      "assertion": "final single payment",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-12",
+      "assertion": "synthetic registration status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-12",
+      "assertion": "synthetic registration success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-12",
+      "assertion": "registration challenge present",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-12",
+      "assertion": "synthetic OTP status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-12",
+      "assertion": "synthetic OTP success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-12",
+      "assertion": "OTP verified",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-12",
+      "assertion": "create loan status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-12",
+      "assertion": "create loan success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-12",
+      "assertion": "created loan ID",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-12",
+      "assertion": "schedules status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-12",
+      "assertion": "schedules success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-12",
+      "assertion": "schedules array",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-12",
+      "assertion": "initial schedule count",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-12",
+      "assertion": "create asset status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-12",
+      "assertion": "create asset success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-12",
+      "assertion": "link asset status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-12",
+      "assertion": "link asset success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-12",
+      "assertion": "asset link count",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-12",
+      "assertion": "asset/loan same owner",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-13",
+      "assertion": "create loan status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-13",
+      "assertion": "create loan success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-13",
+      "assertion": "created loan ID",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-13",
+      "assertion": "link asset status",
+      "pass": true,
+      "actual": 404,
+      "expected": 404
+    },
+    {
+      "case": "TC-13",
+      "assertion": "link asset success flag",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "case": "TC-13",
+      "assertion": "cross-user asset response has no data",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-13",
+      "assertion": "foreign asset link absent",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-14",
+      "assertion": "synthetic registration status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-14",
+      "assertion": "synthetic registration success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-14",
+      "assertion": "registration challenge present",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-14",
+      "assertion": "synthetic OTP status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-14",
+      "assertion": "synthetic OTP success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-14",
+      "assertion": "OTP verified",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-14",
+      "assertion": "create loan status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-14",
+      "assertion": "create loan success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-14",
+      "assertion": "created loan ID",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-14",
+      "assertion": "schedules status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-14",
+      "assertion": "schedules success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-14",
+      "assertion": "schedules array",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-14",
+      "assertion": "initial schedule count",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-14",
+      "assertion": "create asset status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-14",
+      "assertion": "create asset success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-14",
+      "assertion": "link asset status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-14",
+      "assertion": "link asset success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-14",
+      "assertion": "create loan status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-14",
+      "assertion": "create loan success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-14",
+      "assertion": "created loan ID",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-14",
+      "assertion": "link asset status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-14",
+      "assertion": "link asset success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-14",
+      "assertion": "collateral cap association",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-14",
+      "assertion": "synthetic registration status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-14",
+      "assertion": "synthetic registration success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-14",
+      "assertion": "registration challenge present",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-14",
+      "assertion": "synthetic OTP status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-14",
+      "assertion": "synthetic OTP success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-14",
+      "assertion": "OTP verified",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-14",
+      "assertion": "create loan status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-14",
+      "assertion": "create loan success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-14",
+      "assertion": "created loan ID",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-14",
+      "assertion": "schedules status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-14",
+      "assertion": "schedules success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-14",
+      "assertion": "schedules array",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-14",
+      "assertion": "initial schedule count",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-14",
+      "assertion": "create asset status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-14",
+      "assertion": "create asset success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-14",
+      "assertion": "link asset status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-14",
+      "assertion": "link asset success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-14",
+      "assertion": "create loan status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-14",
+      "assertion": "create loan success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-14",
+      "assertion": "created loan ID",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-14",
+      "assertion": "link asset status",
+      "pass": true,
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "case": "TC-14",
+      "assertion": "link asset success flag",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "case": "TC-14",
+      "assertion": "collateral cap association",
+      "pass": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "case": "TC-15",
+      "assertion": "synthetic registration status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-15",
+      "assertion": "synthetic registration success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-15",
+      "assertion": "registration challenge present",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-15",
+      "assertion": "synthetic OTP status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-15",
+      "assertion": "synthetic OTP success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-15",
+      "assertion": "OTP verified",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-15",
+      "assertion": "create loan status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-15",
+      "assertion": "create loan success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-15",
+      "assertion": "created loan ID",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-15",
+      "assertion": "schedules status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-15",
+      "assertion": "schedules success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-15",
+      "assertion": "schedules array",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-15",
+      "assertion": "initial schedule count",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-15",
+      "assertion": "create asset status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-15",
+      "assertion": "create asset success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-15",
+      "assertion": "create asset status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-15",
+      "assertion": "create asset success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-15",
+      "assertion": "equal-value assets distinct",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-15",
+      "assertion": "link asset status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-15",
+      "assertion": "link asset success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-15",
+      "assertion": "credit recalc status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-15",
+      "assertion": "credit recalc success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-15",
+      "assertion": "credit profile status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-15",
+      "assertion": "credit profile success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-15",
+      "assertion": "one-asset API LTV percent",
+      "pass": true,
+      "actual": "60",
+      "expected": "60"
+    },
+    {
+      "case": "TC-15",
+      "assertion": "link asset status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-15",
+      "assertion": "link asset success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-15",
+      "assertion": "credit recalc status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-15",
+      "assertion": "credit recalc success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-15",
+      "assertion": "credit profile status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-15",
+      "assertion": "credit profile success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-15",
+      "assertion": "two-asset API LTV percent",
+      "pass": true,
+      "actual": "30",
+      "expected": "30"
+    },
+    {
+      "case": "TC-15",
+      "assertion": "distinct asset ids",
+      "pass": true,
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "case": "TC-15",
+      "assertion": "two assets summed",
+      "pass": true,
+      "actual": "200000000.0",
+      "expected": "200000000"
+    },
+    {
+      "case": "TC-15",
+      "assertion": "DB LTV fraction",
+      "pass": true,
+      "actual": "0.3",
+      "expected": ".3"
+    },
+    {
+      "case": "TC-23",
+      "assertion": "synthetic registration status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-23",
+      "assertion": "synthetic registration success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-23",
+      "assertion": "registration challenge present",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-23",
+      "assertion": "synthetic OTP status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-23",
+      "assertion": "synthetic OTP success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-23",
+      "assertion": "OTP verified",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-23",
+      "assertion": "create loan status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-23",
+      "assertion": "create loan success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-23",
+      "assertion": "created loan ID",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-23",
+      "assertion": "schedules status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-23",
+      "assertion": "schedules success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-23",
+      "assertion": "schedules array",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-23",
+      "assertion": "initial schedule count",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-23",
+      "assertion": "credit recalc status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-23",
+      "assertion": "credit recalc success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-23",
+      "assertion": "credit profile status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-23",
+      "assertion": "credit profile success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-23",
+      "assertion": "API DTI percent",
+      "pass": true,
+      "actual": "28",
+      "expected": "28"
+    },
+    {
+      "case": "TC-23",
+      "assertion": "DB DTI fraction",
+      "pass": true,
+      "actual": "0.28",
+      "expected": ".28"
+    },
+    {
+      "case": "TC-23",
+      "assertion": "independent DTI numerator",
+      "pass": true,
+      "actual": "5600000.0",
+      "expected": "5600000"
+    },
+    {
+      "case": "TC-23",
+      "assertion": "independent DTI denominator",
+      "pass": true,
+      "actual": "20000000.0",
+      "expected": "20000000"
+    },
+    {
+      "case": "TC-24",
+      "assertion": "synthetic registration status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-24",
+      "assertion": "synthetic registration success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-24",
+      "assertion": "registration challenge present",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-24",
+      "assertion": "synthetic OTP status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-24",
+      "assertion": "synthetic OTP success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-24",
+      "assertion": "OTP verified",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-24",
+      "assertion": "create loan status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-24",
+      "assertion": "create loan success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-24",
+      "assertion": "created loan ID",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-24",
+      "assertion": "schedules status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-24",
+      "assertion": "schedules success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-24",
+      "assertion": "schedules array",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-24",
+      "assertion": "initial schedule count",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-24",
+      "assertion": "create asset status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-24",
+      "assertion": "create asset success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-24",
+      "assertion": "link asset status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-24",
+      "assertion": "link asset success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-24",
+      "assertion": "credit recalc status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-24",
+      "assertion": "credit recalc success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-24",
+      "assertion": "credit profile status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-24",
+      "assertion": "credit profile success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-24",
+      "assertion": "API LTV percent",
+      "pass": true,
+      "actual": "60",
+      "expected": "60"
+    },
+    {
+      "case": "TC-24",
+      "assertion": "DB LTV fraction",
+      "pass": true,
+      "actual": "0.6",
+      "expected": ".6"
+    },
+    {
+      "case": "TC-24",
+      "assertion": "loan DB row count",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-24",
+      "assertion": "LTV secured numerator",
+      "pass": true,
+      "actual": "60000000.0",
+      "expected": "60000000"
+    },
+    {
+      "case": "TC-24",
+      "assertion": "LTV collateral denominator",
+      "pass": true,
+      "actual": "100000000.0",
+      "expected": "100000000"
+    },
+    {
+      "case": "TC-25",
+      "assertion": "synthetic registration status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-25",
+      "assertion": "synthetic registration success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-25",
+      "assertion": "registration challenge present",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-25",
+      "assertion": "synthetic OTP status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-25",
+      "assertion": "synthetic OTP success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-25",
+      "assertion": "OTP verified",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-25",
+      "assertion": "create loan status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-25",
+      "assertion": "create loan success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-25",
+      "assertion": "created loan ID",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-25",
+      "assertion": "schedules status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-25",
+      "assertion": "schedules success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-25",
+      "assertion": "schedules array",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-25",
+      "assertion": "initial schedule count",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-25",
+      "assertion": "credit recalc status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-25",
+      "assertion": "credit recalc success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-25",
+      "assertion": "credit profile status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-25",
+      "assertion": "credit profile success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-25",
+      "assertion": "independent credit score",
+      "pass": true,
+      "actual": "794",
+      "expected": "794"
+    },
+    {
+      "case": "TC-25",
+      "assertion": "score within bounds",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-25",
+      "assertion": "zero income status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-25",
+      "assertion": "zero income success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-25",
+      "assertion": "credit recalc status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-25",
+      "assertion": "credit recalc success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-25",
+      "assertion": "credit profile status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-25",
+      "assertion": "credit profile success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-25",
+      "assertion": "unknown score is null",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-25",
+      "assertion": "unknown risk",
+      "pass": true,
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN"
+    },
+    {
+      "case": "TC-26",
+      "assertion": "synthetic registration status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-26",
+      "assertion": "synthetic registration success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-26",
+      "assertion": "registration challenge present",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-26",
+      "assertion": "synthetic OTP status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-26",
+      "assertion": "synthetic OTP success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-26",
+      "assertion": "OTP verified",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-26",
+      "assertion": "create loan status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-26",
+      "assertion": "create loan success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-26",
+      "assertion": "created loan ID",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-26",
+      "assertion": "schedules status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-26",
+      "assertion": "schedules success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-26",
+      "assertion": "schedules array",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-26",
+      "assertion": "initial schedule count",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-26",
+      "assertion": "set income status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-26",
+      "assertion": "set income success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-26",
+      "assertion": "credit recalc status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-26",
+      "assertion": "credit recalc success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-26",
+      "assertion": "credit profile status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-26",
+      "assertion": "credit profile success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-26",
+      "assertion": "DTI threshold risk",
+      "pass": true,
+      "actual": "LOW",
+      "expected": "LOW"
+    },
+    {
+      "case": "TC-26",
+      "assertion": "set income status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-26",
+      "assertion": "set income success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-26",
+      "assertion": "credit recalc status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-26",
+      "assertion": "credit recalc success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-26",
+      "assertion": "credit profile status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-26",
+      "assertion": "credit profile success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-26",
+      "assertion": "DTI threshold risk",
+      "pass": true,
+      "actual": "MEDIUM",
+      "expected": "MEDIUM"
+    },
+    {
+      "case": "TC-26",
+      "assertion": "set income status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-26",
+      "assertion": "set income success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-26",
+      "assertion": "credit recalc status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-26",
+      "assertion": "credit recalc success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-26",
+      "assertion": "credit profile status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-26",
+      "assertion": "credit profile success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-26",
+      "assertion": "DTI threshold risk",
+      "pass": true,
+      "actual": "MEDIUM",
+      "expected": "MEDIUM"
+    },
+    {
+      "case": "TC-26",
+      "assertion": "set income status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-26",
+      "assertion": "set income success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-26",
+      "assertion": "credit recalc status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-26",
+      "assertion": "credit recalc success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-26",
+      "assertion": "credit profile status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-26",
+      "assertion": "credit profile success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-26",
+      "assertion": "DTI threshold risk",
+      "pass": true,
+      "actual": "HIGH",
+      "expected": "HIGH"
+    },
+    {
+      "case": "TC-01",
+      "assertion": "password 7 status",
+      "pass": true,
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "case": "TC-01",
+      "assertion": "password 7 success flag",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "case": "TC-01",
+      "assertion": "password 73 status",
+      "pass": true,
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "case": "TC-01",
+      "assertion": "password 73 success flag",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "case": "TC-01",
+      "assertion": "password 8 status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-01",
+      "assertion": "password 8 success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-01",
+      "assertion": "valid password challenge",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-07",
+      "assertion": "synthetic registration status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-07",
+      "assertion": "synthetic registration success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-07",
+      "assertion": "registration challenge present",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-07",
+      "assertion": "synthetic OTP status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-07",
+      "assertion": "synthetic OTP success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-07",
+      "assertion": "OTP verified",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-07",
+      "assertion": "principal fixture exists",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-07",
+      "assertion": "invalid principal status",
+      "pass": true,
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "case": "TC-07",
+      "assertion": "invalid principal success flag",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "case": "TC-07",
+      "assertion": "invalid principal loan and schedule non-mutation",
+      "pass": true,
+      "actual": {
+        "loans": 0,
+        "schedules": 0
+      },
+      "expected": {
+        "loans": 0,
+        "schedules": 0
+      }
+    },
+    {
+      "case": "TC-07",
+      "assertion": "invalid principal status",
+      "pass": true,
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "case": "TC-07",
+      "assertion": "invalid principal success flag",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "case": "TC-07",
+      "assertion": "invalid principal loan and schedule non-mutation",
+      "pass": true,
+      "actual": {
+        "loans": 0,
+        "schedules": 0
+      },
+      "expected": {
+        "loans": 0,
+        "schedules": 0
+      }
+    },
+    {
+      "case": "TC-07",
+      "assertion": "invalid principal status",
+      "pass": true,
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "case": "TC-07",
+      "assertion": "invalid principal success flag",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "case": "TC-07",
+      "assertion": "invalid principal loan and schedule non-mutation",
+      "pass": true,
+      "actual": {
+        "loans": 0,
+        "schedules": 0
+      },
+      "expected": {
+        "loans": 0,
+        "schedules": 0
+      }
+    },
+    {
+      "case": "TC-07",
+      "assertion": "minimum principal status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-07",
+      "assertion": "minimum principal success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-07",
+      "assertion": "loan DB row count",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-07",
+      "assertion": "minimum principal stored",
+      "pass": true,
+      "actual": "0.01",
+      "expected": "0.01"
+    },
+    {
+      "case": "TC-07",
+      "assertion": "minimum principal schedule exists",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-08",
+      "assertion": "synthetic registration status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-08",
+      "assertion": "synthetic registration success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-08",
+      "assertion": "registration challenge present",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-08",
+      "assertion": "synthetic OTP status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-08",
+      "assertion": "synthetic OTP success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-08",
+      "assertion": "OTP verified",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-08",
+      "assertion": "term 0 status",
+      "pass": true,
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "case": "TC-08",
+      "assertion": "term 0 success flag",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "case": "TC-08",
+      "assertion": "term mutation count",
+      "pass": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "case": "TC-08",
+      "assertion": "term 1 status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-08",
+      "assertion": "term 1 success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-08",
+      "assertion": "term mutation count",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-08",
+      "assertion": "term 600 status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-08",
+      "assertion": "term 600 success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-08",
+      "assertion": "term mutation count",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-08",
+      "assertion": "term 601 status",
+      "pass": true,
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "case": "TC-08",
+      "assertion": "term 601 success flag",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "case": "TC-08",
+      "assertion": "term mutation count",
+      "pass": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "case": "TC-09",
+      "assertion": "synthetic registration status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-09",
+      "assertion": "synthetic registration success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-09",
+      "assertion": "registration challenge present",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-09",
+      "assertion": "synthetic OTP status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-09",
+      "assertion": "synthetic OTP success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-09",
+      "assertion": "OTP verified",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-09",
+      "assertion": "interest boundary status",
+      "pass": true,
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "case": "TC-09",
+      "assertion": "interest boundary success flag",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "case": "TC-09",
+      "assertion": "interest mutation count",
+      "pass": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "case": "TC-09",
+      "assertion": "interest boundary status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-09",
+      "assertion": "interest boundary success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-09",
+      "assertion": "interest mutation count",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-09",
+      "assertion": "interest boundary status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-09",
+      "assertion": "interest boundary success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-09",
+      "assertion": "interest mutation count",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-09",
+      "assertion": "interest boundary status",
+      "pass": true,
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "case": "TC-09",
+      "assertion": "interest boundary success flag",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "case": "TC-09",
+      "assertion": "interest mutation count",
+      "pass": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "case": "TC-09",
+      "assertion": "interest boundary status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-09",
+      "assertion": "interest boundary success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-09",
+      "assertion": "interest mutation count",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-09",
+      "assertion": "interest boundary status",
+      "pass": true,
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "case": "TC-09",
+      "assertion": "interest boundary success flag",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "case": "TC-09",
+      "assertion": "interest mutation count",
+      "pass": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "case": "TC-10",
+      "assertion": "synthetic registration status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-10",
+      "assertion": "synthetic registration success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-10",
+      "assertion": "registration challenge present",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-10",
+      "assertion": "synthetic OTP status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-10",
+      "assertion": "synthetic OTP success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-10",
+      "assertion": "OTP verified",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-10",
+      "assertion": "remaining principal status",
+      "pass": true,
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "case": "TC-10",
+      "assertion": "remaining principal success flag",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "case": "TC-10",
+      "assertion": "remaining principal mutation",
+      "pass": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "case": "TC-10",
+      "assertion": "remaining principal status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-10",
+      "assertion": "remaining principal success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-10",
+      "assertion": "remaining principal mutation",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-10",
+      "assertion": "remaining principal status",
+      "pass": true,
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "case": "TC-10",
+      "assertion": "remaining principal success flag",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "case": "TC-10",
+      "assertion": "remaining principal mutation",
+      "pass": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "case": "TC-10",
+      "assertion": "create loan status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-10",
+      "assertion": "create loan success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-10",
+      "assertion": "created loan ID",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-10",
+      "assertion": "loan DB row count",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-10",
+      "assertion": "direct balance edit status",
+      "pass": true,
+      "actual": 409,
+      "expected": 409
+    },
+    {
+      "case": "TC-10",
+      "assertion": "direct balance edit success flag",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "case": "TC-10",
+      "assertion": "loan DB row count",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "TC-10",
+      "assertion": "rejected balance edit unchanged",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-11",
+      "assertion": "synthetic registration status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-11",
+      "assertion": "synthetic registration success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-11",
+      "assertion": "registration challenge present",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-11",
+      "assertion": "synthetic OTP status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-11",
+      "assertion": "synthetic OTP success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-11",
+      "assertion": "OTP verified",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-11",
+      "assertion": "income below minimum status",
+      "pass": true,
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "case": "TC-11",
+      "assertion": "income below minimum success flag",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "case": "TC-11",
+      "assertion": "eligibility rejection non-mutation",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "case": "TC-11",
+      "assertion": "set minimum income status",
+      "pass": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "case": "TC-11",
+      "assertion": "set minimum income success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-11",
+      "assertion": "income minimum accepted status",
+      "pass": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "case": "TC-11",
+      "assertion": "income minimum accepted success flag",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "TC-11",
+      "assertion": "eligible loan ID",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    }
+  ],
+  "requests": [
+    {
+      "case": "TC-02",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "case": "TC-02",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "case": "TC-02",
+      "method": "GET",
+      "path": "/user/profile",
+      "status": 200
+    },
+    {
+      "case": "TC-03",
+      "method": "GET",
+      "path": "/user/profile",
+      "status": 401
+    },
+    {
+      "case": "TC-03",
+      "method": "GET",
+      "path": "/user/profile",
+      "status": 401
+    },
+    {
+      "case": "TC-04",
+      "method": "POST",
+      "path": "/loans",
+      "status": 201
+    },
+    {
+      "case": "TC-04",
+      "method": "GET",
+      "path": "/loans/<id>",
+      "status": 404
+    },
+    {
+      "case": "TC-04",
+      "method": "GET",
+      "path": "/loans/<id>",
+      "status": 200
+    },
+    {
+      "case": "TC-05",
+      "method": "GET",
+      "path": "/auth/sessions",
+      "status": 200
+    },
+    {
+      "case": "TC-05",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "case": "TC-05",
+      "method": "DELETE",
+      "path": "/auth/sessions/<id>",
+      "status": 200
+    },
+    {
+      "case": "TC-05",
+      "method": "GET",
+      "path": "/user/profile",
+      "status": 401
+    },
+    {
+      "case": "TC-05",
+      "method": "GET",
+      "path": "/user/profile",
+      "status": 200
+    },
+    {
+      "case": "TC-06",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201
+    },
+    {
+      "case": "TC-06",
+      "method": "POST",
+      "path": "/auth/verify-otp",
+      "status": 200
+    },
+    {
+      "case": "TC-06",
+      "method": "POST",
+      "path": "/loans",
+      "status": 201
+    },
+    {
+      "case": "TC-06",
+      "method": "GET",
+      "path": "/payment-schedules",
+      "status": 200
+    },
+    {
+      "case": "TC-16",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201
+    },
+    {
+      "case": "TC-16",
+      "method": "POST",
+      "path": "/auth/verify-otp",
+      "status": 200
+    },
+    {
+      "case": "TC-16",
+      "method": "POST",
+      "path": "/loans",
+      "status": 201
+    },
+    {
+      "case": "TC-16",
+      "method": "POST",
+      "path": "/payment-schedules/<id>/pay",
+      "status": 200
+    },
+    {
+      "case": "TC-16",
+      "method": "POST",
+      "path": "/payment-schedules/<id>/pay",
+      "status": 200
+    },
+    {
+      "case": "TC-17",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201
+    },
+    {
+      "case": "TC-17",
+      "method": "POST",
+      "path": "/auth/verify-otp",
+      "status": 200
+    },
+    {
+      "case": "TC-17",
+      "method": "POST",
+      "path": "/loans",
+      "status": 201
+    },
+    {
+      "case": "TC-17",
+      "method": "GET",
+      "path": "/payment-schedules",
+      "status": 200
+    },
+    {
+      "case": "TC-17",
+      "method": "POST",
+      "path": "/payment-schedules/<id>/pay",
+      "status": 200
+    },
+    {
+      "case": "TC-18",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201
+    },
+    {
+      "case": "TC-18",
+      "method": "POST",
+      "path": "/auth/verify-otp",
+      "status": 200
+    },
+    {
+      "case": "TC-18",
+      "method": "POST",
+      "path": "/loans",
+      "status": 201
+    },
+    {
+      "case": "TC-18",
+      "method": "GET",
+      "path": "/payment-schedules",
+      "status": 200
+    },
+    {
+      "case": "TC-18",
+      "method": "POST",
+      "path": "/payment-schedules/<id>/pay",
+      "status": 200
+    },
+    {
+      "case": "TC-19",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201
+    },
+    {
+      "case": "TC-19",
+      "method": "POST",
+      "path": "/auth/verify-otp",
+      "status": 200
+    },
+    {
+      "case": "TC-19",
+      "method": "POST",
+      "path": "/loans",
+      "status": 201
+    },
+    {
+      "case": "TC-19",
+      "method": "GET",
+      "path": "/payment-schedules",
+      "status": 200
+    },
+    {
+      "case": "TC-19",
+      "method": "POST",
+      "path": "/payment-schedules/<id>/pay",
+      "status": 200
+    },
+    {
+      "case": "TC-19",
+      "method": "POST",
+      "path": "/payment-schedules/<id>/pay",
+      "status": 409
+    },
+    {
+      "case": "TC-20",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201
+    },
+    {
+      "case": "TC-20",
+      "method": "POST",
+      "path": "/auth/verify-otp",
+      "status": 200
+    },
+    {
+      "case": "TC-20",
+      "method": "POST",
+      "path": "/loans",
+      "status": 201
+    },
+    {
+      "case": "TC-20",
+      "method": "GET",
+      "path": "/payment-schedules",
+      "status": 200
+    },
+    {
+      "case": "TC-20",
+      "method": "POST",
+      "path": "/payment-schedules/<id>/pay",
+      "status": 200
+    },
+    {
+      "case": "TC-20",
+      "method": "POST",
+      "path": "/payment-schedules/<id>/pay",
+      "status": 200
+    },
+    {
+      "case": "TC-21",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201
+    },
+    {
+      "case": "TC-21",
+      "method": "POST",
+      "path": "/auth/verify-otp",
+      "status": 200
+    },
+    {
+      "case": "TC-21",
+      "method": "POST",
+      "path": "/loans",
+      "status": 201
+    },
+    {
+      "case": "TC-21",
+      "method": "GET",
+      "path": "/payment-schedules",
+      "status": 200
+    },
+    {
+      "case": "TC-21",
+      "method": "POST",
+      "path": "/payment-schedules/<id>/pay",
+      "status": 200
+    },
+    {
+      "case": "TC-21",
+      "method": "POST",
+      "path": "/payment-schedules/<id>/pay",
+      "status": 422
+    },
+    {
+      "case": "TC-22",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201
+    },
+    {
+      "case": "TC-22",
+      "method": "POST",
+      "path": "/auth/verify-otp",
+      "status": 200
+    },
+    {
+      "case": "TC-22",
+      "method": "POST",
+      "path": "/loans",
+      "status": 201
+    },
+    {
+      "case": "TC-22",
+      "method": "GET",
+      "path": "/payment-schedules",
+      "status": 200
+    },
+    {
+      "case": "TC-22",
+      "method": "POST",
+      "path": "/payment-schedules/<id>/pay",
+      "status": 200
+    },
+    {
+      "case": "TC-12",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201
+    },
+    {
+      "case": "TC-12",
+      "method": "POST",
+      "path": "/auth/verify-otp",
+      "status": 200
+    },
+    {
+      "case": "TC-12",
+      "method": "POST",
+      "path": "/loans",
+      "status": 201
+    },
+    {
+      "case": "TC-12",
+      "method": "GET",
+      "path": "/payment-schedules",
+      "status": 200
+    },
+    {
+      "case": "TC-12",
+      "method": "POST",
+      "path": "/collaterals",
+      "status": 201
+    },
+    {
+      "case": "TC-12",
+      "method": "POST",
+      "path": "/collaterals/<id>/link",
+      "status": 200
+    },
+    {
+      "case": "TC-13",
+      "method": "POST",
+      "path": "/loans",
+      "status": 201
+    },
+    {
+      "case": "TC-13",
+      "method": "POST",
+      "path": "/collaterals/<id>/link",
+      "status": 404
+    },
+    {
+      "case": "TC-14",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201
+    },
+    {
+      "case": "TC-14",
+      "method": "POST",
+      "path": "/auth/verify-otp",
+      "status": 200
+    },
+    {
+      "case": "TC-14",
+      "method": "POST",
+      "path": "/loans",
+      "status": 201
+    },
+    {
+      "case": "TC-14",
+      "method": "GET",
+      "path": "/payment-schedules",
+      "status": 200
+    },
+    {
+      "case": "TC-14",
+      "method": "POST",
+      "path": "/collaterals",
+      "status": 201
+    },
+    {
+      "case": "TC-14",
+      "method": "POST",
+      "path": "/collaterals/<id>/link",
+      "status": 200
+    },
+    {
+      "case": "TC-14",
+      "method": "POST",
+      "path": "/loans",
+      "status": 201
+    },
+    {
+      "case": "TC-14",
+      "method": "POST",
+      "path": "/collaterals/<id>/link",
+      "status": 200
+    },
+    {
+      "case": "TC-14",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201
+    },
+    {
+      "case": "TC-14",
+      "method": "POST",
+      "path": "/auth/verify-otp",
+      "status": 200
+    },
+    {
+      "case": "TC-14",
+      "method": "POST",
+      "path": "/loans",
+      "status": 201
+    },
+    {
+      "case": "TC-14",
+      "method": "GET",
+      "path": "/payment-schedules",
+      "status": 200
+    },
+    {
+      "case": "TC-14",
+      "method": "POST",
+      "path": "/collaterals",
+      "status": 201
+    },
+    {
+      "case": "TC-14",
+      "method": "POST",
+      "path": "/collaterals/<id>/link",
+      "status": 200
+    },
+    {
+      "case": "TC-14",
+      "method": "POST",
+      "path": "/loans",
+      "status": 201
+    },
+    {
+      "case": "TC-14",
+      "method": "POST",
+      "path": "/collaterals/<id>/link",
+      "status": 400
+    },
+    {
+      "case": "TC-15",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201
+    },
+    {
+      "case": "TC-15",
+      "method": "POST",
+      "path": "/auth/verify-otp",
+      "status": 200
+    },
+    {
+      "case": "TC-15",
+      "method": "POST",
+      "path": "/loans",
+      "status": 201
+    },
+    {
+      "case": "TC-15",
+      "method": "GET",
+      "path": "/payment-schedules",
+      "status": 200
+    },
+    {
+      "case": "TC-15",
+      "method": "POST",
+      "path": "/collaterals",
+      "status": 201
+    },
+    {
+      "case": "TC-15",
+      "method": "POST",
+      "path": "/collaterals",
+      "status": 201
+    },
+    {
+      "case": "TC-15",
+      "method": "POST",
+      "path": "/collaterals/<id>/link",
+      "status": 200
+    },
+    {
+      "case": "TC-15",
+      "method": "POST",
+      "path": "/credit-profile/recalculate",
+      "status": 200
+    },
+    {
+      "case": "TC-15",
+      "method": "GET",
+      "path": "/credit-profile",
+      "status": 200
+    },
+    {
+      "case": "TC-15",
+      "method": "POST",
+      "path": "/collaterals/<id>/link",
+      "status": 200
+    },
+    {
+      "case": "TC-15",
+      "method": "POST",
+      "path": "/credit-profile/recalculate",
+      "status": 200
+    },
+    {
+      "case": "TC-15",
+      "method": "GET",
+      "path": "/credit-profile",
+      "status": 200
+    },
+    {
+      "case": "TC-23",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201
+    },
+    {
+      "case": "TC-23",
+      "method": "POST",
+      "path": "/auth/verify-otp",
+      "status": 200
+    },
+    {
+      "case": "TC-23",
+      "method": "POST",
+      "path": "/loans",
+      "status": 201
+    },
+    {
+      "case": "TC-23",
+      "method": "GET",
+      "path": "/payment-schedules",
+      "status": 200
+    },
+    {
+      "case": "TC-23",
+      "method": "POST",
+      "path": "/credit-profile/recalculate",
+      "status": 200
+    },
+    {
+      "case": "TC-23",
+      "method": "GET",
+      "path": "/credit-profile",
+      "status": 200
+    },
+    {
+      "case": "TC-24",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201
+    },
+    {
+      "case": "TC-24",
+      "method": "POST",
+      "path": "/auth/verify-otp",
+      "status": 200
+    },
+    {
+      "case": "TC-24",
+      "method": "POST",
+      "path": "/loans",
+      "status": 201
+    },
+    {
+      "case": "TC-24",
+      "method": "GET",
+      "path": "/payment-schedules",
+      "status": 200
+    },
+    {
+      "case": "TC-24",
+      "method": "POST",
+      "path": "/collaterals",
+      "status": 201
+    },
+    {
+      "case": "TC-24",
+      "method": "POST",
+      "path": "/collaterals/<id>/link",
+      "status": 200
+    },
+    {
+      "case": "TC-24",
+      "method": "POST",
+      "path": "/credit-profile/recalculate",
+      "status": 200
+    },
+    {
+      "case": "TC-24",
+      "method": "GET",
+      "path": "/credit-profile",
+      "status": 200
+    },
+    {
+      "case": "TC-25",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201
+    },
+    {
+      "case": "TC-25",
+      "method": "POST",
+      "path": "/auth/verify-otp",
+      "status": 200
+    },
+    {
+      "case": "TC-25",
+      "method": "POST",
+      "path": "/loans",
+      "status": 201
+    },
+    {
+      "case": "TC-25",
+      "method": "GET",
+      "path": "/payment-schedules",
+      "status": 200
+    },
+    {
+      "case": "TC-25",
+      "method": "POST",
+      "path": "/credit-profile/recalculate",
+      "status": 200
+    },
+    {
+      "case": "TC-25",
+      "method": "GET",
+      "path": "/credit-profile",
+      "status": 200
+    },
+    {
+      "case": "TC-25",
+      "method": "PUT",
+      "path": "/user/profile",
+      "status": 200
+    },
+    {
+      "case": "TC-25",
+      "method": "POST",
+      "path": "/credit-profile/recalculate",
+      "status": 200
+    },
+    {
+      "case": "TC-25",
+      "method": "GET",
+      "path": "/credit-profile",
+      "status": 200
+    },
+    {
+      "case": "TC-26",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201
+    },
+    {
+      "case": "TC-26",
+      "method": "POST",
+      "path": "/auth/verify-otp",
+      "status": 200
+    },
+    {
+      "case": "TC-26",
+      "method": "POST",
+      "path": "/loans",
+      "status": 201
+    },
+    {
+      "case": "TC-26",
+      "method": "GET",
+      "path": "/payment-schedules",
+      "status": 200
+    },
+    {
+      "case": "TC-26",
+      "method": "PUT",
+      "path": "/user/profile",
+      "status": 200
+    },
+    {
+      "case": "TC-26",
+      "method": "POST",
+      "path": "/credit-profile/recalculate",
+      "status": 200
+    },
+    {
+      "case": "TC-26",
+      "method": "GET",
+      "path": "/credit-profile",
+      "status": 200
+    },
+    {
+      "case": "TC-26",
+      "method": "PUT",
+      "path": "/user/profile",
+      "status": 200
+    },
+    {
+      "case": "TC-26",
+      "method": "POST",
+      "path": "/credit-profile/recalculate",
+      "status": 200
+    },
+    {
+      "case": "TC-26",
+      "method": "GET",
+      "path": "/credit-profile",
+      "status": 200
+    },
+    {
+      "case": "TC-26",
+      "method": "PUT",
+      "path": "/user/profile",
+      "status": 200
+    },
+    {
+      "case": "TC-26",
+      "method": "POST",
+      "path": "/credit-profile/recalculate",
+      "status": 200
+    },
+    {
+      "case": "TC-26",
+      "method": "GET",
+      "path": "/credit-profile",
+      "status": 200
+    },
+    {
+      "case": "TC-26",
+      "method": "PUT",
+      "path": "/user/profile",
+      "status": 200
+    },
+    {
+      "case": "TC-26",
+      "method": "POST",
+      "path": "/credit-profile/recalculate",
+      "status": 200
+    },
+    {
+      "case": "TC-26",
+      "method": "GET",
+      "path": "/credit-profile",
+      "status": 200
+    },
+    {
+      "case": "TC-01",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 400
+    },
+    {
+      "case": "TC-01",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 400
+    },
+    {
+      "case": "TC-01",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201
+    },
+    {
+      "case": "TC-07",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201
+    },
+    {
+      "case": "TC-07",
+      "method": "POST",
+      "path": "/auth/verify-otp",
+      "status": 200
+    },
+    {
+      "case": "TC-07",
+      "method": "POST",
+      "path": "/loans",
+      "status": 400
+    },
+    {
+      "case": "TC-07",
+      "method": "POST",
+      "path": "/loans",
+      "status": 400
+    },
+    {
+      "case": "TC-07",
+      "method": "POST",
+      "path": "/loans",
+      "status": 400
+    },
+    {
+      "case": "TC-07",
+      "method": "POST",
+      "path": "/loans",
+      "status": 201
+    },
+    {
+      "case": "TC-08",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201
+    },
+    {
+      "case": "TC-08",
+      "method": "POST",
+      "path": "/auth/verify-otp",
+      "status": 200
+    },
+    {
+      "case": "TC-08",
+      "method": "POST",
+      "path": "/loans",
+      "status": 400
+    },
+    {
+      "case": "TC-08",
+      "method": "POST",
+      "path": "/loans",
+      "status": 201
+    },
+    {
+      "case": "TC-08",
+      "method": "POST",
+      "path": "/loans",
+      "status": 201
+    },
+    {
+      "case": "TC-08",
+      "method": "POST",
+      "path": "/loans",
+      "status": 400
+    },
+    {
+      "case": "TC-09",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201
+    },
+    {
+      "case": "TC-09",
+      "method": "POST",
+      "path": "/auth/verify-otp",
+      "status": 200
+    },
+    {
+      "case": "TC-09",
+      "method": "POST",
+      "path": "/loans",
+      "status": 400
+    },
+    {
+      "case": "TC-09",
+      "method": "POST",
+      "path": "/loans",
+      "status": 201
+    },
+    {
+      "case": "TC-09",
+      "method": "POST",
+      "path": "/loans",
+      "status": 201
+    },
+    {
+      "case": "TC-09",
+      "method": "POST",
+      "path": "/loans",
+      "status": 400
+    },
+    {
+      "case": "TC-09",
+      "method": "POST",
+      "path": "/loans",
+      "status": 201
+    },
+    {
+      "case": "TC-09",
+      "method": "POST",
+      "path": "/loans",
+      "status": 400
+    },
+    {
+      "case": "TC-10",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201
+    },
+    {
+      "case": "TC-10",
+      "method": "POST",
+      "path": "/auth/verify-otp",
+      "status": 200
+    },
+    {
+      "case": "TC-10",
+      "method": "POST",
+      "path": "/loans",
+      "status": 400
+    },
+    {
+      "case": "TC-10",
+      "method": "POST",
+      "path": "/loans",
+      "status": 201
+    },
+    {
+      "case": "TC-10",
+      "method": "POST",
+      "path": "/loans",
+      "status": 400
+    },
+    {
+      "case": "TC-10",
+      "method": "POST",
+      "path": "/loans",
+      "status": 201
+    },
+    {
+      "case": "TC-10",
+      "method": "PUT",
+      "path": "/loans/<id>",
+      "status": 409
+    },
+    {
+      "case": "TC-11",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201
+    },
+    {
+      "case": "TC-11",
+      "method": "POST",
+      "path": "/auth/verify-otp",
+      "status": 200
+    },
+    {
+      "case": "TC-11",
+      "method": "POST",
+      "path": "/loans",
+      "status": 400
+    },
+    {
+      "case": "TC-11",
+      "method": "PUT",
+      "path": "/user/profile",
+      "status": 200
+    },
+    {
+      "case": "TC-11",
+      "method": "POST",
+      "path": "/loans",
+      "status": 201
+    }
+  ],
+  "http_requests": 165,
+  "assertions_failed": 0,
+  "setup_evidence": [
+    {
+      "scenario": "SETUP",
+      "kind": "http",
+      "label": "POST /auth/register",
+      "status": 201,
+      "response": {
+        "success": true,
+        "message": "Thao t\u00e1c th\u00e0nh c\u00f4ng.",
+        "data": {
+          "user_id": 2
+        }
+      },
+      "replayed": null
+    },
+    {
+      "scenario": "SETUP",
+      "kind": "assertion",
+      "label": "register status",
+      "passed": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "scenario": "SETUP",
+      "kind": "assertion",
+      "label": "register success",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "scenario": "SETUP",
+      "kind": "http",
+      "label": "POST /auth/verify-otp",
+      "status": 200,
+      "response": {
+        "success": true,
+        "message": "Thao t\u00e1c th\u00e0nh c\u00f4ng.",
+        "data": {
+          "verified": true,
+          "expires_at": "2026-12-24T15:48:11.000Z",
+          "user_id": 2
+        }
+      },
+      "replayed": null
+    },
+    {
+      "scenario": "SETUP",
+      "kind": "assertion",
+      "label": "OTP status",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "scenario": "SETUP",
+      "kind": "assertion",
+      "label": "OTP success",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "scenario": "SETUP",
+      "kind": "assertion",
+      "label": "fixture independently resolved by email",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "scenario": "SETUP",
+      "kind": "assertion",
+      "label": "OTP identity matches independent DB fixture",
+      "passed": true,
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "scenario": "SETUP",
+      "kind": "http",
+      "label": "POST /auth/register",
+      "status": 201,
+      "response": {
+        "success": true,
+        "message": "Thao t\u00e1c th\u00e0nh c\u00f4ng.",
+        "data": {
+          "user_id": 3
+        }
+      },
+      "replayed": null
+    },
+    {
+      "scenario": "SETUP",
+      "kind": "assertion",
+      "label": "register status",
+      "passed": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "scenario": "SETUP",
+      "kind": "assertion",
+      "label": "register success",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "scenario": "SETUP",
+      "kind": "http",
+      "label": "POST /auth/verify-otp",
+      "status": 200,
+      "response": {
+        "success": true,
+        "message": "Thao t\u00e1c th\u00e0nh c\u00f4ng.",
+        "data": {
+          "verified": true,
+          "expires_at": "2026-12-24T15:48:11.000Z",
+          "user_id": 3
+        }
+      },
+      "replayed": null
+    },
+    {
+      "scenario": "SETUP",
+      "kind": "assertion",
+      "label": "OTP status",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "scenario": "SETUP",
+      "kind": "assertion",
+      "label": "OTP success",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "scenario": "SETUP",
+      "kind": "assertion",
+      "label": "fixture independently resolved by email",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "scenario": "SETUP",
+      "kind": "assertion",
+      "label": "OTP identity matches independent DB fixture",
+      "passed": true,
+      "actual": 3,
+      "expected": 3
+    }
+  ]
+}

@@ -1,0 +1,1363 @@
+{
+  "info": {
+    "_postman_id": "3dbda613-589f-4dda-99c2-de9568f7481c",
+    "name": "FINCREDIT — Local QA API",
+    "description": "Local isolated QA only. See README for fixture prerequisites, safe ordering, and database reconciliation. All credentials and tokens belong only in a private environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 - Health & Authentication",
+      "item": [
+        {
+          "name": "Health - PostgreSQL connected",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{root_url}}/health",
+            "description": "Root health endpoint checks the local PostgreSQL connection."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('success flag', () => pm.expect(body.success).to.eql(true));",
+                  "pm.test('database connected', () => pm.expect(body.database).to.eql('connected'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login A",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/auth/login",
+            "description": "Use verified synthetic credentials in the private active environment; never export populated values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"identifier\": \"{{user_a_email}}\", \"password\": \"{{user_a_password}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('success flag', () => pm.expect(body.success).to.eql(true));",
+                  "pm.test('access token and expected identity', () => { pm.expect(body.data.access_token).to.be.a('string').and.not.empty; pm.expect(body.data.user.email.toLowerCase()).to.eql(pm.environment.get('user_a_email').toLowerCase()); });",
+                  "pm.environment.set('access_token_a', body.data.access_token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login B",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/auth/login",
+            "description": "Use verified synthetic credentials in the private active environment; never export populated values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"identifier\": \"{{user_b_email}}\", \"password\": \"{{user_b_password}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('success flag', () => pm.expect(body.success).to.eql(true));",
+                  "pm.test('access token and expected identity', () => { pm.expect(body.data.access_token).to.be.a('string').and.not.empty; pm.expect(body.data.user.email.toLowerCase()).to.eql(pm.environment.get('user_b_email').toLowerCase()); });",
+                  "pm.environment.set('access_token_b', body.data.access_token);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02 - Authorization & Session Management",
+      "item": [
+        {
+          "name": "Profile requires auth",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/user/profile",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+                  "const body = pm.response.json();",
+                  "pm.test('success flag', () => pm.expect(body.success).to.eql(false));",
+                  "pm.test('no protected data', () => pm.expect(body.data).to.be.undefined);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid bearer rejected",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{invalid_token}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/user/profile",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+                  "const body = pm.response.json();",
+                  "pm.test('success flag', () => pm.expect(body.success).to.eql(false));",
+                  "pm.test('no protected data', () => pm.expect(body.data).to.be.undefined);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B cannot view A loan",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token_b}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/loans/{{loan_id}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+                  "const body = pm.response.json();",
+                  "pm.test('success flag', () => pm.expect(body.success).to.eql(false));",
+                  "pm.test('no foreign financial data', () => pm.expect(body.data).to.be.undefined);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Revoke selected session",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token_a}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/auth/sessions/{{session_id}}",
+            "description": "Use a second session of A to revoke the selected target session; do not revoke your only usable session."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('success flag', () => pm.expect(body.success).to.eql(true));",
+                  "pm.test('revoked session ID returned', () => pm.expect(String(body.data.token_id)).to.eql(String(pm.environment.get('session_id'))));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03 - Loan Management",
+      "item": [
+        {
+          "name": "Create L1",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token_a}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/loans",
+            "description": "Use a fresh user without other active loans. Fixture assumes execution before first due date 2027-02-28.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"loan_name\": \"QA Postman L1\", \"lender\": \"QA lender\", \"loan_type_code\": \"OTHER\", \"principal_amount\": 60000000, \"interest_rate\": 12, \"interest_method\": \"REDUCING_BALANCE\", \"term_months\": 12, \"start_date\": \"2027-01-31\", \"payment_day_of_month\": 31}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const body = pm.response.json();",
+                  "pm.test('success flag', () => pm.expect(body.success).to.eql(true));",
+                  "pm.test('loan ID and opening debt', () => { pm.expect(String(body.data.loan_id)).to.match(/^\\d+$/); pm.expect(Number(body.data.remaining_principal)).to.eql(60000000); });",
+                  "pm.environment.set('loan_id', String(body.data.loan_id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get own loan",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token_a}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/loans/{{loan_id}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('success flag', () => pm.expect(body.success).to.eql(true));",
+                  "pm.test('correct owned loan', () => { pm.expect(String(body.data.loan_id)).to.eql(String(pm.environment.get('loan_id'))); pm.expect(Number(body.data.remaining_principal)).to.eql(60000000); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04 - Collateral Management",
+      "item": [
+        {
+          "name": "Create first asset",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token_a}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/collaterals",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"asset_name\": \"QA Asset One\", \"asset_type\": \"REAL_ESTATE\", \"estimated_value\": 100000000}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const body = pm.response.json();",
+                  "pm.test('success flag', () => pm.expect(body.success).to.eql(true));",
+                  "pm.test('asset ID and valuation', () => { pm.expect(String(body.data.asset_id)).to.match(/^\\d+$/); pm.expect(Number(body.data.estimated_value)).to.eql(100000000); });",
+                  "pm.environment.set('asset_id', String(body.data.asset_id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Link first asset",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token_a}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/collaterals/{{asset_id}}/link",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"loan_id\": \"{{loan_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('success flag', () => pm.expect(body.success).to.eql(true));",
+                  "pm.test('linked asset identity', () => pm.expect(String(body.data.asset_id)).to.eql(String(pm.environment.get('asset_id'))));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cross-user asset link rejected",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token_b}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/collaterals/{{asset_id}}/link",
+            "description": "Use a B-owned loan ID in loan_id_b; the path asset belongs to A.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"loan_id\": \"{{loan_id_b}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+                  "const body = pm.response.json();",
+                  "pm.test('success flag', () => pm.expect(body.success).to.eql(false));",
+                  "pm.test('no foreign asset details', () => pm.expect(body.data).to.be.undefined);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "05 - Payment Schedule & Repayment",
+      "item": [
+        {
+          "name": "Read first installment",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token_a}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/payment-schedules?loan_id={{loan_id}}",
+            "description": "Run before payment with a fresh L1."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('success flag', () => pm.expect(body.success).to.eql(true));",
+                  "pm.test('first installment values', () => { pm.expect(body.data).to.be.an('array').with.lengthOf(1); const s=body.data[0]; pm.expect(Number(s.principal_amount)).to.eql(5000000); pm.expect(Number(s.interest_amount)).to.eql(600000); pm.expect(Number(s.total_amount)).to.eql(5600000); });",
+                  "pm.environment.set('schedule_id', String(body.data[0].schedule_id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Record first manual payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token_a}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/payment-schedules/{{schedule_id}}/pay",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('success flag', () => pm.expect(body.success).to.eql(true));",
+                  "pm.test('paid transition', () => { pm.expect(body.data.status).to.eql('PAID'); pm.expect(Number(body.data.total_amount)).to.eql(5600000); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reconcile loan after payment",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token_a}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/loans/{{loan_id}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('success flag', () => pm.expect(body.success).to.eql(true));",
+                  "pm.test('remaining debt is 55m', () => pm.expect(Number(body.data.remaining_principal)).to.eql(55000000));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Duplicate paid installment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token_a}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/payment-schedules/{{schedule_id}}/pay",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
+                  "const body = pm.response.json();",
+                  "pm.test('success flag', () => pm.expect(body.success).to.eql(false));",
+                  "pm.test('duplicate carries no payment data', () => pm.expect(body.data).to.be.undefined);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "06 - Idempotency & Duplicate Prevention",
+      "item": [
+        {
+          "name": "Initial keyed payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token_a}}",
+                "type": "text"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idempotency_key}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/payment-schedules/{{replay_schedule_id}}/pay",
+            "description": "Use a separate fresh unpaid schedule and unique key; verify payment count and debt independently in PostgreSQL.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"note\": \"qa-replay\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('success flag', () => pm.expect(body.success).to.eql(true));",
+                  "pm.test('first keyed pay is PAID', () => pm.expect(body.data.status).to.eql('PAID'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Replay identical request",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token_a}}",
+                "type": "text"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idempotency_key}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/payment-schedules/{{replay_schedule_id}}/pay",
+            "description": "Use a separate fresh unpaid schedule and unique key; verify payment count and debt independently in PostgreSQL.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"note\": \"qa-replay\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('success flag', () => pm.expect(body.success).to.eql(true));",
+                  "pm.test('replay header', () => pm.expect(pm.response.headers.get('Idempotency-Replayed')).to.eql('true'));",
+                  "pm.test('replayed paid state', () => pm.expect(body.data.status).to.eql('PAID'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Initial mismatch fixture payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token_a}}",
+                "type": "text"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{mismatch_key}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/payment-schedules/{{mismatch_schedule_id}}/pay",
+            "description": "Use a separate fresh unpaid schedule and unique key; verify payment count and debt independently in PostgreSQL.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"note\": \"qa-one\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('success flag', () => pm.expect(body.success).to.eql(true));",
+                  "pm.test('first keyed pay is PAID', () => pm.expect(body.data.status).to.eql('PAID'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject changed payload",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token_a}}",
+                "type": "text"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{mismatch_key}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/payment-schedules/{{mismatch_schedule_id}}/pay",
+            "description": "Use a separate fresh unpaid schedule and unique key; verify payment count and debt independently in PostgreSQL.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"note\": \"qa-two\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 422', () => pm.response.to.have.status(422));",
+                  "const body = pm.response.json();",
+                  "pm.test('success flag', () => pm.expect(body.success).to.eql(false));",
+                  "pm.test('no replay payload on mismatch', () => pm.expect(body.data).to.be.undefined);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "07 - Credit Health & Financial Calculations",
+      "item": [
+        {
+          "name": "Credit fixture loan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{credit_token}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/loans",
+            "description": "credit_token must be a fresh verified user with income 20m, no other active loans or history.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"loan_name\": \"QA credit fixture\", \"lender\": \"QA lender\", \"loan_type_code\": \"OTHER\", \"principal_amount\": 60000000, \"interest_rate\": 12, \"interest_method\": \"REDUCING_BALANCE\", \"term_months\": 12, \"start_date\": \"2027-01-31\", \"payment_day_of_month\": 31}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const body = pm.response.json();",
+                  "pm.test('success flag', () => pm.expect(body.success).to.eql(true));",
+                  "pm.test('fresh credit loan debt', () => pm.expect(Number(body.data.remaining_principal)).to.eql(60000000));",
+                  "pm.environment.set('credit_loan_id', String(body.data.loan_id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Credit asset one",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{credit_token}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/collaterals",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"asset_name\": \"QA credit asset one\", \"asset_type\": \"REAL_ESTATE\", \"estimated_value\": 100000000}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const body = pm.response.json();",
+                  "pm.test('success flag', () => pm.expect(body.success).to.eql(true));",
+                  "pm.test('asset amount 100m', () => pm.expect(Number(body.data.estimated_value)).to.eql(100000000));",
+                  "pm.environment.set('credit_asset_one', String(body.data.asset_id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Link credit asset one",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{credit_token}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/collaterals/{{credit_asset_one}}/link",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"loan_id\": \"{{credit_loan_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('success flag', () => pm.expect(body.success).to.eql(true));",
+                  "pm.test('correct asset linked', () => pm.expect(String(body.data.asset_id)).to.eql(String(pm.environment.get('credit_asset_one'))));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Credit asset two",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{credit_token}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/collaterals",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"asset_name\": \"QA credit asset two\", \"asset_type\": \"REAL_ESTATE\", \"estimated_value\": 100000000}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const body = pm.response.json();",
+                  "pm.test('success flag', () => pm.expect(body.success).to.eql(true));",
+                  "pm.test('asset amount 100m', () => pm.expect(Number(body.data.estimated_value)).to.eql(100000000));",
+                  "pm.environment.set('credit_asset_two', String(body.data.asset_id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Link credit asset two",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{credit_token}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/collaterals/{{credit_asset_two}}/link",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"loan_id\": \"{{credit_loan_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('success flag', () => pm.expect(body.success).to.eql(true));",
+                  "pm.test('correct asset linked', () => pm.expect(String(body.data.asset_id)).to.eql(String(pm.environment.get('credit_asset_two'))));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Recalculate and assert independent oracle",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{credit_token}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/credit-profile/recalculate",
+            "description": "Oracle: 5.6m / 20m = 28%; 60m / (100m + 100m) = 30%; score 850 - .28*200 = 794. No overdue history.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('success flag', () => pm.expect(body.success).to.eql(true));",
+                  "pm.test('two distinct assets', () => pm.expect(pm.environment.get('credit_asset_one')).not.to.eql(pm.environment.get('credit_asset_two')));",
+                  "pm.test('DTI and LTV percentages and score', () => { pm.expect(Number(body.data.dti_ratio)).to.eql(28); pm.expect(Number(body.data.ltv_ratio)).to.eql(30); pm.expect(Number(body.data.credit_score)).to.eql(794); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "08 - Negative & Boundary Testing",
+      "item": [
+        {
+          "name": "Reject zero principal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token_a}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/loans",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"loan_name\": \"QA Postman L1\", \"lender\": \"QA lender\", \"loan_type_code\": \"OTHER\", \"principal_amount\": 0, \"interest_rate\": 12, \"interest_method\": \"REDUCING_BALANCE\", \"term_months\": 12, \"start_date\": \"2027-01-31\", \"payment_day_of_month\": 31}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "const body = pm.response.json();",
+                  "pm.test('success flag', () => pm.expect(body.success).to.eql(false));",
+                  "pm.test('error has no loan data', () => pm.expect(body.data).to.be.undefined);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject negative principal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token_a}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/loans",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"loan_name\": \"QA Postman L1\", \"lender\": \"QA lender\", \"loan_type_code\": \"OTHER\", \"principal_amount\": -1, \"interest_rate\": 12, \"interest_method\": \"REDUCING_BALANCE\", \"term_months\": 12, \"start_date\": \"2027-01-31\", \"payment_day_of_month\": 31}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "const body = pm.response.json();",
+                  "pm.test('success flag', () => pm.expect(body.success).to.eql(false));",
+                  "pm.test('error has no loan data', () => pm.expect(body.data).to.be.undefined);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject zero term",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token_a}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/loans",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"loan_name\": \"QA Postman L1\", \"lender\": \"QA lender\", \"loan_type_code\": \"OTHER\", \"principal_amount\": 60000000, \"interest_rate\": 12, \"interest_method\": \"REDUCING_BALANCE\", \"term_months\": 0, \"start_date\": \"2027-01-31\", \"payment_day_of_month\": 31}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "const body = pm.response.json();",
+                  "pm.test('success flag', () => pm.expect(body.success).to.eql(false));",
+                  "pm.test('error has no loan data', () => pm.expect(body.data).to.be.undefined);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject term above maximum",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token_a}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/loans",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"loan_name\": \"QA Postman L1\", \"lender\": \"QA lender\", \"loan_type_code\": \"OTHER\", \"principal_amount\": 60000000, \"interest_rate\": 12, \"interest_method\": \"REDUCING_BALANCE\", \"term_months\": 601, \"start_date\": \"2027-01-31\", \"payment_day_of_month\": 31}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "const body = pm.response.json();",
+                  "pm.test('success flag', () => pm.expect(body.success).to.eql(false));",
+                  "pm.test('error has no loan data', () => pm.expect(body.data).to.be.undefined);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject interest above maximum",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token_a}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/loans",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"loan_name\": \"QA Postman L1\", \"lender\": \"QA lender\", \"loan_type_code\": \"OTHER\", \"principal_amount\": 60000000, \"interest_rate\": 100.01, \"interest_method\": \"REDUCING_BALANCE\", \"term_months\": 12, \"start_date\": \"2027-01-31\", \"payment_day_of_month\": 31}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "const body = pm.response.json();",
+                  "pm.test('success flag', () => pm.expect(body.success).to.eql(false));",
+                  "pm.test('error has no loan data', () => pm.expect(body.data).to.be.undefined);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const target = pm.environment.get('base_url') || pm.collectionVariables.get('base_url');",
+          "if (target !== 'http://127.0.0.1:3000/api/v1') { throw new Error('Use the isolated local QA backend only.'); }",
+          "if ((pm.environment.get('root_url') || pm.collectionVariables.get('root_url')) !== 'http://127.0.0.1:3000') { throw new Error('Use local root URL only.'); }"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:3000/api/v1"
+    },
+    {
+      "key": "root_url",
+      "value": "http://127.0.0.1:3000"
+    },
+    {
+      "key": "user_a_email",
+      "value": ""
+    },
+    {
+      "key": "user_a_password",
+      "value": ""
+    },
+    {
+      "key": "user_b_email",
+      "value": ""
+    },
+    {
+      "key": "user_b_password",
+      "value": ""
+    },
+    {
+      "key": "access_token_a",
+      "value": ""
+    },
+    {
+      "key": "access_token_b",
+      "value": ""
+    },
+    {
+      "key": "loan_id",
+      "value": ""
+    },
+    {
+      "key": "asset_id",
+      "value": ""
+    },
+    {
+      "key": "schedule_id",
+      "value": ""
+    },
+    {
+      "key": "session_id",
+      "value": ""
+    },
+    {
+      "key": "idempotency_key",
+      "value": ""
+    },
+    {
+      "key": "asset_id_two",
+      "value": ""
+    },
+    {
+      "key": "replay_schedule_id",
+      "value": ""
+    },
+    {
+      "key": "mismatch_schedule_id",
+      "value": ""
+    },
+    {
+      "key": "mismatch_key",
+      "value": ""
+    },
+    {
+      "key": "credit_token",
+      "value": ""
+    },
+    {
+      "key": "credit_loan_id",
+      "value": ""
+    },
+    {
+      "key": "credit_asset_one",
+      "value": ""
+    },
+    {
+      "key": "credit_asset_two",
+      "value": ""
+    },
+    {
+      "key": "invalid_token",
+      "value": "invalid-test-token"
+    },
+    {
+      "key": "loan_id_b",
+      "value": ""
+    }
+  ]
+}

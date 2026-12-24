@@ -1,0 +1,11 @@
+--- clean/src/services/loan.service.js
++++ MUT-02/src/services/loan.service.js
+@@ -9,7 +9,7 @@
+ import { loanDto } from '../utils/dto.js';
+ import { notifyBalanceFluctuation, triggerImmediateDispatch } from './notification.service.js';
+ export async function ownedLoan(userId, loanId, db) {
+-  return found(await one('SELECT * FROM loans WHERE loan_id=$1 AND user_id=$2', [id(loanId), userId], db));
++  return found(await one('SELECT * FROM loans WHERE loan_id=$1', [id(loanId)], db));
+ }
+ export async function loanDetail(userId, loanId) {
+   const loan = await ownedLoan(userId, loanId);

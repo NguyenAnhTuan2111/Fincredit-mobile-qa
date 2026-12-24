@@ -1,0 +1,9 @@
+{
+  "no_phase10_databases": true,
+  "no_rollback_test_databases": true,
+  "no_phase10_backend_connections": true,
+  "no_temporary_rollback_trigger_in_original_qa": true,
+  "no_disposable_source_copies": true,
+  "no_phase10_runtime_directories": true,
+  "original_local_backend_healthy": true
+}

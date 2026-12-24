@@ -1,0 +1,9 @@
+{
+  "fixture_owned": true,
+  "profile_income": 20000000.0,
+  "ekyc_verified": false,
+  "outstanding": 60000000.0,
+  "first_due": 5600000.0,
+  "schedule_status": "PENDING",
+  "payment_count": 0
+}

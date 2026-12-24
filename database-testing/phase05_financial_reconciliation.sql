@@ -1,0 +1,20 @@
+-- Read-only exact NUMERIC checks scoped to fresh Phase 04 synthetic fixtures.
+-- Never infer imported opening outstanding from original principal in general.
+\pset tuples_only on
+\pset format unaligned
+BEGIN READ ONLY;
+WITH u AS (SELECT user_id FROM users WHERE full_name='QA Synthetic ROLL' ORDER BY user_id DESC LIMIT 1), s AS (SELECT s.* FROM payment_schedules s JOIN loans l USING(loan_id) JOIN u ON l.user_id=u.user_id)
+SELECT json_build_object('check','DB-02-l1','schedule_count',count(*),'principal',min(principal_amount),'interest',min(interest_amount),'total',min(total_amount),'remaining',min(remaining_balance),'matches_oracle',COALESCE(bool_and(principal_amount=5000000.00 AND interest_amount=600000.00 AND total_amount=5600000.00 AND remaining_balance=55000000.00),false)) FROM s;
+WITH u AS (SELECT user_id FROM users WHERE full_name='QA Synthetic ROUNDING' ORDER BY user_id DESC LIMIT 1), s AS (SELECT s.* FROM payment_schedules s JOIN loans l USING(loan_id) JOIN u ON l.user_id=u.user_id)
+SELECT json_build_object('check','DB-02-fraction','schedule_count',count(*),'expected_rows',count(*) FILTER (WHERE (installment_number=1 AND principal_amount=33.34 AND interest_amount=1.00 AND total_amount=34.34 AND remaining_balance=66.67) OR (installment_number=2 AND principal_amount=33.34 AND interest_amount=.67 AND total_amount=34.01 AND remaining_balance=33.33) OR (installment_number=3 AND principal_amount=33.33 AND interest_amount=.33 AND total_amount=33.66 AND remaining_balance=0))) FROM s;
+WITH u AS (SELECT user_id FROM users WHERE full_name='QA Synthetic PAYMENT' ORDER BY user_id DESC LIMIT 1)
+SELECT json_build_object('check','DB-06','known_opening_outstanding',60000000.00,'paid_principal',s.principal_amount,'outstanding',l.outstanding_amount,'reconciled',60000000.00-s.principal_amount=l.outstanding_amount,'payment_count',(SELECT count(*) FROM payments p WHERE p.schedule_id=s.schedule_id)) FROM loans l JOIN u ON u.user_id=l.user_id JOIN payment_schedules s ON s.loan_id=l.loan_id AND s.status='PAID';
+WITH u AS (SELECT DISTINCT ON(full_name) user_id,full_name,monthly_income FROM users WHERE full_name IN ('QA Synthetic DTI','QA Synthetic LTV','QA Synthetic EQUAL') ORDER BY full_name,user_id DESC), c AS (
+ SELECT u.user_id,u.full_name,u.monthly_income,p.dti_ratio,p.ltv_ratio,
+ (SELECT sum((SELECT s.total_amount FROM payment_schedules s WHERE s.loan_id=l.loan_id AND s.status<>'PAID' ORDER BY s.due_date,s.installment_number LIMIT 1)) FROM loans l WHERE l.user_id=u.user_id AND l.status IN ('ACTIVE','OVERDUE') AND l.outstanding_amount>0) AS next_due,
+ (SELECT sum(l.outstanding_amount) FROM loans l WHERE l.user_id=u.user_id AND l.status IN ('ACTIVE','OVERDUE') AND (EXISTS(SELECT 1 FROM loan_collaterals lc WHERE lc.loan_id=l.loan_id) OR EXISTS(SELECT 1 FROM assets a WHERE a.loan_id=l.loan_id))) AS secured_debt,
+ (SELECT count(*) FROM assets a WHERE a.user_id=u.user_id AND EXISTS(SELECT 1 FROM loan_collaterals lc JOIN loans l ON l.loan_id=lc.loan_id WHERE lc.asset_id=a.asset_id AND l.user_id=u.user_id AND l.status IN ('ACTIVE','OVERDUE'))) AS distinct_asset_ids,
+ (SELECT sum(a.asset_value) FROM assets a WHERE a.user_id=u.user_id AND (EXISTS(SELECT 1 FROM loan_collaterals lc JOIN loans l ON l.loan_id=lc.loan_id WHERE lc.asset_id=a.asset_id AND l.user_id=u.user_id AND l.status IN ('ACTIVE','OVERDUE')) OR EXISTS(SELECT 1 FROM loans l WHERE l.loan_id=a.loan_id AND l.user_id=u.user_id AND l.status IN ('ACTIVE','OVERDUE')))) AS collateral_value
+ FROM u JOIN credit_profiles p USING(user_id))
+SELECT json_build_object('check','DB-08-ratios','fixtures',json_agg(json_build_object('label',replace(full_name,'QA Synthetic ',''),'income',monthly_income,'next_due',next_due,'stored_dti',dti_ratio,'independent_dti',round(next_due/monthly_income,4),'secured_debt',secured_debt,'distinct_asset_ids',distinct_asset_ids,'collateral_value',collateral_value,'stored_ltv',ltv_ratio,'independent_ltv',CASE WHEN collateral_value>0 THEN round(secured_debt/collateral_value,4) ELSE NULL END) ORDER BY full_name)) FROM c;
+ROLLBACK;

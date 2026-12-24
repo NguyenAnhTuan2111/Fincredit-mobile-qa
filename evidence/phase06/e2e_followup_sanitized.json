@@ -1,0 +1,223 @@
+{
+  "timestamp_utc": "2026-12-24T11:19:46.231737+00:00",
+  "result": {
+    "owner_get": "PASS",
+    "credit_first_and_second_db": "PASS",
+    "credit_snapshots": [
+      {
+        "dti_ratio": 0.28,
+        "ltv_ratio": 0.6,
+        "n": 1,
+        "total": 100000000.0
+      },
+      {
+        "dti_ratio": 0.28,
+        "ltv_ratio": 0.3,
+        "n": 2,
+        "total": 200000000.0
+      }
+    ]
+  },
+  "http_requests": 11,
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/loans/<id>",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/auth/verify-otp",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/loans",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/collaterals",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/collaterals/<id>/link",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/credit-profile/recalculate",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/collaterals",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/collaterals/<id>/link",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/credit-profile/recalculate",
+      "status": 200
+    }
+  ],
+  "assertions": [
+    {
+      "check": "owner login status",
+      "pass": true,
+      "actual": 200
+    },
+    {
+      "check": "owner login success",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "check": "owner loan status",
+      "pass": true,
+      "actual": 200
+    },
+    {
+      "check": "owner loan success",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "check": "owner loan identity",
+      "pass": true,
+      "actual": null
+    },
+    {
+      "check": "credit registration status",
+      "pass": true,
+      "actual": 201
+    },
+    {
+      "check": "credit registration success",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "check": "credit verification status",
+      "pass": true,
+      "actual": 200
+    },
+    {
+      "check": "credit verification success",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "check": "credit loan status",
+      "pass": true,
+      "actual": 201
+    },
+    {
+      "check": "credit loan success",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "check": "credit asset status",
+      "pass": true,
+      "actual": 201
+    },
+    {
+      "check": "credit asset success",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "check": "credit asset link status",
+      "pass": true,
+      "actual": 200
+    },
+    {
+      "check": "credit asset link success",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "check": "credit recalc status",
+      "pass": true,
+      "actual": 200
+    },
+    {
+      "check": "credit recalc success",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "check": "credit API ratio 1",
+      "pass": true,
+      "actual": null
+    },
+    {
+      "check": "credit DB ratio 1",
+      "pass": true,
+      "actual": null
+    },
+    {
+      "check": "credit asset status",
+      "pass": true,
+      "actual": 201
+    },
+    {
+      "check": "credit asset success",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "check": "credit asset link status",
+      "pass": true,
+      "actual": 200
+    },
+    {
+      "check": "credit asset link success",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "check": "credit recalc status",
+      "pass": true,
+      "actual": 200
+    },
+    {
+      "check": "credit recalc success",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "check": "credit API ratio 2",
+      "pass": true,
+      "actual": null
+    },
+    {
+      "check": "credit DB ratio 2",
+      "pass": true,
+      "actual": null
+    },
+    {
+      "check": "assets distinct",
+      "pass": true,
+      "actual": null
+    }
+  ],
+  "failed": 0,
+  "error": null
+}

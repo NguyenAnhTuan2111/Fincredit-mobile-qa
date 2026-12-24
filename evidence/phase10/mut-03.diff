@@ -1,0 +1,11 @@
+--- clean/src/services/credit.service.js
++++ MUT-03/src/services/credit.service.js
+@@ -20,7 +20,7 @@
+      )
+      SELECT
+        COALESCE((SELECT sum(l.outstanding_amount) FROM loans l WHERE l.user_id=$1 AND l.status IN ('ACTIVE','OVERDUE') AND EXISTS (SELECT 1 FROM linked lk WHERE lk.loan_id=l.loan_id)), 0) AS secured_debt,
+-       COALESCE((SELECT sum(a.asset_value) FROM assets a WHERE a.user_id=$1 AND EXISTS (SELECT 1 FROM linked lk JOIN loans l ON l.loan_id=lk.loan_id WHERE lk.asset_id=a.asset_id AND l.user_id=$1 AND l.status IN ('ACTIVE','OVERDUE'))), 0) AS collateral_value`,
++       COALESCE((SELECT sum(DISTINCT a.asset_value) FROM assets a WHERE a.user_id=$1 AND EXISTS (SELECT 1 FROM linked lk JOIN loans l ON l.loan_id=lk.loan_id WHERE lk.asset_id=a.asset_id AND l.user_id=$1 AND l.status IN ('ACTIVE','OVERDUE'))), 0) AS collateral_value`,
+     [userId],
+     db,
+   );

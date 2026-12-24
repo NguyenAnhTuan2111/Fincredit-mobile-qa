@@ -1,0 +1,12 @@
+Android readiness, 2026-12-24
+Flutter 3.47.7 / Dart 3.13.5. Android SDK and adb installed.
+Before launch: adb reported no connected devices; Flutter listed Linux and Chrome.
+AVD medium_phone exists. ADB later reported emulator-5554 as device and sys.boot_completed=1 in the launch session.
+An initial flutter run could not find the emulator after its launcher session ended. A second launch kept the emulator and Flutter together and disabled snapshot loading.
+Command: flutter run --no-pub -d emulator-5554 --dart-define=ENV=dev --dart-define=BASE_URL=http://10.0.2.2:3000/api/v1
+Observed: Launching lib/main.dart on sdk gphone64 x86 64 in debug mode; Gradle task assembleDebug ran for 89.4 seconds and was terminated by the 90-second timeout. flutter run exit 124; Gradle reported exit 143 after termination. No root cause established.
+No fresh build, app launch, UI screen, login, or local data retrieval was verified. An existing installed package was not treated as proof of this build or configuration. At final check no Android device was listed.
+
+Follow-up: emulator-5554 reported device and boot_completed=1; local health returned connected. Flutter retry was started from the project directory with the same local BASE_URL and a 150-second bound. Gradle automatically installed Android SDK Platform 34 revision 3, then emitted deprecation notes. The command reached the timeout (exit 124) before a completed build or app launch was observed. The cause remains undetermined.
+
+User-reported follow-up: debug APK built; the first install returned INSTALL_FAILED_INSUFFICIENT_STORAGE, after which Flutter uninstalled the prior app and retried successfully. Flutter reported file synchronization and engine startup. Independent ADB check: emulator-5554 device; application process alive and MainActivity foreground. Backend health returned connected. The emulator /data had approximately 385 MB free (94% used) at the check. Application launch is PASS; login screen, login, main-screen content and local data remain unverified. Frame skips appeared during startup; no performance conclusion is drawn.

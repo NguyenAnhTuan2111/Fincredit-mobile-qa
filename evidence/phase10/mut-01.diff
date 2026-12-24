@@ -1,0 +1,11 @@
+--- clean/src/controllers/schedule.controller.js
++++ MUT-01/src/controllers/schedule.controller.js
+@@ -128,7 +128,7 @@
+     if (Number(schedule.principal_amount) > Number(loan.outstanding_amount)) fail(409, 'Nợ gốc kỳ thanh toán vượt dư nợ còn lại.');
+     await insert('payments', { schedule_id: schedule.schedule_id, paid_amount: schedule.total_amount, paid_date: new Date(), payment_method: 'MANUAL', transaction_reference: req.body.transaction_reference || null, note: req.body.note || null }, db);
+     const updatedSchedule = await update('payment_schedules', { status: 'PAID', paid_at: new Date() }, 'schedule_id=$1', [schedule.schedule_id], db);
+-    await db.query("UPDATE loans SET outstanding_amount=GREATEST(0,outstanding_amount-$1),status=CASE WHEN outstanding_amount-$1<=0 THEN 'CLOSED' ELSE status END WHERE loan_id=$2", [schedule.principal_amount, schedule.loan_id]);
++    await db.query("UPDATE loans SET outstanding_amount=GREATEST(0,outstanding_amount-$1*2),status=CASE WHEN outstanding_amount-$1<=0 THEN 'CLOSED' ELSE status END WHERE loan_id=$2", [schedule.principal_amount, schedule.loan_id]);
+     const updatedLoan = await refreshLoanStatus(schedule.loan_id, db);
+     await db.query("UPDATE notifications SET status='CANCELLED' WHERE schedule_id=$1 AND status='PENDING'", [schedule.schedule_id]);
+     const remainingDebt = Number(updatedLoan?.outstanding_amount ?? Math.max(0, Number(loan.outstanding_amount) - Number(schedule.principal_amount)));

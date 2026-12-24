@@ -1,0 +1,582 @@
+{
+  "checks": 144,
+  "failures": [],
+  "details": [
+    {
+      "check": "26 original corrected functional case IDs",
+      "pass": true
+    },
+    {
+      "check": "functional counts bind to actual assertions and requests",
+      "pass": true
+    },
+    {
+      "check": "six fresh QA retest groups passed",
+      "pass": true
+    },
+    {
+      "check": "QA assertions BUG001-PARTIAL",
+      "pass": true
+    },
+    {
+      "check": "QA PostgreSQL snapshot BUG001-PARTIAL",
+      "pass": true
+    },
+    {
+      "check": "QA assertions BUG001-FULL",
+      "pass": true
+    },
+    {
+      "check": "QA PostgreSQL snapshot BUG001-FULL",
+      "pass": true
+    },
+    {
+      "check": "QA assertions BUG001-UNPAID",
+      "pass": true
+    },
+    {
+      "check": "QA PostgreSQL snapshot BUG001-UNPAID",
+      "pass": true
+    },
+    {
+      "check": "QA assertions BUG001-FOREIGN",
+      "pass": true
+    },
+    {
+      "check": "QA PostgreSQL snapshot BUG001-FOREIGN",
+      "pass": true
+    },
+    {
+      "check": "QA assertions BUG001-RACE-PAY-FIRST",
+      "pass": true
+    },
+    {
+      "check": "QA PostgreSQL snapshot BUG001-RACE-PAY-FIRST",
+      "pass": true
+    },
+    {
+      "check": "server overlap BUG001-RACE-PAY-FIRST",
+      "pass": true
+    },
+    {
+      "check": "QA assertions BUG001-RACE-DELETE-FIRST",
+      "pass": true
+    },
+    {
+      "check": "QA PostgreSQL snapshot BUG001-RACE-DELETE-FIRST",
+      "pass": true
+    },
+    {
+      "check": "server overlap BUG001-RACE-DELETE-FIRST",
+      "pass": true
+    },
+    {
+      "check": "six advanced regressions plus unresolved soft close",
+      "pass": true
+    },
+    {
+      "check": "real rollback fault and cleanup",
+      "pass": true
+    },
+    {
+      "check": "regression CSV totals",
+      "pass": true
+    },
+    {
+      "check": "regression CSV matches functional evidence",
+      "pass": true
+    },
+    {
+      "check": "bug closed only with retained original reproduction",
+      "pass": true
+    },
+    {
+      "check": "P08-02 FAIL and original two reproductions preserved",
+      "pass": true
+    },
+    {
+      "check": "historical outcomes remain separate",
+      "pass": true
+    },
+    {
+      "check": "valid mutation MUT-01",
+      "pass": true
+    },
+    {
+      "check": "passing baseline and restoration MUT-01",
+      "pass": true
+    },
+    {
+      "check": "CSV classification MUT-01",
+      "pass": true
+    },
+    {
+      "check": "valid mutation MUT-02",
+      "pass": true
+    },
+    {
+      "check": "passing baseline and restoration MUT-02",
+      "pass": true
+    },
+    {
+      "check": "CSV classification MUT-02",
+      "pass": true
+    },
+    {
+      "check": "valid mutation MUT-03",
+      "pass": true
+    },
+    {
+      "check": "passing baseline and restoration MUT-03",
+      "pass": true
+    },
+    {
+      "check": "CSV classification MUT-03",
+      "pass": true
+    },
+    {
+      "check": "valid mutation MUT-04",
+      "pass": true
+    },
+    {
+      "check": "passing baseline and restoration MUT-04",
+      "pass": true
+    },
+    {
+      "check": "CSV classification MUT-04",
+      "pass": true
+    },
+    {
+      "check": "valid mutation MUT-05",
+      "pass": true
+    },
+    {
+      "check": "passing baseline and restoration MUT-05",
+      "pass": true
+    },
+    {
+      "check": "CSV classification MUT-05",
+      "pass": true
+    },
+    {
+      "check": "five distinct mutants",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/functional_regression.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/functional_regression.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/functional_regression.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/functional_regression.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/functional_regression.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/functional_regression.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/functional_regression.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/functional_regression.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/functional_regression.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/functional_regression.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/functional_regression.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/functional_regression.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/functional_regression.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/functional_regression.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/functional_regression.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/functional_regression.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/functional_regression.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/functional_regression.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/functional_regression.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/functional_regression.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/functional_regression.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/functional_regression.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/functional_regression.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/functional_regression.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/functional_regression.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/functional_regression.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/bug001_qa_retest.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/bug001_qa_retest.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/bug001_qa_retest.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/bug001_qa_retest.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/bug001_qa_retest.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/bug001_qa_retest.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/advanced_regression.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/advanced_regression.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/advanced_regression.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/advanced_regression.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/advanced_regression.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/advanced_regression.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/advanced_regression.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/mutation_execution.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/mut-01.diff",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/mutation_execution.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/mut-02.diff",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/mutation_execution.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/mut-03.diff",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/mutation_execution.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/mut-04.diff",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/mutation_execution.json",
+      "pass": true
+    },
+    {
+      "check": "evidence link evidence/phase10/mut-05.diff",
+      "pass": true
+    },
+    {
+      "check": "Phase 10 RTM BR-01",
+      "pass": true
+    },
+    {
+      "check": "Phase 10 RTM BR-02",
+      "pass": true
+    },
+    {
+      "check": "Phase 10 RTM BR-03",
+      "pass": true
+    },
+    {
+      "check": "Phase 10 RTM BR-04",
+      "pass": true
+    },
+    {
+      "check": "Phase 10 RTM BR-05",
+      "pass": true
+    },
+    {
+      "check": "Phase 10 RTM BR-06",
+      "pass": true
+    },
+    {
+      "check": "Phase 10 RTM BR-07",
+      "pass": true
+    },
+    {
+      "check": "Phase 10 RTM BR-08",
+      "pass": true
+    },
+    {
+      "check": "Phase 10 RTM BR-09",
+      "pass": true
+    },
+    {
+      "check": "Phase 10 RTM BR-10",
+      "pass": true
+    },
+    {
+      "check": "Phase 10 RTM BR-11",
+      "pass": true
+    },
+    {
+      "check": "Phase 10 RTM BR-12",
+      "pass": true
+    },
+    {
+      "check": "Phase 10 RTM BR-13",
+      "pass": true
+    },
+    {
+      "check": "Phase 10 RTM BR-14",
+      "pass": true
+    },
+    {
+      "check": "Phase 10 RTM BR-15",
+      "pass": true
+    },
+    {
+      "check": "Phase 10 RTM BR-16",
+      "pass": true
+    },
+    {
+      "check": "Phase 10 RTM BR-17",
+      "pass": true
+    },
+    {
+      "check": "Phase 10 RTM BR-18",
+      "pass": true
+    },
+    {
+      "check": "Phase 10 RTM BR-19",
+      "pass": true
+    },
+    {
+      "check": "Phase 10 RTM BR-20",
+      "pass": true
+    },
+    {
+      "check": "workbook ZIP integrity",
+      "pass": true
+    },
+    {
+      "check": "CSV/workbook functional_test_cases.csv",
+      "pass": true
+    },
+    {
+      "check": "CSV/workbook mobile_test_cases.csv",
+      "pass": true
+    },
+    {
+      "check": "CSV/workbook RTM.csv",
+      "pass": true
+    },
+    {
+      "check": "CSV/workbook bug_reports.csv",
+      "pass": true
+    },
+    {
+      "check": "CSV/workbook advanced_test_results.csv",
+      "pass": true
+    },
+    {
+      "check": "CSV/workbook regression_test_results.csv",
+      "pass": true
+    },
+    {
+      "check": "CSV/workbook mutation_test_results.csv",
+      "pass": true
+    },
+    {
+      "check": "new named workbook tabs",
+      "pass": true
+    },
+    {
+      "check": "all historical file hashes preserved",
+      "pass": true
+    },
+    {
+      "check": "main runtime source preserved during mutation tests",
+      "pass": true
+    },
+    {
+      "check": "fix diff retained",
+      "pass": true
+    },
+    {
+      "check": "16 primary disposable databases/servers cleaned",
+      "pass": true
+    },
+    {
+      "check": "final live cleanup checks",
+      "pass": true
+    },
+    {
+      "check": "redaction scan workbook_open_check.json",
+      "pass": true
+    },
+    {
+      "check": "redaction scan mut-01.diff",
+      "pass": true
+    },
+    {
+      "check": "redaction scan mutation_summary.json",
+      "pass": true
+    },
+    {
+      "check": "redaction scan main_source_integrity.json",
+      "pass": true
+    },
+    {
+      "check": "redaction scan mut-03.diff",
+      "pass": true
+    },
+    {
+      "check": "redaction scan final_environment_checks.json",
+      "pass": true
+    },
+    {
+      "check": "redaction scan workbook_open_attempt1.json",
+      "pass": true
+    },
+    {
+      "check": "redaction scan bug001_source_fix.diff",
+      "pass": true
+    },
+    {
+      "check": "redaction scan mut-05.diff",
+      "pass": true
+    },
+    {
+      "check": "redaction scan functional_regression.json",
+      "pass": true
+    },
+    {
+      "check": "redaction scan mutation_execution.json",
+      "pass": true
+    },
+    {
+      "check": "redaction scan cleanup.json",
+      "pass": true
+    },
+    {
+      "check": "redaction scan advanced_regression.json",
+      "pass": true
+    },
+    {
+      "check": "redaction scan mut-04.diff",
+      "pass": true
+    },
+    {
+      "check": "redaction scan bug001_qa_retest.json",
+      "pass": true
+    },
+    {
+      "check": "redaction scan source_hashes.json",
+      "pass": true
+    },
+    {
+      "check": "redaction scan mut-02.diff",
+      "pass": true
+    },
+    {
+      "check": "redaction scan historical_preservation.json",
+      "pass": true
+    },
+    {
+      "check": "redaction scan developer_test_result.txt",
+      "pass": true
+    },
+    {
+      "check": "LibreOffice workbook open and conversion",
+      "pass": true
+    },
+    {
+      "check": "both requested reports exist",
+      "pass": true
+    }
+  ]
+}

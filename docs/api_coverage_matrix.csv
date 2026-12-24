@@ -1,0 +1,123 @@
+HTTP Method,Endpoint,Business Module,Risk Priority,Existing Test Case References,Coverage Status,Missing Important Scenarios
+POST,/auth/register,Authentication,P0,TC-01; Phase 08 synthetic fixture setup,PARTIALLY TESTED,"Đã kiểm thử một phần; chưa bao phủ toàn bộ biến thể.
+Chi tiết kỹ thuật (English): Password length cases plus fixture setup; multibyte and duplicate/OTP edge cases remain."
+POST,/auth/verify-otp,Authentication,P0,Phase 04/06 fixture setup; MOB-SMK-03; Phase 08 synthetic fixture setup,SETUP ONLY,"Chỉ dùng để chuẩn bị fixture; chưa đủ kiểm thử nghiệp vụ/biên/lỗi.
+Chi tiết kỹ thuật (English): Successful OTP used for fixtures and mobile login; negative, expiry, retry and reuse are untested."
+POST,/auth/resend-otp,Authentication,P1,,NOT TESTED,"Chưa có bằng chứng thực thi; cần ưu tiên theo rủi ro của endpoint.
+Chi tiết kỹ thuật (English): No executed request evidence identified; prioritize only when this route supports a selected financial or authorization risk."
+POST,/auth/login,Authentication,P0,TC-02; TC-05; MOB-SMK-03; P08-15,PARTIALLY TESTED,"Đã kiểm thử một phần; chưa bao phủ toàn bộ biến thể.
+Chi tiết kỹ thuật (English): Fixture identity independently matched and wrong password rejected; other login/device variants remain."
+POST,/auth/refresh-token,Authentication,P0,,NOT TESTED,"Chưa có bằng chứng thực thi; cần ưu tiên theo rủi ro của endpoint.
+Chi tiết kỹ thuật (English): No executed request evidence identified; prioritize only when this route supports a selected financial or authorization risk."
+POST,/auth/reset-password,Authentication,P0,,NOT TESTED,"Chưa có bằng chứng thực thi; cần ưu tiên theo rủi ro của endpoint.
+Chi tiết kỹ thuật (English): No executed request evidence identified; prioritize only when this route supports a selected financial or authorization risk."
+GET,/auth/session,Authentication,P0,,NOT TESTED,"Chưa có bằng chứng thực thi; cần ưu tiên theo rủi ro của endpoint.
+Chi tiết kỹ thuật (English): No executed request evidence identified; prioritize only when this route supports a selected financial or authorization risk."
+GET,/auth/sessions,Authentication,P1,TC-05,SETUP ONLY,"Chỉ dùng để chuẩn bị fixture; chưa đủ kiểm thử nghiệp vụ/biên/lỗi.
+Chi tiết kỹ thuật (English): Used to locate current session; list contract and ownership not fully asserted."
+DELETE,/auth/sessions/:sessionId,Authentication,P0,TC-05,PARTIALLY TESTED,"Đã kiểm thử một phần; chưa bao phủ toàn bộ biến thể.
+Chi tiết kỹ thuật (English): Current session revocation; foreign-owner and invalid IDs remain."
+POST,/auth/logout,Authentication,P0,,NOT TESTED,"Chưa có bằng chứng thực thi; cần ưu tiên theo rủi ro của endpoint.
+Chi tiết kỹ thuật (English): No executed request evidence identified; prioritize only when this route supports a selected financial or authorization risk."
+POST,/auth/change-password,Authentication,P0,,NOT TESTED,"Chưa có bằng chứng thực thi; cần ưu tiên theo rủi ro của endpoint.
+Chi tiết kỹ thuật (English): No executed request evidence identified; prioritize only when this route supports a selected financial or authorization risk."
+GET,/user/profile,User profile,P0,TC-02; TC-03; TC-05; MOB-SMK-05; P08-15,PARTIALLY TESTED,"Đã kiểm thử một phần; chưa bao phủ toàn bộ biến thể.
+Chi tiết kỹ thuật (English): Missing/invalid/revoked session and synthetic profile; independent identity and field boundaries remain."
+PUT,/user/profile,User profile,P1,TC-11; TC-25; TC-26; P08-21 fixture setup,SETUP ONLY,"Chỉ dùng để chuẩn bị fixture; chưa đủ kiểm thử nghiệp vụ/biên/lỗi.
+Chi tiết kỹ thuật (English): Used to set income; profile validation and authorization not targeted."
+PUT,/user/security-settings,User profile,P1,,NOT TESTED,"Chưa có bằng chứng thực thi; cần ưu tiên theo rủi ro của endpoint.
+Chi tiết kỹ thuật (English): No executed request evidence identified; prioritize only when this route supports a selected financial or authorization risk."
+GET,/user/financial-profile-pdf,User profile,P1,,NOT TESTED,"Chưa có bằng chứng thực thi; cần ưu tiên theo rủi ro của endpoint.
+Chi tiết kỹ thuật (English): No executed request evidence identified; prioritize only when this route supports a selected financial or authorization risk."
+POST,/user/ekyc-verify,User profile,P1,,NOT TESTED,"Chưa có bằng chứng thực thi; cần ưu tiên theo rủi ro của endpoint.
+Chi tiết kỹ thuật (English): No executed request evidence identified; prioritize only when this route supports a selected financial or authorization risk."
+POST,/user/fcm-token,User profile,P1,,NOT TESTED,"Chưa có bằng chứng thực thi; cần ưu tiên theo rủi ro của endpoint.
+Chi tiết kỹ thuật (English): No executed request evidence identified; prioritize only when this route supports a selected financial or authorization risk."
+DELETE,/user/fcm-token,User profile,P1,,NOT TESTED,"Chưa có bằng chứng thực thi; cần ưu tiên theo rủi ro của endpoint.
+Chi tiết kỹ thuật (English): No executed request evidence identified; prioritize only when this route supports a selected financial or authorization risk."
+GET,/loans,Loans,P0,SMK-07,PARTIALLY TESTED,"Đã kiểm thử một phần; chưa bao phủ toàn bộ biến thể.
+Chi tiết kỹ thuật (English): Empty owned list only; filters, pagination and nonempty isolation untested."
+POST,/loans,Loans,P0,TC-06; TC-07; TC-08; TC-09; TC-10; TC-11; P08-09; P08-14; P08-22,TESTED,"Đã kiểm thử trong phạm vi hiện ghi nhận; không suy rộng thành bao phủ toàn bộ.
+Chi tiết kỹ thuật (English): Selected financial, input-type and eligibility branches exercised; other cases remain."
+POST,/loans/ocr-scan,Loans,P1,,NOT TESTED,"Chưa có bằng chứng thực thi; cần ưu tiên theo rủi ro của endpoint.
+Chi tiết kỹ thuật (English): No executed request evidence identified; prioritize only when this route supports a selected financial or authorization risk."
+GET,/loans/:loanId,Loans,P0,TC-04; E2E-01/02 API subset,PARTIALLY TESTED,"Đã kiểm thử một phần; chưa bao phủ toàn bộ biến thể.
+Chi tiết kỹ thuật (English): Own and foreign GET only; field completeness and other states remain."
+PUT,/loans/:loanId,Loans,P0,TC-10; P08-01; P08-04; P08-12; P08-19,PARTIALLY TESTED,"Đã kiểm thử một phần; chưa bao phủ toàn bộ biến thể.
+Chi tiết kỹ thuật (English): Paid-history terms, foreign updates and collateral association exercised; other update combinations remain."
+DELETE,/loans/:loanId,Loans,P0,P08-02; P08-03; P08-04,PARTIALLY TESTED,"Đã kiểm thử một phần; chưa bao phủ toàn bộ biến thể.
+Chi tiết kỹ thuật (English): Paid hard-delete reproduced payment history loss (BUG-001); soft-close policy remains unconfirmed."
+GET,/loans/:loanId/assets,Loans,P0,,NOT TESTED,"Chưa có bằng chứng thực thi; cần ưu tiên theo rủi ro của endpoint.
+Chi tiết kỹ thuật (English): No executed request evidence identified; prioritize only when this route supports a selected financial or authorization risk."
+GET,/loans/:loanId/documents,Loans,P1,,NOT TESTED,"Chưa có bằng chứng thực thi; cần ưu tiên theo rủi ro của endpoint.
+Chi tiết kỹ thuật (English): No executed request evidence identified; prioritize only when this route supports a selected financial or authorization risk."
+GET,/collaterals,Collateral,P0,,NOT TESTED,"Chưa có bằng chứng thực thi; cần ưu tiên theo rủi ro của endpoint.
+Chi tiết kỹ thuật (English): No executed request evidence identified; prioritize only when this route supports a selected financial or authorization risk."
+POST,/collaterals,Collateral,P0,TC-12; TC-14; TC-15; TC-24; P08-11; P08-12; P08-13; P08-18; P08-19,PARTIALLY TESTED,"Đã kiểm thử một phần; chưa bao phủ toàn bộ biến thể.
+Chi tiết kỹ thuật (English): Owned creation used; invalid types and update/delete impacts remain."
+POST,/collaterals/:assetId/link,Collateral,P0,TC-12; TC-13; TC-14; TC-15; P08-12; P08-13; P08-19,PARTIALLY TESTED,"Đã kiểm thử một phần; chưa bao phủ toàn bộ biến thể.
+Chi tiết kỹ thuật (English): Shared asset, additional collateral and foreign-owner rejection checked; lifecycle gaps remain."
+DELETE,/collaterals/:assetId,Collateral,P0,P08-11; P08-19,PARTIALLY TESTED,"Đã kiểm thử một phần; chưa bao phủ toàn bộ biến thể.
+Chi tiết kỹ thuật (English): Active/closed linked deletion and foreign-owner rejection checked; other association lifecycle variants remain."
+GET,/credit-profile,Credit health,P0,TC-15; TC-23..26; SMK-08,PARTIALLY TESTED,"Đã kiểm thử một phần; chưa bao phủ toàn bộ biến thể.
+Chi tiết kỹ thuật (English): Selected ratios, score and DTI thresholds; stale refresh, LTV/overdue risk branches remain."
+POST,/credit-profile/recalculate,Credit health,P0,TC-15; TC-23..26; SMK-08; P08-08; P08-11; P08-12; P08-13; P08-18; P08-21,PARTIALLY TESTED,"Đã kiểm thử một phần; chưa bao phủ toàn bộ biến thể.
+Chi tiết kỹ thuật (English): Multi-loan DTI/LTV, collateral lifecycle, threshold and missing-input cases checked; policy remains provisional."
+GET,/credit-reports,Credit reports,P1,,NOT TESTED,"Chưa có bằng chứng thực thi; cần ưu tiên theo rủi ro của endpoint.
+Chi tiết kỹ thuật (English): No executed request evidence identified; prioritize only when this route supports a selected financial or authorization risk."
+POST,/credit-reports/generate,Credit reports,P1,,NOT TESTED,"Chưa có bằng chứng thực thi; cần ưu tiên theo rủi ro của endpoint.
+Chi tiết kỹ thuật (English): No executed request evidence identified; prioritize only when this route supports a selected financial or authorization risk."
+GET,/credit-reports/:id,Credit reports,P1,,NOT TESTED,"Chưa có bằng chứng thực thi; cần ưu tiên theo rủi ro của endpoint.
+Chi tiết kỹ thuật (English): No executed request evidence identified; prioritize only when this route supports a selected financial or authorization risk."
+DELETE,/credit-reports/:id,Credit reports,P1,,NOT TESTED,"Chưa có bằng chứng thực thi; cần ưu tiên theo rủi ro của endpoint.
+Chi tiết kỹ thuật (English): No executed request evidence identified; prioritize only when this route supports a selected financial or authorization risk."
+GET,/debt-strategies,Debt strategies,P1,,NOT TESTED,"Chưa có bằng chứng thực thi; cần ưu tiên theo rủi ro của endpoint.
+Chi tiết kỹ thuật (English): No executed request evidence identified; prioritize only when this route supports a selected financial or authorization risk."
+GET,/debt-strategies/active,Debt strategies,P1,,NOT TESTED,"Chưa có bằng chứng thực thi; cần ưu tiên theo rủi ro của endpoint.
+Chi tiết kỹ thuật (English): No executed request evidence identified; prioritize only when this route supports a selected financial or authorization risk."
+POST,/debt-strategies/apply,Debt strategies,P1,,NOT TESTED,"Chưa có bằng chứng thực thi; cần ưu tiên theo rủi ro của endpoint.
+Chi tiết kỹ thuật (English): No executed request evidence identified; prioritize only when this route supports a selected financial or authorization risk."
+PATCH,/debt-strategies/:strategyId/cancel,Debt strategies,P1,,NOT TESTED,"Chưa có bằng chứng thực thi; cần ưu tiên theo rủi ro của endpoint.
+Chi tiết kỹ thuật (English): No executed request evidence identified; prioritize only when this route supports a selected financial or authorization risk."
+GET,/payment-schedules,Repayment schedules,P0,TC-06; TC-16..26; P08-07; P08-08; P08-09; P08-10,PARTIALLY TESTED,"Đã kiểm thử một phần; chưa bao phủ toàn bộ biến thể.
+Chi tiết kỹ thuật (English): Initial/next loan-specific schedule reads; filters, pagination, overdue and foreign ownership remain."
+GET,/payment-schedules/summary,Repayment schedules,P0,,NOT TESTED,"Chưa có bằng chứng thực thi; cần ưu tiên theo rủi ro của endpoint.
+Chi tiết kỹ thuật (English): No executed request evidence identified; prioritize only when this route supports a selected financial or authorization risk."
+POST,/payment-schedules/sync,Repayment schedules,P1,P08-07,PARTIALLY TESTED,"Đã kiểm thử một phần; chưa bao phủ toàn bộ biến thể.
+Chi tiết kỹ thuật (English): Past-due transition observed; notification side effects and date variants remain."
+GET,/payment-schedules/:scheduleId,Repayment schedules,P0,,NOT TESTED,"Chưa có bằng chứng thực thi; cần ưu tiên theo rủi ro của endpoint.
+Chi tiết kỹ thuật (English): No executed request evidence identified; prioritize only when this route supports a selected financial or authorization risk."
+POST,/payment-schedules/:scheduleId/pay,Repayment schedules,P0,TC-18; TC-19; TC-20; TC-21; TC-22; CON-01..03; P08-04; P08-05; P08-06; P08-07; P08-09; P08-16; P08-17,TESTED,"Đã kiểm thử trong phạm vi hiện ghi nhận; không suy rộng thành bao phủ toàn bộ.
+Chi tiết kỹ thuật (English): Rollback, replay, ownership and selected arithmetic checked; server-side race overlap and mobile recovery remain."
+PUT,/payment-schedules/:scheduleId,Repayment schedules,P1,P08-04; P08-06,PARTIALLY TESTED,"Đã kiểm thử một phần; chưa bao phủ toàn bộ biến thể.
+Chi tiết kỹ thuật (English): Foreign and paid-schedule edits rejected; successful due-date edits and boundary inputs remain."
+GET,/notifications,Notifications,P1,,NOT TESTED,"Chưa có bằng chứng thực thi; cần ưu tiên theo rủi ro của endpoint.
+Chi tiết kỹ thuật (English): No executed request evidence identified; prioritize only when this route supports a selected financial or authorization risk."
+DELETE,/notifications,Notifications,P2,,NOT TESTED,"Chưa có bằng chứng thực thi; cần ưu tiên theo rủi ro của endpoint.
+Chi tiết kỹ thuật (English): No executed request evidence identified; prioritize only when this route supports a selected financial or authorization risk."
+DELETE,/notifications/:id,Notifications,P2,,NOT TESTED,"Chưa có bằng chứng thực thi; cần ưu tiên theo rủi ro của endpoint.
+Chi tiết kỹ thuật (English): No executed request evidence identified; prioritize only when this route supports a selected financial or authorization risk."
+GET,/notifications/preference,Notifications,P2,,NOT TESTED,"Chưa có bằng chứng thực thi; cần ưu tiên theo rủi ro của endpoint.
+Chi tiết kỹ thuật (English): No executed request evidence identified; prioritize only when this route supports a selected financial or authorization risk."
+PUT,/notifications/preference,Notifications,P2,,NOT TESTED,"Chưa có bằng chứng thực thi; cần ưu tiên theo rủi ro của endpoint.
+Chi tiết kỹ thuật (English): No executed request evidence identified; prioritize only when this route supports a selected financial or authorization risk."
+GET,/simulations,Simulations,P1,,NOT TESTED,"Chưa có bằng chứng thực thi; cần ưu tiên theo rủi ro của endpoint.
+Chi tiết kỹ thuật (English): No executed request evidence identified; prioritize only when this route supports a selected financial or authorization risk."
+POST,/simulations,Simulations,P1,,NOT TESTED,"Chưa có bằng chứng thực thi; cần ưu tiên theo rủi ro của endpoint.
+Chi tiết kỹ thuật (English): No executed request evidence identified; prioritize only when this route supports a selected financial or authorization risk."
+DELETE,/simulations/:simulationId,Simulations,P2,,NOT TESTED,"Chưa có bằng chứng thực thi; cần ưu tiên theo rủi ro của endpoint.
+Chi tiết kỹ thuật (English): No executed request evidence identified; prioritize only when this route supports a selected financial or authorization risk."
+POST,/storage/presigned-url,Storage,P1,,NOT TESTED,"Chưa có bằng chứng thực thi; cần ưu tiên theo rủi ro của endpoint.
+Chi tiết kỹ thuật (English): No executed request evidence identified; prioritize only when this route supports a selected financial or authorization risk."
+POST,/storage/confirm-upload,Storage,P1,,NOT TESTED,"Chưa có bằng chứng thực thi; cần ưu tiên theo rủi ro của endpoint.
+Chi tiết kỹ thuật (English): No executed request evidence identified; prioritize only when this route supports a selected financial or authorization risk."
+GET,/storage/view-url,Storage,P1,,NOT TESTED,"Chưa có bằng chứng thực thi; cần ưu tiên theo rủi ro của endpoint.
+Chi tiết kỹ thuật (English): No executed request evidence identified; prioritize only when this route supports a selected financial or authorization risk."
+GET,/storage/files,Storage,P2,,NOT TESTED,"Chưa có bằng chứng thực thi; cần ưu tiên theo rủi ro của endpoint.
+Chi tiết kỹ thuật (English): No executed request evidence identified; prioritize only when this route supports a selected financial or authorization risk."
+DELETE,/storage/file,Storage,P1,,NOT TESTED,"Chưa có bằng chứng thực thi; cần ưu tiên theo rủi ro của endpoint.
+Chi tiết kỹ thuật (English): No executed request evidence identified; prioritize only when this route supports a selected financial or authorization risk."
+GET,/,Service health,P1,SMK-01,TESTED,"Đã kiểm thử trong phạm vi hiện ghi nhận; không suy rộng thành bao phủ toàn bộ.
+Chi tiết kỹ thuật (English): Positive service identification only; failure behavior is not covered."
+GET,/health,Service health,P0,SMK-02,PARTIALLY TESTED,"Đã kiểm thử một phần; chưa bao phủ toàn bộ biến thể.
+Chi tiết kỹ thuật (English): Connected database only; unavailable DB behavior untested."
