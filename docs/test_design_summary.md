@@ -8,10 +8,10 @@ DTI=5.6m/20m=.28; LTV=60m/100m=.60 và 60m/200m=.30 với hai asset_id. Điểm 
 
 Mất mạng không tự chứng minh commit; cần proxy xác định thời điểm và snapshot DB. Tự cập nhật Socket.IO phải phân biệt với manual refresh. File CSV là nguồn dữ liệu của workbook.
 
-> Bản trình bày tiếng Việt phục vụ đọc nhanh. Mở phần kỹ thuật gốc để xem toàn bộ bảng, điều kiện, số liệu và lệnh; kết quả lịch sử không thay đổi.
+
 
 <details>
-<summary>Tài liệu kỹ thuật gốc (English)</summary>
+<summary>English</summary>
 
 # Test design summary
 

@@ -6,10 +6,9 @@ Kiểm thử thực tế dùng PostgreSQL 16; PGlite chỉ là dependency kiểm
 
 Danh mục BR-01–BR-20 là tập quy tắc được chọn từ triển khai, không phải yêu cầu sản phẩm/pháp lý đã phê duyệt. Xem [quy tắc](business_rules.md), [RTM](../manual-testing/RTM.csv) và [báo cáo cuối](../reports/final_test_summary_report.md).
 
-> Bản trình bày tiếng Việt phục vụ đọc nhanh. Mở phần kỹ thuật gốc để xem toàn bộ bảng, điều kiện, số liệu và lệnh; kết quả lịch sử không thay đổi.
 
 <details>
-<summary>Tài liệu kỹ thuật gốc (English)</summary>
+<summary>English</summary>
 
 # System overview
 

@@ -29,10 +29,10 @@ Giữ mã BR, tên hàm, biến JSON và trạng thái nghiệp vụ bằng ti�
 | BR-19 | Ngưỡng rủi ro tín dụng | P0 |
 | BR-20 | Replay và payload không khớp | P0 |
 
-> Bản trình bày tiếng Việt phục vụ đọc nhanh. Mở phần kỹ thuật gốc để xem toàn bộ bảng, điều kiện, số liệu và lệnh; kết quả lịch sử không thay đổi.
+
 
 <details>
-<summary>Tài liệu kỹ thuật gốc (English)</summary>
+<summary>English</summary>
 
 # Business rules catalog
 

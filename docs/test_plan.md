@@ -6,10 +6,9 @@ Thiết kế gốc: 26 ca chức năng và 8 ca mobile; 22 kịch bản nâng ca
 
 PASS chỉ khi toàn bộ mục tiêu ca gốc được kiểm chứng; BLOCKED nếu thiếu điều kiện; không thay E2E mobile bằng kết quả API. Bản tổng kết cuối vẫn ghi 8 ca mobile và 3 E2E mobile BLOCKED. Không dùng tỷ lệ design coverage làm tỷ lệ thực thi hay quyết định phát hành.
 
-> Bản trình bày tiếng Việt phục vụ đọc nhanh. Mở phần kỹ thuật gốc để xem toàn bộ bảng, điều kiện, số liệu và lệnh; kết quả lịch sử không thay đổi.
 
 <details>
-<summary>Tài liệu kỹ thuật gốc (English)</summary>
+<summary>English</summary>
 
 # FINCREDIT lean test plan
 
