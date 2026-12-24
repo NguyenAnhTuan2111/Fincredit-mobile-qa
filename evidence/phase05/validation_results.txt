@@ -1,4 +1,0 @@
-SQL evidence assertions: 18 passed: 18 failed: 0
-Runner assertions: 129 passed: 129 failed: 0
-SQL observation groups: 32 = 9 integrity + 4 financial + 5 transaction/constraint + 6 credit snapshots + 8 concurrency snapshots
-Structural checks: 25 failed: 0

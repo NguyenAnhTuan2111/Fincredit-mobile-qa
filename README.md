@@ -41,7 +41,7 @@ Kết quả API/DB không thay thế kết quả mobile. Ba subset E2E API–DB 
 
 Với fixture khoản vay dư nợ giảm dần 60 triệu VND, gốc kỳ đầu 5 triệu và lãi 0,6 triệu, số tiền thanh toán kỳ vọng là **5,6 triệu**. Sau thanh toán, dư nợ kỳ vọng là **55 triệu** và kỳ tiếp theo là **5,55 triệu**. Kiểm tra cả API response và dữ liệu PostgreSQL; đây là ví dụ tính toán theo fixture, không phải công thức áp dụng cho mọi khoản vay.
 
-[Thiết kế kỳ vọng](docs/test_design_summary.md) · [Bằng chứng đối chiếu SQL](evidence/phase05/financial_reconciliation_sanitized.jsonl).
+[Thiết kế kỳ vọng](docs/test_design_summary.md) · [Bằng chứng đối chiếu SQL](evidence/database/financial_reconciliation_sanitized.jsonl).
 
 ## Lỗi tiêu biểu — BUG-001
 
@@ -51,7 +51,7 @@ Sau khi ghi nhận thanh toán, gọi API xóa khoản vay vẫn nhận HTTP 200
 
 Sau bản sửa backend, yêu cầu xóa khoản vay đã có thanh toán trả **HTTP 409** và dữ liệu được giữ nguyên. Retest còn kiểm tra khoản chưa thanh toán, người dùng khác chủ sở hữu và khả năng thanh toán tiếp. Trạng thái lỗi hiện tại là **VERIFIED/CLOSED**.
 
-[Báo cáo lỗi](manual-testing/bug_reports.csv) · [Bằng chứng FAIL gốc](evidence/phase08/advanced_execution.json) · [Retest QA](evidence/phase10/bug001_qa_retest.json) · [Báo cáo hồi quy](reports/phase10_regression_report.md).
+[Báo cáo lỗi](manual-testing/bug_reports.csv) · [Bằng chứng FAIL gốc](evidence/advanced/advanced_execution.json) · [Retest QA](evidence/regression/bug001_qa_retest.json) · [Báo cáo hồi quy](reports/phase10_regression_report.md).
 
 ## Giới hạn và bằng chứng
 
@@ -73,4 +73,4 @@ AI hỗ trợ đọc mã, viết test và tài liệu. Kết quả được dẫ
 | `evidence/` | Bằng chứng đã khử bí mật, giữ các kết quả lịch sử |
 | `reports/` | Báo cáo tổng kết và báo cáo kỹ thuật chi tiết |
 
-[Hướng dẫn xem/tái lập](docs/reproduction_guide.md) · [Manifest công khai](docs/publication_manifest.txt) · [Kết quả kiểm tra artifact](evidence/phase11/publication_validation.json).
+[Hướng dẫn xem/tái lập](docs/reproduction_guide.md) · [Manifest công khai](docs/publication_manifest.txt) · [Kết quả kiểm tra artifact](evidence/publication/publication_validation.json).

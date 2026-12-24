@@ -13,7 +13,7 @@ Không liên hệ production hoặc provider thật để thử chính sách cô
 
 # Phase 06.1: Android QA isolation
 
-**Later retry:** Approved host access allowed a temporary offline-plus-ADB-reverse isolation experiment and a QA APK build. Installation failed for lack of emulator storage, so Android E2E remains blocked. See the [Bằng chứng kiểm tra môi trường mobile](../evidence/phase06_followup); the original assessment below is preserved as history.
+**Later retry:** Approved host access allowed a temporary offline-plus-ADB-reverse isolation experiment and a QA APK build. Installation failed for lack of emulator storage, so Android E2E remains blocked. See the [Bằng chứng kiểm tra môi trường mobile](../evidence/mobile-followup); the original assessment below is preserved as history.
 
 Status: **BLOCKED — isolation not established or verified**. This document records inspection on 2026-12-24; it is not a claim that external traffic was observed.
 

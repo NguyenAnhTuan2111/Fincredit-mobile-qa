@@ -46,7 +46,7 @@ This script is **not read-only**. It uses the latest dedicated `QA Synthetic P05
 python3 qa-portfolio/database-testing/run_concurrency_tests.py
 ```
 
-The runner is hardcoded to the local API and private QA socket, disables proxy use, reads local OTPs only into memory, and creates five new synthetic users/loans plus payment records each run. Four fresh trials cover no key, repeat no key, same key and different keys. It uses a synchronization barrier, stores sanitized client start/end times, and snapshots PostgreSQL before and after. Client-interval overlap does not prove simultaneous server execution. The direct credit fixture checks score, missing income and each DTI boundary by reading PostgreSQL after each update. The runner overwrites `evidence/phase05/concurrency_and_credit_sanitized.json`; archive prior sanitized evidence before intentional reruns. No cleanup is automatic.
+The runner is hardcoded to the local API and private QA socket, disables proxy use, reads local OTPs only into memory, and creates five new synthetic users/loans plus payment records each run. Four fresh trials cover no key, repeat no key, same key and different keys. It uses a synchronization barrier, stores sanitized client start/end times, and snapshots PostgreSQL before and after. Client-interval overlap does not prove simultaneous server execution. The direct credit fixture checks score, missing income and each DTI boundary by reading PostgreSQL after each update. The runner overwrites `evidence/database/concurrency_and_credit_sanitized.json`; archive prior sanitized evidence before intentional reruns. No cleanup is automatic.
 
 For the retained Phase 05 evidence run:
 

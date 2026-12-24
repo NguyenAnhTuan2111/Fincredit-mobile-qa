@@ -1,9 +1,0 @@
-Phase 06.1 preflight, 2026-12-24, restricted execution environment
-User-provided earlier host health: success=true, database=connected (not a fresh measurement).
-Restricted environment: localhost health connection failed; ADB listener startup: Operation not permitted; PostgreSQL Unix socket: Operation not permitted; route netlink socket: Operation not permitted.
-pg_ctl status reported no server from restricted process view; host database status not determined.
-Existing debug APK file: approximately 111 MiB; device free storage not measured.
-Merged debug manifest contains FirebaseInitProvider and ML Kit provider.
-No authenticated UI, network isolation test, QA build, payment, fresh API or DB test was performed.
-No production endpoint was contacted. No credentials or OTP are included in this record.
-Phase 06 validator: 68 structural checks, 0 failed. Phase 04 structural validator: 0 failures.

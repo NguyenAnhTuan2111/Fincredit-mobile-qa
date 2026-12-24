@@ -1,5 +1,7 @@
 # Hướng dẫn xem và tái lập
 
+**Lưu ý:** Evidence trong bản công khai đã được sắp xếp lại theo nội dung. Runner lịch sử vẫn dùng cấu trúc `phase` ban đầu và có thể ghi file vào đường dẫn cũ; cần dùng bản sao lịch sử và kiểm tra lại cấu hình trước khi chạy.
+
 Có thể xem báo cáo, CSV, Excel và bằng chứng mà không có mã nguồn ứng dụng. Từ thư mục repository công khai, chạy `python3 api-testing/validate_publication.py` để kiểm tra artifact; lệnh này không gọi API hay chạy suite.
 
 Muốn tái lập live cần mã nguồn backend/Flutter được cấp quyền, snapshot tương thích, dependency sẵn có, PostgreSQL 16 và thiết lập QA riêng. Repository chỉ chứa artifact QA, không phải ứng dụng chạy độc lập. Với runner lịch sử, checkout phải tên qa-portfolio cạnh Mobile_programming_api và Mobile_programming. Tên repository GitHub vẫn có thể là fincredit-mobile-qa.
@@ -23,11 +25,11 @@ The evidence, CSVs, workbook and reports can be inspected without running the ap
 python3 api-testing/validate_publication.py
 ```
 
-This validates the publication manifest, document/evidence links, metrics, CSV/workbook agreement and selected secret patterns. It does not send API requests or regenerate historical evidence. It writes only its current validation result under `evidence/phase11/`.
+This validates the publication manifest, document/evidence links, metrics, CSV/workbook agreement and selected secret patterns. It does not send API requests or regenerate historical evidence. It writes only its current validation result under `evidence/publication/`.
 
 ## Live execution dependencies
 
-Live tests require authorized access to the Flutter and Express applications. Neither application tree, dependency directory, `.env`, private fixture file nor existing Git history is distributed here. Small source diff excerpts document the fix and test faults; they are not a complete application release. Match the backend revision and required prior changes against `evidence/phase10/source_hashes.json`; an arbitrary upstream revision is not guaranteed to reproduce these observations.
+Live tests require authorized access to the Flutter and Express applications. Neither application tree, dependency directory, `.env`, private fixture file nor existing Git history is distributed here. Small source diff excerpts document the fix and test faults; they are not a complete application release. Match the backend revision and required prior changes against `evidence/regression/source_hashes.json`; an arbitrary upstream revision is not guaranteed to reproduce these observations.
 
 Use this workspace layout for the existing runners, which derive sibling application paths and historically reference `qa-portfolio/`:
 
@@ -54,7 +56,7 @@ For an intentional repeat, use a separate writable copy of the artifacts and arc
 python3 qa-portfolio/api-testing/run_phase10.py
 ```
 
-This reproduces the Phase 10 functional/advanced/retest/mutation scope, creates synthetic users and disposable local databases/backends, and overwrites `evidence/phase10/` in that copy. It needs local PostgreSQL create/drop-database privileges. It does not run mobile or external-provider flows. Do not run `record_phase10_results.py` unless reviewing the new evidence and intentionally updating that copy's CSV results. `sync_workbook.py` updates the workbook from CSVs.
+This reproduces the Phase 10 functional/advanced/retest/mutation scope, creates synthetic users and disposable local databases/backends, and overwrites `evidence/regression/` in that copy. It needs local PostgreSQL create/drop-database privileges. It does not run mobile or external-provider flows. Do not run `record_phase10_results.py` unless reviewing the new evidence and intentionally updating that copy's CSV results. `sync_workbook.py` updates the workbook from CSVs.
 
 `verify_phase11_runtime.py` is an operational helper for the original private setup, not a generic start command: it requires a verifiable PID file, expected backend command/cwd, QA-only dotenv configuration and listener ownership before restarting that specific backend. It creates one new paid synthetic fixture and logs out its session. Do not use it when those ownership checks do not match.
 

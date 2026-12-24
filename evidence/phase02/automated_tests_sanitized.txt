@@ -1,9 +1,0 @@
-Phase 02 bounded automated tests, 2026-12-24
-Backend: node --test test/idempotency.test.js
-Engine: PGlite test harness; not runtime PostgreSQL.
-Exit 0; 4 passed, 0 failed, 0 skipped, 0 cancelled. Four tests in one file.
-Flutter: flutter test test/realtime_service_test.dart --reporter expanded
-Engine: Flutter test runner with fake socket driver; no Android device or real database.
-Exit 0; 4 passed, 0 failed, 0 skipped reported. One test file.
-Phase 01 static check: npm run check exit 0; not a functional test.
-Full npm test was not rerun in Phase 02; Phase 01 attempt was interrupted without a result.

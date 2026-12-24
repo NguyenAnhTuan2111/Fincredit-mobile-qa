@@ -1,6 +1,0 @@
-Functional: 26 PASS: 26
-Android smoke: {'PASS': 2, 'BLOCKED': 3}
-Mobile cases: {'BLOCKED': 8}
-Full E2E: {'BLOCKED': 3} API/DB subsets: 3
-API/DB subset requests: 54 assertions: 151 failed: 0
-Structural checks: 68 failed: 0

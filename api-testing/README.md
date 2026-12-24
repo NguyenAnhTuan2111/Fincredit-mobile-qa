@@ -15,7 +15,7 @@ Runner/validator cũ có đường ghi và giả định snapshot lịch sử, c
 
 **Final review:** use the [final summary](../reports/final_test_summary_report.md) for latest results and the [reproduction guide](../docs/reproduction_guide.md) before running any historical tool below. Postman was designed but not executed; Python/SQL supplied the retained execution evidence. Old output paths and snapshot-specific validators are preserved for traceability.
 
-Phase 04 used **Python `urllib` and PostgreSQL `psql`**, not Postman/Newman. Neither Postman CLI nor Newman was found in PATH. The 31-request Postman v2.1 collection is a reusable design artifact; **the collection itself was not executed**. API results are in `api_execution_results.csv`; sanitized HTTP/assertion evidence and read-only database evidence are in `../evidence/phase04/`.
+Phase 04 used **Python `urllib` and PostgreSQL `psql`**, not Postman/Newman. Neither Postman CLI nor Newman was found in PATH. The 31-request Postman v2.1 collection is a reusable design artifact; **the collection itself was not executed**. API results are in `api_execution_results.csv`; sanitized HTTP/assertion evidence and read-only database evidence are in `../evidence/functional/`.
 
 ## Safe execution
 
@@ -33,7 +33,7 @@ The runner performs real mutations and creates **new synthetic users and financi
 QA_DIR="$(cat /tmp/fincredit-phase02-location)"
 psql -X -q -w -h "$QA_DIR/socket" -p 55432 -d fincredit_qa -v ON_ERROR_STOP=1 \
   -f qa-portfolio/database-testing/phase04_readonly_verification.sql \
-  > qa-portfolio/evidence/phase04/database_readonly_sanitized.jsonl
+  > qa-portfolio/evidence/functional/database_readonly_sanitized.jsonl
 python3 qa-portfolio/database-testing/validate_phase04_evidence.py
 ```
 

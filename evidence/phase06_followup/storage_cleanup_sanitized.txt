@@ -1,6 +1,0 @@
-Phase 06.1 storage cleanup follow-up, 2026-12-24
-Existing emulator: emulator-5554. Third-party packages: only com.example.my_first_app.
-Android package manager cache trim requested 2G desired free space; /data free increased from 537M to 553M. No application was uninstalled and no application data was intentionally cleared.
-QA debug build with --target-platform android-x64 succeeded; output remained approximately 209M. Merged QA manifest had FirebaseInitProvider enabled=false and messaging auto-init=false.
-Temporary isolation: no default network or IPv4/IPv6 routes, ADB reverse local TCP reachable. Reinstallation failed INSTALL_FAILED_INSUFFICIENT_STORAGE.
-App force-stopped, ADB reverse removed, Wi-Fi and cellular data restored. No mobile login, payment or E2E test.

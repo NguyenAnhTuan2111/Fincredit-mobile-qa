@@ -1,25 +1,25 @@
 DB specification,Execution coverage,Observed result,Evidence,Notes
 DB-01,FULLY EXECUTED,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
-English: Owner checks and invalid-loan count baselines passed",evidence/phase04/api_run_sanitized.json; evidence/phase04/database_readonly_sanitized.jsonl,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Owner checks and invalid-loan count baselines passed",evidence/functional/api_run_sanitized.json; evidence/functional/database_readonly_sanitized.jsonl,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
 English: Scoped synthetic fixtures"
 DB-02,FULLY EXECUTED,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
-English: First and fractional rolling principal/interest values reconciled",evidence/phase04/api_run_sanitized.json; evidence/phase04/database_readonly_sanitized.jsonl,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: First and fractional rolling principal/interest values reconciled",evidence/functional/api_run_sanitized.json; evidence/functional/database_readonly_sanitized.jsonl,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
 English: No assumption of full schedule at creation"
 DB-03,FULLY EXECUTED,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
-English: End-of-month dates matched and no duplicate installment groups",evidence/phase04/api_run_sanitized.json; evidence/phase04/database_readonly_sanitized.jsonl,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: End-of-month dates matched and no duplicate installment groups",evidence/functional/api_run_sanitized.json; evidence/functional/database_readonly_sanitized.jsonl,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
 English: Sequential execution only"
 DB-04,FULLY EXECUTED,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
-English: One manual payment equals schedule total and schedule is paid",evidence/phase04/database_readonly_sanitized.jsonl,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: One manual payment equals schedule total and schedule is paid",evidence/functional/database_readonly_sanitized.jsonl,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
 English: Read-only query and independent assertion"
 DB-05,FULLY EXECUTED,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
-English: Replay and mismatch fixtures each contain one payment",evidence/phase04/api_run_sanitized.json; evidence/phase04/database_readonly_sanitized.jsonl,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: Replay and mismatch fixtures each contain one payment",evidence/functional/api_run_sanitized.json; evidence/functional/database_readonly_sanitized.jsonl,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
 English: Does not prove concurrency safety"
 DB-06,FULLY EXECUTED,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
-English: 60m opening minus 5m principal equals 55m outstanding",evidence/phase04/api_run_sanitized.json; evidence/phase04/database_readonly_sanitized.jsonl,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: 60m opening minus 5m principal equals 55m outstanding",evidence/functional/api_run_sanitized.json; evidence/functional/database_readonly_sanitized.jsonl,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
 English: Final loan closure also checked"
 DB-07,FULLY EXECUTED,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
-English: No mismatched ownership in synthetic links or legacy references",evidence/phase04/api_run_sanitized.json; evidence/phase04/database_readonly_sanitized.jsonl,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: No mismatched ownership in synthetic links or legacy references",evidence/functional/api_run_sanitized.json; evidence/functional/database_readonly_sanitized.jsonl,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
 English: Targeted synthetic fixtures only"
 DB-08,PARTIALLY EXECUTED,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
-English: DTI and LTV independent inputs match stored ratios",evidence/phase04/api_run_sanitized.json; evidence/phase04/database_readonly_sanitized.jsonl,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
+English: DTI and LTV independent inputs match stored ratios",evidence/functional/api_run_sanitized.json; evidence/functional/database_readonly_sanitized.jsonl,"Đối chiếu kiểm tra DB theo phạm vi lịch sử; giữ chi tiết kỹ thuật để truy vết.
 English: Score and threshold outcomes checked through API but not all via direct DB queries"
