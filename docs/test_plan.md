@@ -25,7 +25,7 @@ Out of scope: Appium, real bank transfers, production systems or customer data, 
 
 ## Environment and test data
 
-Dedicated local PostgreSQL 16 QA cluster; Express on `http://127.0.0.1:3000/api/v1`; Android emulator uses `http://10.0.2.2:3000/api/v1`. A and B are independent synthetic users; additional fresh synthetic users isolate financial fixtures. Use `docs/environment_setup.md` and `docs/test_data.md`; credentials, OTPs and tokens remain private. At Phase 03 check backend/DB were responsive, but no emulator was attached. App was previously built and launched. Limited emulator storage and temporary `/tmp` cluster persistence may affect execution.
+Dedicated local PostgreSQL 16 QA cluster; Express on `http://127.0.0.1:3000/api/v1`; Android emulator uses `http://10.0.2.2:3000/api/v1`. A and B are independent synthetic users; additional fresh synthetic users isolate financial fixtures. Original environment setup and fixture details are retained outside the public repository; credentials, OTPs and tokens remain private. At Phase 03 check backend/DB were responsive, but no emulator was attached. App was previously built and launched. Limited emulator storage and temporary `/tmp` cluster persistence may affect execution.
 
 ## Risk and entry criteria
 

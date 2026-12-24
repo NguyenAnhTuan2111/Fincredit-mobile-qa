@@ -35,13 +35,8 @@ database-testing/run_concurrency_tests.py
 database-testing/validate_phase04_evidence.py
 database-testing/validate_phase05.py
 docs/api_coverage_matrix.csv
-docs/api_inventory.md
 docs/business_rules.md
-docs/database_overview.md
-docs/environment_setup.md
-docs/phase08_testing_backlog.csv
 docs/publication_manifest.txt
-docs/qa_environment_isolation.md
 docs/reproduction_guide.md
 docs/system_overview.md
 docs/test_design_summary.md

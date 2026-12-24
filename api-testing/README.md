@@ -19,7 +19,7 @@ Phase 04 used **Python `urllib` and PostgreSQL `psql`**, not Postman/Newman. Nei
 
 ## Safe execution
 
-1. Verify the dedicated QA services with `../docs/environment_setup.md`, and confirm `/health` reports connected. The private Phase 02 fixture file and log under the directory in `/tmp/fincredit-phase02-location` must exist. The runner has a hardcoded loopback target, disables HTTP proxies, checks the QA directory name, and uses the documented private Unix socket and `fincredit_qa` database.
+1. Verify the dedicated QA services using the original private environment documentation, and confirm `/health` reports connected. The private Phase 02 fixture file and log under the directory in `/tmp/fincredit-phase02-location` must exist. The runner has a hardcoded loopback target, disables HTTP proxies, checks the QA directory name, and uses the documented private Unix socket and `fincredit_qa` database.
 2. From the workspace root run:
 
 ```bash

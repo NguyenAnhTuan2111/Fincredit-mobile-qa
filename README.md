@@ -65,7 +65,7 @@ AI hỗ trợ đọc mã, viết test và tài liệu. Kết quả được dẫ
 
 | Thư mục | Nội dung |
 |---|---|
-| `docs/` | Test plan, nghiệp vụ, API/database và hướng dẫn tái lập |
+| `docs/` | Test plan, nghiệp vụ, tổng quan, ma trận API và hướng dẫn tái lập |
 | `manual-testing/` | Test case, RTM, bug report và kết quả CSV |
 | `api-testing/` | Python runner, Postman Collection và hướng dẫn |
 | `database-testing/` | SQL và kết quả đối chiếu dữ liệu |

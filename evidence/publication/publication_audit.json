@@ -1,7 +1,6 @@
 {
-  "public_files": 114,
+  "public_files": 109,
   "normalized_publication_copies": [
-    "docs/environment_setup.md",
     "evidence/regression/workbook_open_check.json"
   ],
   "normalization": "Replace operator home/workspace prefixes only in publication text copies; original evidence retained.",
@@ -13,7 +12,7 @@
   ],
   "binary_audit": "All XLSX XML members are inspected by validate_publication.py; screenshots inspected visually and PNG metadata inspected.",
   "excluded": "Caches, bytecode, private preservation baseline, logs, credentials, .env, application trees, existing Git history. Nonessential Markdown phase journals, publication instructions and CV content retained outside the public tree.",
-  "approval_status": "PENDING USER REVIEW; no git init, commit or push performed",
-  "public_markdown_files": 18,
-  "organization_note": "Evidence copies reorganized by topic; original evidence is preserved outside this public candidate."
+  "approval_status": "PENDING USER REVIEW of current public candidate",
+  "public_markdown_files": 14,
+  "organization_note": "Evidence and documentation organized for public review; original copies retained outside this public candidate."
 }

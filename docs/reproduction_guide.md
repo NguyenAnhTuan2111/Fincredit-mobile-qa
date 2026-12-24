@@ -1,6 +1,6 @@
 # Hướng dẫn xem và tái lập
 
-**Lưu ý:** Evidence trong bản công khai đã được sắp xếp lại theo nội dung. Runner lịch sử vẫn dùng cấu trúc `phase` ban đầu và có thể ghi file vào đường dẫn cũ; cần dùng bản sao lịch sử và kiểm tra lại cấu hình trước khi chạy.
+**Lưu ý:** Evidence trong bản công khai đã được sắp xếp lại theo nội dung. Runner lịch sử vẫn dùng cấu trúc `phase` ban đầu và có thể ghi file vào đường dẫn cũ; cần dùng bản sao lịch sử và kiểm tra lại cấu hình trước khi chạy. Một số runner/validator lịch sử còn yêu cầu `api_inventory.md`, `phase08_testing_backlog.csv` và tài liệu môi trường đã được lưu riêng, nên không chạy trực tiếp từ bản công khai này.
 
 Có thể xem báo cáo, CSV, Excel và bằng chứng mà không có mã nguồn ứng dụng. Từ thư mục repository công khai, chạy `python3 api-testing/validate_publication.py` để kiểm tra artifact; lệnh này không gọi API hay chạy suite.
 
@@ -42,7 +42,7 @@ workspace/
 
 The GitHub repository name can remain `fincredit-mobile-qa-portfolio`; the local checkout directory for execution is `qa-portfolio`. Runtime requirements include Python 3.12, Node >=20 (the observed environment used Node 26), PostgreSQL 16 client/server binaries, and the backend's existing Node dependencies. Flutter, Android SDK and ADB are required only for the documented mobile environment. There is no Appium setup. Fresh internet installation or full suites are not needed just to review the portfolio.
 
-The private local setup must already exist: `/tmp/fincredit-phase02-location` contains the owned `/tmp/fincredit-qa-...` directory; PostgreSQL listens on its private socket at port 55432 and has `fincredit_qa`; backend credentials stay local, and OTP delivery uses its private console log. See [environment setup](environment_setup.md) and [isolation notes](qa_environment_isolation.md). Examples containing `<WORKSPACE>` or `<QA_RUNTIME>` in publication copies are normalized paths, not literal values to execute.
+The private local setup must already exist: `/tmp/fincredit-phase02-location` contains the owned `/tmp/fincredit-qa-...` directory; PostgreSQL listens on its private socket at port 55432 and has `fincredit_qa`; backend credentials stay local, and OTP delivery uses its private console log. The original environment setup and isolation notes are retained locally outside this repository. Examples containing `<WORKSPACE>` or `<QA_RUNTIME>` in publication copies are normalized paths, not literal values to execute.
 
 Configure only loopback HTTP, the private QA socket/database and synthetic users. Keep SMTP, Firebase, R2 and OCR/eKYC provider credentials absent. The existing `local.environment.example.json` contains blank secret fields and an intentionally invalid token for a negative case. No usable credential or private fixture file is supplied.
 
