@@ -1,6 +1,6 @@
-# FINCREDIT — Mobile & API QA
+# FINCREDIT
 
-Portfolio kiểm thử ứng dụng quản lý tín dụng sử dụng Flutter Android, Express REST API và PostgreSQL. Nội dung chính gồm thiết kế test case, kiểm thử API, đối chiếu dữ liệu bằng SQL, báo cáo lỗi và kiểm thử lại sau sửa lỗi. Đã quan sát đăng nhập và hồ sơ trên Android; các luồng tài chính mobile còn bị chặn bởi hồ sơ/eKYC.
+Kiểm thử ứng dụng quản lý tín dụng sử dụng Flutter Android, Express REST API và PostgreSQL. Nội dung chính gồm thiết kế test case, kiểm thử API, đối chiếu dữ liệu bằng SQL, báo cáo lỗi và kiểm thử lại sau sửa lỗi. Đã quan sát đăng nhập và hồ sơ trên Android; các luồng tài chính mobile còn bị chặn bởi hồ sơ/eKYC.
 
 **Xem nhanh:** [Google Sheets — Test case & kết quả](https://docs.google.com/spreadsheets/d/1M-KFMwxJ7cbuqdwTxRUISnxCWRgvgxevfejOArR-3Cg/edit) · [Báo cáo tổng kết](reports/final_test_summary_report.md) · [BUG-001](manual-testing/bug_reports.csv).
 
@@ -67,10 +67,11 @@ AI hỗ trợ đọc mã, viết test và tài liệu. Kết quả được dẫ
 |---|---|
 | `docs/` | Test plan, nghiệp vụ, tổng quan, ma trận API và hướng dẫn tái lập |
 | `manual-testing/` | Test case, RTM, bug report và kết quả CSV |
-| `api-testing/` | Python runner, Postman Collection và hướng dẫn |
+| `api-testing/` | Python runner lịch sử, Postman Collection và kết quả |
 | `database-testing/` | SQL và kết quả đối chiếu dữ liệu |
 | `mobile-testing/` | Helper kiểm thử mobile lịch sử |
 | `evidence/` | Bằng chứng đã khử bí mật, giữ các kết quả lịch sử |
 | `reports/` | Báo cáo tổng kết và báo cáo kỹ thuật chi tiết |
+| `tools/` | Công cụ kiểm tra tính nhất quán portfolio |
 
 [Hướng dẫn xem/tái lập](docs/reproduction_guide.md) · [Manifest công khai](docs/publication_manifest.txt) · [Kết quả kiểm tra artifact](evidence/publication/publication_validation.json).

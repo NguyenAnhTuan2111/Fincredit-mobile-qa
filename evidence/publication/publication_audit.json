@@ -1,5 +1,5 @@
 {
-  "public_files": 109,
+  "public_files": 92,
   "normalized_publication_copies": [
     "evidence/regression/workbook_open_check.json"
   ],
@@ -14,5 +14,5 @@
   "excluded": "Caches, bytecode, private preservation baseline, logs, credentials, .env, application trees, existing Git history. Nonessential Markdown phase journals, publication instructions and CV content retained outside the public tree.",
   "approval_status": "PENDING USER REVIEW of current public candidate",
   "public_markdown_files": 14,
-  "organization_note": "Evidence and documentation organized for public review; original copies retained outside this public candidate."
+  "organization_note": "Evidence, documentation and test artifacts organized for public review; historical supporting tools retained outside this public candidate."
 }

@@ -13,7 +13,7 @@ DB-01–DB-09 đã có xác minh tích lũy; DB-10 lịch sử một phần đư
 
 # Database verification specifications
 
-Design specifications; see `phase04_verification_results.csv` for execution coverage. PostgreSQL only; run read-only queries against the isolated `fincredit_qa` database and synthetic IDs. SQL uses `:loan_id`, `:schedule_id`, `:user_id`, `:before_outstanding` as placeholders: replace with safely parameterized values in the chosen client; do not paste credentials or real data into evidence. Capture pre/post baselines for mutation scenarios. The schema generates schedules on a rolling basis: **do not expect all future installments at loan creation**. Numeric amounts are exact PostgreSQL DECIMAL; calculate independent expected results using the functional-case inputs.
+Design specifications; see `functional_database_results.csv` for execution coverage. PostgreSQL only; run read-only queries against the isolated `fincredit_qa` database and synthetic IDs. SQL uses `:loan_id`, `:schedule_id`, `:user_id`, `:before_outstanding` as placeholders: replace with safely parameterized values in the chosen client; do not paste credentials or real data into evidence. Capture pre/post baselines for mutation scenarios. The schema generates schedules on a rolling basis: **do not expect all future installments at loan creation**. Numeric amounts are exact PostgreSQL DECIMAL; calculate independent expected results using the functional-case inputs.
 
 | ID | Linked cases | Query or verification specification | Expected result |
 |---|---|---|---|
