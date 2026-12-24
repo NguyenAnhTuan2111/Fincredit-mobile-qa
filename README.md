@@ -70,8 +70,8 @@ AI hỗ trợ đọc mã, viết test và tài liệu. Kết quả được dẫ
 | `api-testing/` | Python runner lịch sử, Postman Collection và kết quả |
 | `database-testing/` | SQL và kết quả đối chiếu dữ liệu |
 | `mobile-testing/` | Helper kiểm thử mobile lịch sử |
-| `evidence/` | Bằng chứng đã khử bí mật, giữ các kết quả lịch sử |
+| `evidence/` | Bằng chứng |
 | `reports/` | Báo cáo tổng kết và báo cáo kỹ thuật chi tiết |
-| `tools/` | Công cụ kiểm tra tính nhất quán portfolio |
+| `tools/` | Công cụ kiểm tra tính nhất quán |
 
 [Hướng dẫn xem/tái lập](docs/reproduction_guide.md) · [Manifest công khai](docs/publication_manifest.txt) · [Kết quả kiểm tra artifact](evidence/publication/publication_validation.json).
